@@ -96,7 +96,12 @@ from modules.partner.adapters.routes import (
 from modules.partner.adapters.routes import router as partner_router
 from modules.partner.facade import PartnerFacade, ProviderProfileNotFoundError
 from modules.profile_media.adapters.media_store import build_profile_media_store
-from modules.profile_media.facade import ProfileMediaRetryPolicy
+from modules.profile_media.facade import (
+    MEDIA_BUCKET,
+    ProfileMediaRetryPolicy,
+    profile_media_key_fingerprint,
+    secret_fingerprint,
+)
 from observability.error_capture import (
     ERROR_KIND_UNHANDLED_EXCEPTION,
     capture_server_error,
@@ -499,12 +504,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     # into the iam facade so the patient photo surface (``/v1/me/photo``,
     # #533) reads one settled instance; it is also exposed on state so the
     # doctor private-profile surface (#540) injects the same store. Only the
-    # ref, never a blob URL, is persisted on the owning profile. The key comes
-    # from the environment (never committed), dev/test without a key derives an
-    # ephemeral one, and the concrete backend is selected by
-    # ``PROFILE_MEDIA_BACKEND``: local disk (default) or a private Supabase
-    # Storage bucket (production, same SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY
-    # pair as the intake store).
+    # ref, never a blob URL, is persisted on the owning profile. The production
+    # key and service-role key come from the consolidated ``APP_SECRETS_JSON``
+    # blob (never committed); an ephemeral key is only allowed for the local
+    # backend. ``PROFILE_MEDIA_BACKEND`` selects local disk (dev/test) or the
+    # private Supabase Storage bucket (production, same SUPABASE_URL /
+    # SUPABASE_SERVICE_ROLE_KEY pair as the intake store).
     profile_media_store = build_profile_media_store(
         root=resolved_settings.profile_media_root,
         b64_key=resolved_settings.profile_media_key,
@@ -524,6 +529,39 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         enabled=resolved_settings.circuit_breaker_enabled,
     )
     app.state.profile_media_store = profile_media_store
+    logger.info(
+        "profile media config backend=%s bucket=%s media_key_fingerprint=%s "
+        "service_role_key_fingerprint=%s "
+        "retry_policy=max_attempts=%d,backoff_seconds=%s,circuit_breaker_threshold=%d",
+        resolved_settings.profile_media_backend,
+        MEDIA_BUCKET,
+        profile_media_key_fingerprint(resolved_settings.profile_media_key),
+        secret_fingerprint(resolved_settings.supabase_service_role_key)
+        if resolved_settings.supabase_service_role_key
+        else "none",
+        resolved_settings.profile_media_max_attempts,
+        resolved_settings.profile_media_backoff_seconds,
+        resolved_settings.profile_media_circuit_breaker_threshold,
+        extra={
+            "backend": resolved_settings.profile_media_backend,
+            "bucket": MEDIA_BUCKET,
+            "media_key_fingerprint": profile_media_key_fingerprint(
+                resolved_settings.profile_media_key
+            ),
+            "service_role_key_fingerprint": (
+                secret_fingerprint(resolved_settings.supabase_service_role_key)
+                if resolved_settings.supabase_service_role_key
+                else "none"
+            ),
+            "retry_policy": {
+                "max_attempts": resolved_settings.profile_media_max_attempts,
+                "backoff_seconds": resolved_settings.profile_media_backoff_seconds,
+                "circuit_breaker_threshold": (
+                    resolved_settings.profile_media_circuit_breaker_threshold
+                ),
+            },
+        },
+    )
     app.state.profile_media_max_upload_bytes = resolved_settings.profile_media_max_upload_bytes
     facade = IamFacade(
         engine=engine,

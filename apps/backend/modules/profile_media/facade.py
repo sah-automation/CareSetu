@@ -14,20 +14,26 @@ it does for intake media.
 
 from modules.profile_media.adapters.media_store import (
     DOCTOR_PREFIX,
+    MEDIA_BUCKET,
     OPERATOR_PREFIX,
     PATIENT_PREFIX,
     ProfileMediaRetryPolicy,
     ProfileMediaStore,
     ProfileMediaStoreError,
     build_profile_media_store,
+    profile_media_key_fingerprint,
+    secret_fingerprint,
 )
 
 __all__ = [
     "DOCTOR_PREFIX",
+    "MEDIA_BUCKET",
     "OPERATOR_PREFIX",
     "PATIENT_PREFIX",
     "ProfileMediaRetryPolicy",
     "ProfileMediaStore",
     "ProfileMediaStoreError",
     "build_profile_media_store",
+    "profile_media_key_fingerprint",
+    "secret_fingerprint",
 ]
