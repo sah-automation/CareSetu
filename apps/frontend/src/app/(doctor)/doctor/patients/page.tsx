@@ -23,6 +23,7 @@ import {
   type DoctorPatientRow,
 } from "@/lib/doctor/api";
 import { stageChipView } from "@/lib/doctor/stageChip";
+import { useDoctorPatientPhotoSource } from "@/lib/doctor/useDoctorPatientPhotoSource";
 import { STRINGS, type Dictionary } from "@/lib/i18n/dictionaries";
 import { useLang } from "@/lib/i18n/LangContext";
 import {
@@ -88,12 +89,15 @@ function PatientRow({ row, t, consoleT }: PatientRowProps) {
     row.latest_case_stage == null
       ? { label: t.noCaseStage, tone: NO_CASE_STAGE_TONE }
       : stageChipView(row.latest_case_stage, consoleT);
+  const photo = useDoctorPatientPhotoSource(row.patient_id, row.has_photo);
   return (
     <li data-testid="patient-row" className="min-w-0">
       <DoctorListCard
         href={`/doctor/patients/${row.patient_id}`}
         name={name}
         ageText={row.age != null ? consoleT.patientAge(row.age) : null}
+        photoSrc={photo.src}
+        photoAlt={consoleT.photoAlt(name)}
         chips={scopeChips(row.granted_scopes, t)}
         stage={stage}
         meta={t.openPatientAction}

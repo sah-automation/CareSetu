@@ -20,7 +20,11 @@ import type { ReactNode } from "react";
 
 import DoctorPatientsIndexPage from "./page";
 import { ApiError } from "@/lib/api-errors";
-import { listDoctorPatients, type DoctorPatientRow } from "@/lib/doctor/api";
+import {
+  fetchDoctorPatientPhoto,
+  listDoctorPatients,
+  type DoctorPatientRow,
+} from "@/lib/doctor/api";
 import { STRINGS } from "@/lib/i18n/dictionaries";
 import { __resetLangForTests, useLang } from "@/lib/i18n/LangContext";
 
@@ -43,13 +47,19 @@ vi.mock("next/link", () => {
 
 vi.mock("@/lib/doctor/api", async (importOriginal) => {
   const mod = await importOriginal<typeof import("@/lib/doctor/api")>();
-  return { ...mod, listDoctorPatients: vi.fn() };
+  return {
+    ...mod,
+    listDoctorPatients: vi.fn(),
+    fetchDoctorPatientPhoto: vi.fn(),
+  };
 });
 
 const t = STRINGS.en.doctorPatients;
 const consoleT = STRINGS.en.doctorConsole;
 const hiT = STRINGS.hi.doctorPatients;
+const hiConsoleT = STRINGS.hi.doctorConsole;
 const getPatients = vi.mocked(listDoctorPatients);
+const getPhoto = vi.mocked(fetchDoctorPatientPhoto);
 
 function row(
   id: number,
@@ -67,12 +77,26 @@ function row(
   };
 }
 
+let originalCreate: typeof URL.createObjectURL;
+let originalRevoke: typeof URL.revokeObjectURL;
+let objectUrlCount: number;
+
 beforeEach(() => {
   getPatients.mockResolvedValue({ items: [], total: 0 });
+  getPhoto.mockResolvedValue(new Blob(["photo"], { type: "image/png" }));
+  objectUrlCount = 0;
+  originalCreate = URL.createObjectURL;
+  originalRevoke = URL.revokeObjectURL;
+  URL.createObjectURL = vi.fn(
+    () => `blob:http://localhost/doctor-${(objectUrlCount += 1)}`,
+  ) as typeof URL.createObjectURL;
+  URL.revokeObjectURL = vi.fn() as typeof URL.revokeObjectURL;
 });
 
 afterEach(() => {
   cleanup();
+  URL.createObjectURL = originalCreate;
+  URL.revokeObjectURL = originalRevoke;
   vi.clearAllMocks();
   __resetLangForTests();
 });
@@ -138,6 +162,107 @@ describe("DoctorPatientsIndexPage", () => {
     expect(stageChips[0].className).toContain("bg-warn-soft");
     expect(stageChips[1]).toHaveTextContent(consoleT.stageClosed);
     expect(stageChips[1].className).toContain("bg-hairline-soft");
+  });
+
+  it("shows gated photos on Current and Past cards with dictionary alt text (#990)", async () => {
+    getPatients.mockResolvedValue({
+      items: [
+        row(11, { name: "Asha Devi", has_photo: true }),
+        row(12, {
+          name: "Ravi Kumar",
+          bucket: "past",
+          has_photo: true,
+          granted_scopes: [],
+          latest_case_stage: "closed",
+        }),
+      ],
+      total: 2,
+    });
+    render(<DoctorPatientsIndexPage />);
+
+    await waitFor(() => screen.getByTestId("patient-list-past"));
+    await waitFor(() => expect(screen.getAllByRole("img")).toHaveLength(2));
+    expect(
+      within(screen.getByTestId("patient-list-current")).getByAltText(
+        consoleT.photoAlt("Asha Devi"),
+      ),
+    ).toHaveAttribute("src", "blob:http://localhost/doctor-1");
+    expect(
+      within(screen.getByTestId("patient-list-past")).getByAltText(
+        consoleT.photoAlt("Ravi Kumar"),
+      ),
+    ).toHaveAttribute("src", "blob:http://localhost/doctor-2");
+    expect(getPhoto).toHaveBeenCalledWith(11);
+    expect(getPhoto).toHaveBeenCalledWith(12);
+  });
+
+  it("falls back to initials without an error banner when the gated read is denied (#990)", async () => {
+    getPatients.mockResolvedValue({
+      items: [row(11, { name: "Asha Devi", has_photo: true })],
+      total: 1,
+    });
+    getPhoto.mockRejectedValueOnce(
+      new ApiError({
+        code: "DOCTOR_CONSOLE_ACCESS_DENIED",
+        message: "no live grant",
+        trace_id: "trace-990",
+        details: {},
+      }),
+    );
+    render(<DoctorPatientsIndexPage />);
+
+    await waitFor(() => screen.getByTestId("patient-row"));
+    expect(getPhoto).toHaveBeenCalledWith(11);
+    expect(
+      within(screen.getByTestId("patient-row")).queryByAltText(
+        consoleT.photoAlt("Asha Devi"),
+      ),
+    ).not.toBeInTheDocument();
+    expect(
+      within(screen.getByTestId("patient-row")).getByText("A"),
+    ).toBeInTheDocument();
+    expect(screen.queryByTestId("error-banner")).not.toBeInTheDocument();
+  });
+
+  it("never asks for a photo when the patient row has no stored photo (#990)", async () => {
+    getPatients.mockResolvedValue({ items: [row(11)], total: 1 });
+    render(<DoctorPatientsIndexPage />);
+
+    await waitFor(() => screen.getByTestId("patient-row"));
+    expect(getPhoto).not.toHaveBeenCalled();
+  });
+
+  it("uses the Hindi dictionary for photo alt text (#990)", async () => {
+    function LangFlipHost() {
+      const { lang, setLang } = useLang();
+      return (
+        <>
+          <button
+            type="button"
+            onClick={() => setLang(lang === "en" ? "hi" : "en")}
+          >
+            flip-lang
+          </button>
+          <DoctorPatientsIndexPage />
+        </>
+      );
+    }
+    getPatients.mockResolvedValue({
+      items: [row(11, { name: "Asha Devi", has_photo: true })],
+      total: 1,
+    });
+    render(<LangFlipHost />);
+
+    await waitFor(() => screen.getByTestId("patient-row"));
+    screen.getByText("flip-lang").click();
+
+    await waitFor(() =>
+      expect(
+        within(screen.getByTestId("patient-row")).getByAltText(
+          hiConsoleT.photoAlt("Asha Devi"),
+        ),
+      ).toBeInTheDocument(),
+    );
   });
 
   it("shows the age in the row meta", async () => {

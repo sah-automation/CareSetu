@@ -23,6 +23,7 @@ import { cn } from "@/lib/utils";
 export interface AvatarProps extends HTMLAttributes<HTMLSpanElement> {
   photoRef?: string | null;
   name?: string | null;
+  photoAlt?: string;
 }
 
 function initialOf(name: string | null | undefined): string | null {
@@ -47,13 +48,19 @@ function isResolvablePhotoRef(photoRef: string | null | undefined): boolean {
   );
 }
 
-export function Avatar({ photoRef, name, className, ...rest }: AvatarProps) {
+export function Avatar({
+  photoRef,
+  name,
+  photoAlt,
+  className,
+  ...rest
+}: AvatarProps) {
   const photo = isResolvablePhotoRef(photoRef) ? photoRef : null;
   const initial = initialOf(name);
 
   return (
     <span
-      aria-hidden="true"
+      aria-hidden={photo != null && photoAlt != null ? undefined : true}
       className={cn(
         "inline-flex items-center justify-center overflow-hidden rounded-full",
         className,
@@ -61,7 +68,11 @@ export function Avatar({ photoRef, name, className, ...rest }: AvatarProps) {
       {...rest}
     >
       {photo ? (
-        <img src={photo} alt="" className="h-full w-full object-cover" />
+        <img
+          src={photo}
+          alt={photoAlt ?? ""}
+          className="h-full w-full object-cover"
+        />
       ) : initial ? (
         initial
       ) : (

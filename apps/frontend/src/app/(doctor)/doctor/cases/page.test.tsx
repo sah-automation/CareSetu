@@ -25,7 +25,11 @@ import type { ReactNode } from "react";
 
 import DoctorCasesIndexPage from "./page";
 import { ApiError } from "@/lib/api-errors";
-import { listDoctorCases, type DoctorCaseRow } from "@/lib/doctor/api";
+import {
+  fetchDoctorPatientPhoto,
+  listDoctorCases,
+  type DoctorCaseRow,
+} from "@/lib/doctor/api";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { makeTestQueryClient } from "@/test/query-client";
 import type { DoctorCasesListView } from "@/lib/doctor/api";
@@ -51,7 +55,7 @@ vi.mock("next/link", () => {
 
 vi.mock("@/lib/doctor/api", async (importOriginal) => {
   const mod = await importOriginal<typeof import("@/lib/doctor/api")>();
-  return { ...mod, listDoctorCases: vi.fn() };
+  return { ...mod, listDoctorCases: vi.fn(), fetchDoctorPatientPhoto: vi.fn() };
 });
 
 vi.mock("@/lib/auth/AuthContext", () => ({
@@ -68,6 +72,7 @@ vi.mock("@/lib/auth/AuthContext", () => ({
 const t = STRINGS.en.doctorConsole;
 const hiT = STRINGS.hi.doctorConsole;
 const getCases = vi.mocked(listDoctorCases);
+const getPhoto = vi.mocked(fetchDoctorPatientPhoto);
 
 const testQueryClientRef = { current: makeTestQueryClient() };
 function QueryWrapper({ children }: { children: React.ReactNode }) {
@@ -95,7 +100,7 @@ function caseItem(
     patient_age: 45,
     patient_name: "Asha Verma",
     forced_review: false,
-    has_photo: true,
+    has_photo: false,
     ...overrides,
   };
 }
@@ -104,13 +109,27 @@ function casesView(...rows: DoctorCaseRow[]): DoctorCasesListView {
   return { items: rows };
 }
 
+let originalCreate: typeof URL.createObjectURL;
+let originalRevoke: typeof URL.revokeObjectURL;
+let objectUrlCount: number;
+
 beforeEach(() => {
   testQueryClientRef.current = makeTestQueryClient();
   getCases.mockResolvedValue(casesView());
+  getPhoto.mockResolvedValue(new Blob(["photo"], { type: "image/png" }));
+  objectUrlCount = 0;
+  originalCreate = URL.createObjectURL;
+  originalRevoke = URL.revokeObjectURL;
+  URL.createObjectURL = vi.fn(
+    () => `blob:http://localhost/doctor-${(objectUrlCount += 1)}`,
+  ) as typeof URL.createObjectURL;
+  URL.revokeObjectURL = vi.fn() as typeof URL.revokeObjectURL;
 });
 
 afterEach(() => {
   cleanup();
+  URL.createObjectURL = originalCreate;
+  URL.revokeObjectURL = originalRevoke;
   vi.clearAllMocks();
   __resetLangForTests();
 });
@@ -164,6 +183,80 @@ describe("DoctorCasesIndexPage", () => {
     expect(within(firstCard).getByText("A")).toBeInTheDocument();
     const secondCard = screen.getAllByTestId("case-item")[1];
     expect(within(secondCard).getByText("R")).toBeInTheDocument();
+    expect(screen.queryByRole("img")).not.toBeInTheDocument();
+    expect(getPhoto).not.toHaveBeenCalled();
+  });
+
+  it("shows a case patient's photo from the gated route with dictionary alt text (#990)", async () => {
+    getCases.mockResolvedValue(
+      casesView(
+        caseItem(11, {
+          patient_id: 3,
+          patient_name: "Asha Verma",
+          has_photo: true,
+          forced_review: true,
+        }),
+      ),
+    );
+    render(<DoctorCasesIndexPage />);
+
+    await waitFor(() => screen.getByTestId("cases-list"));
+    await waitFor(() =>
+      expect(
+        within(screen.getByTestId("case-item")).getByAltText(
+          t.photoAlt("Asha Verma"),
+        ),
+      ).toHaveAttribute("src", "blob:http://localhost/doctor-1"),
+    );
+    expect(getPhoto).toHaveBeenCalledWith(3);
+    expect(screen.getByTestId("case-item-verify")).toHaveTextContent(
+      t.verifyChip,
+    );
+  });
+
+  it("shares one gated read between two cases for the same patient (#990)", async () => {
+    getCases.mockResolvedValue(
+      casesView(
+        caseItem(11, { patient_id: 3, has_photo: true }),
+        caseItem(12, { patient_id: 3, has_photo: true }),
+      ),
+    );
+    render(<DoctorCasesIndexPage />);
+
+    await waitFor(() =>
+      expect(screen.getAllByTestId("case-item")).toHaveLength(2),
+    );
+    await waitFor(() =>
+      expect(screen.getAllByAltText(t.photoAlt("Asha Verma"))).toHaveLength(2),
+    );
+    expect(getPhoto).toHaveBeenCalledTimes(1);
+  });
+
+  it("falls back to initials without an error banner on denied consent (#990)", async () => {
+    getCases.mockResolvedValue(
+      casesView(caseItem(11, { patient_id: 3, has_photo: true })),
+    );
+    getPhoto.mockRejectedValueOnce(
+      new ApiError({
+        code: "DOCTOR_CONSOLE_ACCESS_DENIED",
+        message: "no live grant",
+        trace_id: "trace-990",
+        details: {},
+      }),
+    );
+    render(<DoctorCasesIndexPage />);
+
+    await waitFor(() => screen.getByTestId("cases-list"));
+    expect(getPhoto).toHaveBeenCalledWith(3);
+    expect(
+      within(screen.getByTestId("case-item")).queryByAltText(
+        t.photoAlt("Asha Verma"),
+      ),
+    ).not.toBeInTheDocument();
+    expect(
+      within(screen.getByTestId("case-item")).getByText("A"),
+    ).toBeInTheDocument();
+    expect(screen.queryByTestId("error-banner")).not.toBeInTheDocument();
   });
 
   it("falls back to the patient word when the backend cannot name the patient", async () => {

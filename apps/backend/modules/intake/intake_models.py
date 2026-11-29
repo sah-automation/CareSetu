@@ -236,15 +236,22 @@ class ReviewQueueItem(BaseModel):
     number of populated structured sections - both derived from the stored
     structured fields, never a new AI call. Doctor-assigned-scoped like the
     whole read; these are exactly the card's fields and nothing more.
+
+    (#990) ``patient_id`` and ``has_photo`` let the console resolve the photo
+    through the consent-gated doctor patient photo route. ``has_photo`` is a
+    presence flag derived from the private profile media reference; the
+    reference itself never leaves the iam seam.
     """
 
     pre_summary_id: int
     intake_id: int
+    patient_id: int
     structuring_confidence: Decimal | float | None
     low_confidence: bool
     review_state: str
     patient_name: str | None = None
     patient_age: int | None = None
+    has_photo: bool = False
     snippet: str | None = None
     section_count: int = 0
     created_at: datetime

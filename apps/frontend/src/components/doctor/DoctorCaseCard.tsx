@@ -10,6 +10,7 @@
 import type { DoctorCaseRow } from "@/lib/doctor/api";
 import { caseUpdatedText } from "@/lib/doctor/caseTime";
 import { stageChipView, WARN_TONE } from "@/lib/doctor/stageChip";
+import { useDoctorPatientPhotoSource } from "@/lib/doctor/useDoctorPatientPhotoSource";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 
 import { DoctorListCard } from "./DoctorListCard";
@@ -22,11 +23,14 @@ export interface DoctorCaseCardProps {
 export function DoctorCaseCard({ row, t }: DoctorCaseCardProps) {
   const patient = row.patient_name ?? t.patientFallback;
   const updated = caseUpdatedText(row.updated_at, t);
+  const photo = useDoctorPatientPhotoSource(row.patient_id, row.has_photo);
   return (
     <DoctorListCard
       href={`/doctor/cases/${row.case_id}`}
       name={patient}
       ageText={row.patient_age != null ? t.patientAge(row.patient_age) : null}
+      photoSrc={photo.src}
+      photoAlt={t.photoAlt(patient)}
       chips={
         row.forced_review
           ? [
