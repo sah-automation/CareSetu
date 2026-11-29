@@ -70,10 +70,7 @@ export function DirectoryCard({
   const { lang } = useLang();
   const t = STRINGS[lang].directory;
   const name = entry.practice_name ?? "CareSetu provider";
-  const photo = usePartnerPhotoSource(
-    entry.partner_id,
-    entry.photo_ref ?? null,
-  );
+  const photo = usePartnerPhotoSource(entry.partner_id, entry.has_photo);
   const mock = getMockCardData(entry.partner_id, entry.partner_type);
   const rating = getMockRating(entry.partner_id);
 
@@ -144,7 +141,7 @@ export function DirectoryCard({
             {photo.src ? (
               <img
                 src={photo.src}
-                alt={name}
+                alt={t.photoAlt(name)}
                 className="w-full h-full rounded-full border-2 border-accent-border object-cover"
               />
             ) : (

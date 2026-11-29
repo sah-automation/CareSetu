@@ -144,6 +144,7 @@ def _entry_row(
     languages: list[str] | None = None,
     address_line: str | None = None,
     city: str | None = None,
+    photo_ref: str | None = None,
 ) -> _Row:
     return _Row(
         partner_id=partner_id,
@@ -164,6 +165,7 @@ def _entry_row(
         languages=languages or [],
         address_line=address_line,
         address_city=city,
+        has_photo=photo_ref is not None,
     )
 
 
@@ -190,6 +192,7 @@ def _cached_entry(partner_id: int) -> dict[str, Any]:
         "languages": [],
         "address_line": None,
         "city": None,
+        "has_photo": False,
     }
 
 
@@ -274,6 +277,31 @@ async def test_search_directory_projects_directory_card_widening_fields() -> Non
     assert second.languages == []
     assert second.address_line is None
     assert second.city is None
+
+
+@pytest.mark.asyncio
+async def test_search_directory_derives_photo_presence_without_the_storage_key() -> None:
+    connection = _connection(
+        [
+            _FakeResult(
+                rows=[
+                    _entry_row(partner_id=1, photo_ref="doctor/7/photo-1.enc"),
+                    _entry_row(partner_id=2, photo_ref=None),
+                ]
+            ),
+            _FakeResult(),  # directory.search analytics outbox write
+        ]
+    )
+    facade = _facade(connection)
+
+    view = await facade.search_directory()
+
+    first, second = view.items
+    assert first.has_photo is True
+    assert second.has_photo is False
+    assert "photo_ref" not in first.model_dump()
+    assert not hasattr(first, "photo_ref")
+    assert "doctor/7/photo-1.enc" not in str(first.model_dump())
 
 
 @pytest.mark.asyncio

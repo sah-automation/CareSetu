@@ -99,6 +99,7 @@ function doctor(
     distance_km: id,
     verified: true,
     consultation_fee: null,
+    has_photo: false,
     ...overrides,
   };
 }

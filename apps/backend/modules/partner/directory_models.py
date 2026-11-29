@@ -46,6 +46,7 @@ class DirectoryEntry(BaseModel):
     languages: list[str] = Field(default_factory=list)
     address_line: str | None = None
     city: str | None = None
+    has_photo: bool = False
 
 
 class DirectorySearchView(BaseModel):

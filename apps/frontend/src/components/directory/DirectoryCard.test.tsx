@@ -9,13 +9,22 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import type { DirectoryEntry } from "@/lib/directory/search";
+import {
+  LangProvider,
+  __resetLangForTests,
+  useLang,
+} from "@/lib/i18n/LangContext";
 import { DirectoryCard } from "./DirectoryCard";
 
-const { emitPartnerSelected } = vi.hoisted(() => ({
+const { emitPartnerSelected, usePartnerPhotoSource } = vi.hoisted(() => ({
   emitPartnerSelected: vi.fn(),
+  usePartnerPhotoSource: vi.fn(() => ({ src: null, absent: false })),
 }));
 
 vi.mock("@/lib/directory/emit", () => ({ emitPartnerSelected }));
+vi.mock("@/lib/directory/usePartnerPhotoSource", () => ({
+  usePartnerPhotoSource,
+}));
 
 function entry(overrides: Partial<DirectoryEntry>): DirectoryEntry {
   return {
@@ -32,13 +41,25 @@ function entry(overrides: Partial<DirectoryEntry>): DirectoryEntry {
     languages: ["Hindi", "English"],
     address_line: "Medininagar Road",
     city: "Daltonganj",
-    photo_ref: null,
+    has_photo: false,
     ...overrides,
   };
 }
 
+function LangSwitcher() {
+  const { setLang } = useLang();
+  return (
+    <button type="button" onClick={() => setLang("hi")}>
+      हिंदी
+    </button>
+  );
+}
+
 afterEach(() => {
   emitPartnerSelected.mockClear();
+  usePartnerPhotoSource.mockReset();
+  usePartnerPhotoSource.mockReturnValue({ src: null, absent: false });
+  __resetLangForTests();
   cleanup();
 });
 
@@ -79,10 +100,74 @@ describe("DirectoryCard layout", () => {
     expect(screen.getByTestId("availability-grid")).toBeInTheDocument();
   });
 
-  it("renders avatar initials when no photo", () => {
+  it("renders the photo from the presence flag through the shared hook", () => {
+    usePartnerPhotoSource.mockReturnValue({
+      src: "blob:photo-1",
+      absent: false,
+    });
+
     render(
       <DirectoryCard
-        entry={entry({ photo_ref: null })}
+        entry={entry({ has_photo: true })}
+        typeLabel="Doctors"
+        specialtyLabel="General Physician"
+        verifiedLabel="Verified"
+        distanceLabel="1.2 km"
+      />,
+    );
+
+    expect(usePartnerPhotoSource).toHaveBeenCalledWith(1, true);
+    expect(screen.getByAltText("Dr. A. Kumar's photo")).toHaveAttribute(
+      "src",
+      "blob:photo-1",
+    );
+    expect(screen.queryByText("AK")).not.toBeInTheDocument();
+  });
+
+  it("uses the dictionary for photo alt text in Hindi", () => {
+    usePartnerPhotoSource.mockReturnValue({
+      src: "blob:photo-1",
+      absent: false,
+    });
+
+    render(
+      <LangProvider>
+        <LangSwitcher />
+        <DirectoryCard
+          entry={entry({ has_photo: true })}
+          typeLabel="डॉक्टर"
+          specialtyLabel="General Physician"
+          verifiedLabel="सत्यापित"
+          distanceLabel="1.2 किमी"
+        />
+      </LangProvider>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "हिंदी" }));
+
+    expect(screen.getByAltText("Dr. A. Kumar की फोटो")).toBeInTheDocument();
+  });
+
+  it("renders avatar initials when the presence flag is false", () => {
+    render(
+      <DirectoryCard
+        entry={entry({ has_photo: false })}
+        typeLabel="Doctors"
+        specialtyLabel="General Physician"
+        verifiedLabel="Verified"
+        distanceLabel="1.2 km"
+      />,
+    );
+    expect(usePartnerPhotoSource).toHaveBeenCalledWith(1, false);
+    expect(screen.getByText("AK")).toBeInTheDocument();
+    expect(screen.queryByRole("img")).not.toBeInTheDocument();
+  });
+
+  it("falls back to initials when the photo read cannot resolve", () => {
+    usePartnerPhotoSource.mockReturnValue({ src: null, absent: true });
+
+    render(
+      <DirectoryCard
+        entry={entry({ has_photo: true })}
         typeLabel="Doctors"
         specialtyLabel="General Physician"
         verifiedLabel="Verified"
@@ -90,6 +175,7 @@ describe("DirectoryCard layout", () => {
       />,
     );
     expect(screen.getByText("AK")).toBeInTheDocument();
+    expect(screen.queryByRole("img")).not.toBeInTheDocument();
   });
 
   it("renders practice as area for labs/chemists (not clinic_name)", () => {

@@ -34,6 +34,7 @@ describe("searchDirectory", () => {
             distance_km: 1.2,
             verified: true,
             consultation_fee: 50000,
+            has_photo: false,
             clinic_name: null,
             experience_years: null,
             languages: [],
@@ -63,6 +64,7 @@ describe("searchDirectory", () => {
           distance_km: 1.2,
           verified: true,
           consultation_fee: 50000,
+          has_photo: false,
           clinic_name: null,
           experience_years: null,
           languages: [],
@@ -133,6 +135,37 @@ describe("searchDirectory", () => {
     await expect(searchDirectory({})).rejects.toBeInstanceOf(ApiError);
   });
 
+  it("rejects a photo presence flag that is not a boolean", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        jsonResponse({
+          fell_back: false,
+          items: [
+            {
+              partner_id: 1,
+              practice_name: "Dr. A. Kumar",
+              partner_type: "doctor",
+              specialty: null,
+              area: null,
+              distance_km: 1,
+              verified: true,
+              consultation_fee: null,
+              has_photo: "doctor/1/photo.jpg",
+              clinic_name: null,
+              experience_years: null,
+              languages: [],
+              address_line: null,
+              city: null,
+            },
+          ],
+        }),
+      ),
+    );
+
+    await expect(searchDirectory({})).rejects.toBeInstanceOf(ApiError);
+  });
+
   it("rejects an entry that is not a valid provider type", async () => {
     vi.stubGlobal(
       "fetch",
@@ -149,6 +182,7 @@ describe("searchDirectory", () => {
               distance_km: 1,
               verified: true,
               consultation_fee: null,
+              has_photo: false,
               clinic_name: null,
               experience_years: null,
               languages: [],

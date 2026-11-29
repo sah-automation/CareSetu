@@ -59,7 +59,7 @@ export type Specialty = (typeof DIRECTORIES_SPECIALTIES)[number];
  * `DirectoryEntry` payload exactly and TypeScript catches any drift. */
 export interface DirectoryEntry {
   partner_id: number;
-  /** Opaque profile-media ref for the partner's photo, or null when none. */
+  has_photo: boolean;
   photo_ref?: string | null;
   practice_name: string | null;
   partner_type: ProviderType;
@@ -100,6 +100,7 @@ function isDirectoryEntry(value: unknown): value is DirectoryEntry {
   const record = value as Record<string, unknown>;
   return (
     typeof record.partner_id === "number" &&
+    typeof record.has_photo === "boolean" &&
     (record.photo_ref === undefined ||
       record.photo_ref === null ||
       typeof record.photo_ref === "string") &&

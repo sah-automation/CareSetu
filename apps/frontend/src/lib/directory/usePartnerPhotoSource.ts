@@ -15,6 +15,8 @@ const PHOTO_NOT_FOUND_CODES: ReadonlySet<string> = new Set([
 
 export type PartnerPhotoReader = (partnerId: number) => Promise<Blob>;
 
+export type PartnerPhotoSourceInput = string | boolean | null;
+
 export interface PartnerPhotoSource {
   src: string | null;
   absent: boolean;
@@ -28,7 +30,7 @@ interface ResolvedPhoto {
 interface CacheEntry {
   ready: Promise<ResolvedPhoto>;
   holders: number;
-  ref: string | null;
+  source: PartnerPhotoSourceInput;
 }
 
 const NO_SOURCE: PartnerPhotoSource = { src: null, absent: false };
@@ -52,18 +54,18 @@ async function resolveStoredPhoto(
 
 function acquire(
   partnerId: number,
-  photoRef: string | null,
+  photoSource: PartnerPhotoSourceInput,
   read: PartnerPhotoReader,
 ): CacheEntry {
   const cached = CACHE.get(partnerId);
-  if (cached !== undefined && cached.ref === photoRef) {
+  if (cached !== undefined && cached.source === photoSource) {
     cached.holders += 1;
     return cached;
   }
   const entry: CacheEntry = {
     ready: resolveStoredPhoto(read, partnerId),
     holders: 1,
-    ref: photoRef,
+    source: photoSource,
   };
   CACHE.set(partnerId, entry);
   return entry;
@@ -79,7 +81,7 @@ function release(partnerId: number, entry: CacheEntry): void {
 
 export function usePartnerPhotoSource(
   partnerId: number,
-  photoRef: string | null,
+  photoSource: PartnerPhotoSourceInput,
   read: PartnerPhotoReader = fetchPartnerPhoto,
 ): PartnerPhotoSource {
   const [source, setSource] = useState<PartnerPhotoSource>(NO_SOURCE);
@@ -87,7 +89,7 @@ export function usePartnerPhotoSource(
   reader.current = read;
 
   useEffect(() => {
-    if (photoRef == null) {
+    if (photoSource === null || photoSource === false) {
       setSource(NO_SOURCE);
       return;
     }
@@ -98,7 +100,7 @@ export function usePartnerPhotoSource(
     let live = true;
     let objectUrl: string | null = null;
     setSource(NO_SOURCE);
-    const entry = acquire(partnerId, photoRef, reader.current);
+    const entry = acquire(partnerId, photoSource, reader.current);
 
     void entry.ready.then((resolved) => {
       if (!live) return;
@@ -117,7 +119,7 @@ export function usePartnerPhotoSource(
       }
       release(partnerId, entry);
     };
-  }, [partnerId, photoRef]);
+  }, [partnerId, photoSource]);
 
   return source;
 }
