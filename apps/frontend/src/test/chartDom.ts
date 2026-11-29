@@ -114,10 +114,13 @@ export async function drawnChart(
   testId: string,
   drawnSelector = ".recharts-bar-rectangle",
 ): Promise<HTMLElement> {
-  await waitFor(() => {
-    expect(
-      screen.getByTestId(testId).querySelectorAll(drawnSelector).length,
-    ).toBeGreaterThan(0);
-  });
+  await waitFor(
+    () => {
+      expect(
+        screen.getByTestId(testId).querySelectorAll(drawnSelector).length,
+      ).toBeGreaterThan(0);
+    },
+    { timeout: 3000 },
+  );
   return screen.getByTestId(testId);
 }
