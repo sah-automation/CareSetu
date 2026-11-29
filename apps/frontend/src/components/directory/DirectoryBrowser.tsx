@@ -52,6 +52,11 @@ type LoadState = "loading" | "loaded" | "error";
 
 const PROVIDER_TYPES: ProviderType[] = ["doctor", "lab", "chemist"];
 
+const PROVIDER_TYPE_ALIASES: Record<string, ProviderType> = {
+  labs: "lab",
+  chemists: "chemist",
+};
+
 type TypeKey = "typeDoctor" | "typeLab" | "typeChemist";
 
 const TYPE_LABEL_KEY: Record<ProviderType, TypeKey> = {
@@ -61,8 +66,12 @@ const TYPE_LABEL_KEY: Record<ProviderType, TypeKey> = {
 };
 
 function parseProviderType(value: string | null): ProviderType | null {
-  return PROVIDER_TYPES.includes(value as ProviderType)
-    ? (value as ProviderType)
+  if (!value) {
+    return null;
+  }
+  const canonical = PROVIDER_TYPE_ALIASES[value] ?? value;
+  return PROVIDER_TYPES.includes(canonical as ProviderType)
+    ? (canonical as ProviderType)
     : null;
 }
 

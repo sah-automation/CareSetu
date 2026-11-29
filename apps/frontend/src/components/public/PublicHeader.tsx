@@ -1,8 +1,8 @@
 "use client";
 
 // PHASE-2.6 T09 (#200): homepage section 1 - sticky public header
-// (blueprint §3.1 row 1, §3.3). Wordmark left; Doctors/Labs/Chemists anchor
-// nav (hidden below md per the mobile collapse rule); right cluster is the
+// (blueprint §3.1 row 1, §3.3). Wordmark left; Doctors/Labs/Chemists directory
+// links (hidden below md per the mobile collapse rule); right cluster is the
 // EN/Hindi toggle immediately left of the session-aware auth button (§3.4).
 // The auth button reads truthfully from root AuthContext: Login -> /login
 // when signed out, Dashboard -> role dashboard when signed in.
@@ -17,14 +17,15 @@ import { BrandMark } from "@/components/brand/BrandMark";
 import { LangToggle } from "@/components/dashboard/LangToggle";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/lib/auth/AuthContext";
+import { PUBLIC_DIRECTORY_LINKS } from "@/lib/directory/links";
 import { STRINGS } from "@/lib/i18n/dictionaries";
 import { useRoleHomeHref } from "@/lib/auth/useRoleHomeHref";
 import { useLang } from "@/lib/i18n/LangContext";
 
 const NAV_ANCHORS = [
-  { key: "doctors", href: "#doctors" },
-  { key: "labs", href: "#labs" },
-  { key: "chemists", href: "#chemists" },
+  { key: "doctors", href: PUBLIC_DIRECTORY_LINKS.doctors },
+  { key: "labs", href: PUBLIC_DIRECTORY_LINKS.labs },
+  { key: "chemists", href: PUBLIC_DIRECTORY_LINKS.chemists },
 ] as const;
 
 export function PublicHeader() {

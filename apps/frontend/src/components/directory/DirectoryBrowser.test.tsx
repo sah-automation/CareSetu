@@ -385,6 +385,29 @@ describe("DirectoryBrowser filters as URL source of truth", () => {
       "Find chemists near you",
     );
   });
+
+  it.each([
+    ["doctor", "doctor", "Find doctors near you"],
+    ["labs", "lab", "Find labs near you"],
+    ["chemists", "chemist", "Find chemists near you"],
+  ])(
+    "reads type=%s as the canonical %s filter",
+    async (raw, canonical, heading) => {
+      navigation.setParams(new URLSearchParams(`type=${raw}`));
+      searchDirectory.mockResolvedValue(view([]));
+
+      render(<DirectoryBrowser />);
+
+      expect(screen.getByTestId("directory-heading")).toHaveTextContent(
+        heading,
+      );
+      expect(searchDirectory).toHaveBeenCalledWith({
+        q: "",
+        partnerType: canonical,
+        specialty: null,
+      });
+    },
+  );
 });
 
 describe("DirectoryBrowser type-preset variants (T05b)", () => {
