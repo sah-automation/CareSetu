@@ -64,7 +64,10 @@ import {
   type ProviderType,
 } from "@/lib/directory/links";
 import { declaredText, type ProviderProfile } from "@/lib/directory/profile";
-import { usePartnerPhotoSource } from "@/lib/directory/usePartnerPhotoSource";
+import {
+  referencePhotoSource,
+  usePartnerPhotoSource,
+} from "@/lib/directory/usePartnerPhotoSource";
 import { STRINGS } from "@/lib/i18n/dictionaries";
 import { useLang } from "@/lib/i18n/LangContext";
 import { ProfileMonthGrid } from "./ProfileMonthGrid";
@@ -224,7 +227,7 @@ export function ProviderProfileBody({
   const name = profile.practice_name ?? "CareSetu provider";
   const photo = usePartnerPhotoSource(
     profile.partner_id,
-    profile.photo_ref ?? null,
+    referencePhotoSource(profile.photo_ref ?? null),
   );
   const variantHref =
     DIRECTORY_VARIANT_ROUTES[profile.partner_type] ?? DIRECTORY_ROUTE;

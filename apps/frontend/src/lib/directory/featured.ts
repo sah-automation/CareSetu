@@ -9,11 +9,11 @@
 // search payload carries them, so both ride the mapping through as raw fields
 // (fee stays in integer paise until display).
 //
-// #962: `photo_ref` rides through too (the card streams it through the same
-// profile-media hook the directory card uses), and the section shows only the
-// nearest FEATURED_LIMIT doctors - the search API already answers
-// nearest-first, so the slice is the closest supply and "View all doctors"
-// is the path to the rest of the directory.
+// #962/#989: the boolean-only `has_photo` presence flag rides through too (the
+// card requests the bytes through the same profile-media hook the directory
+// card uses), and the section shows only the nearest FEATURED_LIMIT doctors -
+// the search API already answers nearest-first, so the slice is the closest
+// supply and "View all doctors" is the path to the rest of the directory.
 //
 // #965: the full prototype card anatomy also needs the practice, experience
 // and address fields the widened `DirectoryEntry` carries, so all of them
@@ -38,8 +38,8 @@ export interface FeaturedDoctor {
   distance_km: number;
   /** Consultation fee in integer paise; null until the doctor sets one. */
   consultation_fee: number | null;
-  /** Opaque profile-media ref for the doctor's photo, or null when none. */
-  photo_ref: string | null;
+  /** Whether the doctor has a profile photo; the bytes stay behind the gated route. */
+  has_photo: boolean;
   /** Clinic or hospital the practice sits in, or null when undeclared. */
   clinic_name: string | null;
   /** Declared years of practice, or null when undeclared. */
@@ -61,7 +61,7 @@ export async function fetchFeaturedDoctors(): Promise<FeaturedDoctor[]> {
     area: entry.area,
     distance_km: entry.distance_km,
     consultation_fee: entry.consultation_fee,
-    photo_ref: entry.photo_ref ?? null,
+    has_photo: entry.has_photo,
     clinic_name: entry.clinic_name,
     experience_years: entry.experience_years,
     languages: entry.languages,

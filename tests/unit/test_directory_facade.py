@@ -364,6 +364,26 @@ async def test_search_directory_serves_a_valid_cache_hit_without_rescan() -> Non
 
 
 @pytest.mark.asyncio
+async def test_search_directory_reads_a_legacy_cache_item_without_photo_flag() -> None:
+    """A pre-#989 cache row still hydrates; absence degrades to no photo."""
+    legacy = _cached_entry(11)
+    legacy.pop("has_photo")
+    cache = _FakeCache({False: ([legacy], False)})
+    connection = _connection(
+        [
+            _FakeResult(scalar=1),  # validity count: the cached id still passes
+            _FakeResult(),  # directory.search analytics outbox write
+        ]
+    )
+    facade = _facade(connection, ttl_seconds=60, cache=cache)
+
+    view = await facade.search_directory()
+
+    assert [entry.partner_id for entry in view.items] == [11]
+    assert view.items[0].has_photo is False
+
+
+@pytest.mark.asyncio
 async def test_search_directory_replaces_a_stale_cache_hit_with_fresh_sql() -> None:
     """A cached partner that no longer passes validity is rejected (ADR-0011 lazy correctness)."""
     stale = [_cached_entry(99)]

@@ -70,7 +70,7 @@ describe("fetchFeaturedDoctors (T05b - real search API wiring)", () => {
         area: "Medininagar Rd",
         distance_km: 1.2,
         consultation_fee: null,
-        photo_ref: null,
+        has_photo: false,
         clinic_name: null,
         experience_years: null,
         languages: [],
@@ -84,7 +84,7 @@ describe("fetchFeaturedDoctors (T05b - real search API wiring)", () => {
         area: null,
         distance_km: 1.2,
         consultation_fee: null,
-        photo_ref: null,
+        has_photo: false,
         clinic_name: null,
         experience_years: null,
         languages: [],
@@ -120,7 +120,7 @@ describe("fetchFeaturedDoctors (T05b - real search API wiring)", () => {
         area: null,
         distance_km: 1.2,
         consultation_fee: null,
-        photo_ref: null,
+        has_photo: false,
         clinic_name: null,
         experience_years: null,
         languages: [],
@@ -149,7 +149,7 @@ describe("fetchFeaturedDoctors (T05b - real search API wiring)", () => {
         area: "Medininagar Rd",
         distance_km: 1.2,
         consultation_fee: null,
-        photo_ref: null,
+        has_photo: false,
         clinic_name: null,
         experience_years: null,
         languages: [],
@@ -186,7 +186,7 @@ describe("fetchFeaturedDoctors (T05b - real search API wiring)", () => {
         area: null,
         distance_km: 1.2,
         consultation_fee: null,
-        photo_ref: null,
+        has_photo: false,
         clinic_name: "City General Clinic",
         experience_years: 12,
         languages: ["Hindi", "English"],
@@ -231,25 +231,25 @@ describe("fetchFeaturedDoctors (T05b - real search API wiring)", () => {
 });
 
 describe("fetchFeaturedDoctors (#962 - photo + featured slice)", () => {
-  it("passes the search payload photo_ref straight through", async () => {
+  it("passes the search payload photo presence flag straight through", async () => {
     vi.stubGlobal(
       "fetch",
       vi.fn().mockResolvedValue(
         jsonResponse({
           fell_back: false,
           items: [
-            directoryRow({ partner_id: 1, photo_ref: "doctor/1/photo.jpg" }),
-            directoryRow({ partner_id: 2, photo_ref: null }),
+            directoryRow({ partner_id: 1, has_photo: true }),
+            directoryRow({ partner_id: 2, has_photo: false }),
           ],
         }),
       ),
     );
 
     const cards = await fetchFeaturedDoctors();
-    expect(cards[0].photo_ref).toBe("doctor/1/photo.jpg");
-    // A null ref rides through as null (never invented) so the card can
-    // fall back to its initials avatar.
-    expect(cards[1].photo_ref).toBeNull();
+    expect(cards[0].has_photo).toBe(true);
+    // A false flag stays false (never invented), so the card can fall back
+    // to its initials avatar.
+    expect(cards[1].has_photo).toBe(false);
   });
 
   it("caps the featured slice at the nearest 8, preserving search order", async () => {

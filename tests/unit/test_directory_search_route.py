@@ -179,6 +179,7 @@ def test_search_serializes_unset_fee_as_null() -> None:
                 area=DEFAULT_SERVICE_AREA_NAME,
                 distance_km=3.0,
                 verified=True,
+                has_photo=False,
             )
         ],
         fell_back=False,
@@ -207,6 +208,7 @@ def test_search_disallowed_fields_never_serialized() -> None:
                 area=DEFAULT_SERVICE_AREA_NAME,
                 distance_km=1.2,
                 verified=True,
+                has_photo=False,
             )
         ],
         fell_back=False,

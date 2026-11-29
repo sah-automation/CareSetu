@@ -673,7 +673,7 @@ class DirectoryFacade:
             )
         return DirectorySearchView(
             fell_back=fell_back,
-            items=[DirectoryEntry(**item) for item in raw_items],
+            items=[DirectoryEntry(**{"has_photo": False, **item}) for item in raw_items],
         )
 
     async def _cached_ids_still_valid(

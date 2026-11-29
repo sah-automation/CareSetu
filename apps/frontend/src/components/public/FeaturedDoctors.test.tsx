@@ -40,6 +40,7 @@ vi.mock("@/lib/directory/featured", () => ({
 
 vi.mock("@/lib/directory/usePartnerPhotoSource", () => ({
   usePartnerPhotoSource: vi.fn(() => ({ src: null, absent: false })),
+  presencePhotoSource: (present: boolean) => ({ kind: "presence", present }),
 }));
 
 // Import after the mock declaration so the suite binds the mocked function.
@@ -57,7 +58,7 @@ const CARDS: FeaturedDoctor[] = [
     area: "Medininagar Rd",
     distance_km: 1.2,
     consultation_fee: 30000,
-    photo_ref: "doctor/1/photo.jpg",
+    has_photo: true,
     clinic_name: null,
     experience_years: 12,
     languages: ["Hindi", "English"],
@@ -71,7 +72,7 @@ const CARDS: FeaturedDoctor[] = [
     area: null,
     distance_km: 3.4,
     consultation_fee: null,
-    photo_ref: null,
+    has_photo: false,
     clinic_name: "Seva Nursing Home",
     experience_years: null,
     languages: [],
@@ -470,8 +471,14 @@ describe("FeaturedDoctors carousel (#962)", () => {
     );
 
     // Photo source resolves through the same hook the directory card uses.
-    expect(mockPhotoSource).toHaveBeenCalledWith(1, "doctor/1/photo.jpg");
-    expect(mockPhotoSource).toHaveBeenCalledWith(2, null);
+    expect(mockPhotoSource).toHaveBeenCalledWith(1, {
+      kind: "presence",
+      present: true,
+    });
+    expect(mockPhotoSource).toHaveBeenCalledWith(2, {
+      kind: "presence",
+      present: false,
+    });
 
     const images = screen.getAllByRole("img");
     expect(images).toHaveLength(1);

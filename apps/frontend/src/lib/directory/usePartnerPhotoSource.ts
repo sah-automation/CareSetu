@@ -15,7 +15,21 @@ const PHOTO_NOT_FOUND_CODES: ReadonlySet<string> = new Set([
 
 export type PartnerPhotoReader = (partnerId: number) => Promise<Blob>;
 
-export type PartnerPhotoSourceInput = string | boolean | null;
+export type PartnerPhotoSourceRequest =
+  | { readonly kind: "presence"; readonly present: boolean }
+  | { readonly kind: "reference"; readonly ref: string | null };
+
+export function presencePhotoSource(
+  present: boolean,
+): PartnerPhotoSourceRequest {
+  return { kind: "presence", present };
+}
+
+export function referencePhotoSource(
+  ref: string | null,
+): PartnerPhotoSourceRequest {
+  return { kind: "reference", ref };
+}
 
 export interface PartnerPhotoSource {
   src: string | null;
@@ -30,13 +44,19 @@ interface ResolvedPhoto {
 interface CacheEntry {
   ready: Promise<ResolvedPhoto>;
   holders: number;
-  source: PartnerPhotoSourceInput;
+  sourceKey: string;
 }
 
 const NO_SOURCE: PartnerPhotoSource = { src: null, absent: false };
 const ABSENT: PartnerPhotoSource = { src: null, absent: true };
 
 const CACHE = new Map<number, CacheEntry>();
+
+function requestKey(request: PartnerPhotoSourceRequest): string {
+  return request.kind === "presence"
+    ? `presence:${JSON.stringify(request.present)}`
+    : `reference:${JSON.stringify(request.ref)}`;
+}
 
 async function resolveStoredPhoto(
   read: PartnerPhotoReader,
@@ -54,18 +74,18 @@ async function resolveStoredPhoto(
 
 function acquire(
   partnerId: number,
-  photoSource: PartnerPhotoSourceInput,
+  sourceKey: string,
   read: PartnerPhotoReader,
 ): CacheEntry {
   const cached = CACHE.get(partnerId);
-  if (cached !== undefined && cached.source === photoSource) {
+  if (cached !== undefined && cached.sourceKey === sourceKey) {
     cached.holders += 1;
     return cached;
   }
   const entry: CacheEntry = {
     ready: resolveStoredPhoto(read, partnerId),
     holders: 1,
-    source: photoSource,
+    sourceKey,
   };
   CACHE.set(partnerId, entry);
   return entry;
@@ -81,15 +101,18 @@ function release(partnerId: number, entry: CacheEntry): void {
 
 export function usePartnerPhotoSource(
   partnerId: number,
-  photoSource: PartnerPhotoSourceInput,
+  request: PartnerPhotoSourceRequest,
   read: PartnerPhotoReader = fetchPartnerPhoto,
 ): PartnerPhotoSource {
   const [source, setSource] = useState<PartnerPhotoSource>(NO_SOURCE);
   const reader = useRef(read);
   reader.current = read;
+  const key = requestKey(request);
+  const shouldRead =
+    request.kind === "presence" ? request.present : request.ref !== null;
 
   useEffect(() => {
-    if (photoSource === null || photoSource === false) {
+    if (!shouldRead) {
       setSource(NO_SOURCE);
       return;
     }
@@ -100,7 +123,7 @@ export function usePartnerPhotoSource(
     let live = true;
     let objectUrl: string | null = null;
     setSource(NO_SOURCE);
-    const entry = acquire(partnerId, photoSource, reader.current);
+    const entry = acquire(partnerId, key, reader.current);
 
     void entry.ready.then((resolved) => {
       if (!live) return;
@@ -119,7 +142,7 @@ export function usePartnerPhotoSource(
       }
       release(partnerId, entry);
     };
-  }, [partnerId, photoSource]);
+  }, [partnerId, key, shouldRead]);
 
   return source;
 }

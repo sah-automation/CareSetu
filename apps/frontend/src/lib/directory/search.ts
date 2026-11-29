@@ -56,11 +56,12 @@ export type Specialty = (typeof DIRECTORIES_SPECIALTIES)[number];
  * #965 (backend #964): widened with the card-redesign band from the doctor's
  * declared profile - `clinic_name`, `experience_years`, `languages`,
  * `address_line` and `city` - so the interface mirrors the backend
- * `DirectoryEntry` payload exactly and TypeScript catches any drift. */
+ * `DirectoryEntry` payload exactly and TypeScript catches any drift.
+ * #989 adds the boolean-only `has_photo` presence flag; no artifact ref is
+ * part of this public shape. */
 export interface DirectoryEntry {
   partner_id: number;
   has_photo: boolean;
-  photo_ref?: string | null;
   practice_name: string | null;
   partner_type: ProviderType;
   specialty: string | null;
@@ -101,9 +102,7 @@ function isDirectoryEntry(value: unknown): value is DirectoryEntry {
   return (
     typeof record.partner_id === "number" &&
     typeof record.has_photo === "boolean" &&
-    (record.photo_ref === undefined ||
-      record.photo_ref === null ||
-      typeof record.photo_ref === "string") &&
+    !("photo_ref" in record) &&
     (typeof record.practice_name === "string" ||
       record.practice_name === null) &&
     (record.partner_type === "doctor" ||

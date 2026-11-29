@@ -24,6 +24,7 @@ const { emitPartnerSelected, usePartnerPhotoSource } = vi.hoisted(() => ({
 vi.mock("@/lib/directory/emit", () => ({ emitPartnerSelected }));
 vi.mock("@/lib/directory/usePartnerPhotoSource", () => ({
   usePartnerPhotoSource,
+  presencePhotoSource: (present: boolean) => ({ kind: "presence", present }),
 }));
 
 function entry(overrides: Partial<DirectoryEntry>): DirectoryEntry {
@@ -116,7 +117,10 @@ describe("DirectoryCard layout", () => {
       />,
     );
 
-    expect(usePartnerPhotoSource).toHaveBeenCalledWith(1, true);
+    expect(usePartnerPhotoSource).toHaveBeenCalledWith(1, {
+      kind: "presence",
+      present: true,
+    });
     expect(screen.getByAltText("Dr. A. Kumar's photo")).toHaveAttribute(
       "src",
       "blob:photo-1",
@@ -157,7 +161,32 @@ describe("DirectoryCard layout", () => {
         distanceLabel="1.2 km"
       />,
     );
-    expect(usePartnerPhotoSource).toHaveBeenCalledWith(1, false);
+    expect(usePartnerPhotoSource).toHaveBeenCalledWith(1, {
+      kind: "presence",
+      present: false,
+    });
+    expect(screen.getByText("AK")).toBeInTheDocument();
+    expect(screen.queryByRole("img")).not.toBeInTheDocument();
+  });
+
+  it("falls back to initials when the image itself fails to render", () => {
+    usePartnerPhotoSource.mockReturnValue({
+      src: "blob:photo-1",
+      absent: false,
+    });
+
+    render(
+      <DirectoryCard
+        entry={entry({ has_photo: true })}
+        typeLabel="Doctors"
+        specialtyLabel="General Physician"
+        verifiedLabel="Verified"
+        distanceLabel="1.2 km"
+      />,
+    );
+
+    fireEvent.error(screen.getByAltText("Dr. A. Kumar's photo"));
+
     expect(screen.getByText("AK")).toBeInTheDocument();
     expect(screen.queryByRole("img")).not.toBeInTheDocument();
   });

@@ -40,7 +40,7 @@ function entry(overrides: Partial<DirectoryEntry> = {}): DirectoryEntry {
     languages: ["Hindi", "English"],
     address_line: "Medininagar Road",
     city: "Daltonganj",
-    photo_ref: null,
+    has_photo: false,
     ...overrides,
   };
 }
