@@ -3,7 +3,7 @@ import { vi } from "vitest";
 
 // Mock HTMLCanvasElement.getContext for axe-core (jsdom doesn't implement canvas)
 if (typeof HTMLCanvasElement !== "undefined") {
-  HTMLCanvasElement.prototype.getContext = vi.fn((contextType) => {
+  HTMLCanvasElement.prototype.getContext = vi.fn((contextType: string) => {
     if (contextType === "2d") {
       return {
         fillRect: vi.fn(),
@@ -31,7 +31,29 @@ if (typeof HTMLCanvasElement !== "undefined") {
         arc: vi.fn(),
         rect: vi.fn(),
         clip: vi.fn(),
-      };
+        canvas: {} as HTMLCanvasElement,
+        globalAlpha: 1,
+        globalCompositeOperation: "source-over",
+        isPointInPath: vi.fn(),
+        isPointInStroke: vi.fn(),
+        shadowBlur: 0,
+        shadowColor: "rgba(0,0,0,0)",
+        shadowOffsetX: 0,
+        shadowOffsetY: 0,
+        strokeStyle: "#000000",
+        fillStyle: "#000000",
+        lineWidth: 1,
+        lineCap: "butt",
+        lineJoin: "miter",
+        miterLimit: 10,
+        font: "10px sans-serif",
+        textAlign: "start",
+        textBaseline: "alphabetic",
+        direction: "inherit",
+        imageSmoothingEnabled: true,
+        imageSmoothingQuality: "low",
+        filter: "none",
+      } as unknown as CanvasRenderingContext2D;
     }
     return null;
   });
