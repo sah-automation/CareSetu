@@ -226,7 +226,7 @@ function resolveAllWith(data: {
         ? null
         : params.outcome
           ? { ...FUNNEL, outcome: params.outcome as ProductOutcome, steps: [] }
-          : (data.funnel ?? FUNNEL),
+          : data.funnel ?? FUNNEL,
     ),
   );
   mockFetchRetentionCohorts.mockImplementation(() =>

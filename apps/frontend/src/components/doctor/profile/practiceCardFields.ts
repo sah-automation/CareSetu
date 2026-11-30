@@ -58,7 +58,9 @@ export interface PracticeFields {
 
 /** The fields the Practice card's validation pass can name. */
 export type PracticeFieldName =
-  "full_name" | "clinic_name" | "experience_years";
+  | "full_name"
+  | "clinic_name"
+  | "experience_years";
 
 export function practiceFromProfile(
   profile: DoctorProfileView,

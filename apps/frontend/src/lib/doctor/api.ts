@@ -320,7 +320,11 @@ export async function listDoctorCases(): Promise<DoctorCasesListView> {
 // against the same partner record, so this module never writes it.
 
 export type DoctorCredentialStatus =
-  "pending" | "verified" | "expired" | "revoked" | "reverification_failed";
+  | "pending"
+  | "verified"
+  | "expired"
+  | "revoked"
+  | "reverification_failed";
 
 export interface DoctorProfileCredential {
   credential_type: string;

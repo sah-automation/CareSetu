@@ -194,7 +194,7 @@ export function DirectoryBrowser({
     const qs = params.toString();
     const base = presetType
       ? DIRECTORY_VARIANT_ROUTES[presetType]
-      : (baseRoute ?? DIRECTORY_ROUTE);
+      : baseRoute ?? DIRECTORY_ROUTE;
     router.replace(qs ? `${base}?${qs}` : base);
   }
 

@@ -13,11 +13,19 @@ import { IDEMPOTENCY_KEY_HEADER, idempotencyKey } from "@/lib/idempotency";
 export type CareCaseStage = "pre_summary" | "prescription_pending" | "closed";
 export type RxSource = "ai_draft" | "manual";
 export type RxStatus =
-  "draft" | "doctor_reviewed" | "rejected" | "issued" | "fulfilled";
+  | "draft"
+  | "doctor_reviewed"
+  | "rejected"
+  | "issued"
+  | "fulfilled";
 export type DoctorInputType = "voice" | "photo" | "text";
 export type SensitiveClass = "normal" | "sensitive" | "restricted";
 export type CloseReason =
-  "patient_withdrawn" | "doctor_rejected" | "no_show" | "duplicate" | "system";
+  | "patient_withdrawn"
+  | "doctor_rejected"
+  | "no_show"
+  | "duplicate"
+  | "system";
 
 export interface CaseDetailView {
   case_id: number;

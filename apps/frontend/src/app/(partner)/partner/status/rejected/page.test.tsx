@@ -59,8 +59,9 @@ mockSession(["partner"]);
 
 describe("PartnerStatusRejectedPage (inside the full shell)", () => {
   it("mounts within the partner AppShell", async () => {
-    const { fetchPartnerMe, fetchRejectionReason } =
-      await import("@/lib/partner/api");
+    const { fetchPartnerMe, fetchRejectionReason } = await import(
+      "@/lib/partner/api"
+    );
     vi.mocked(fetchPartnerMe).mockResolvedValue({
       partner_id: 1,
       status: "Rejected",
@@ -86,8 +87,9 @@ describe("PartnerStatusRejectedPage (inside the full shell)", () => {
   });
 
   it("shows loading skeletons while fetching", async () => {
-    const { fetchPartnerMe, fetchRejectionReason } =
-      await import("@/lib/partner/api");
+    const { fetchPartnerMe, fetchRejectionReason } = await import(
+      "@/lib/partner/api"
+    );
     let resolveMe!: (
       value:
         | import("@/lib/partner/api").PartnerMeView
@@ -121,8 +123,9 @@ describe("PartnerStatusRejectedPage (inside the full shell)", () => {
   });
 
   it("shows real rejection reason from the API", async () => {
-    const { fetchPartnerMe, fetchRejectionReason } =
-      await import("@/lib/partner/api");
+    const { fetchPartnerMe, fetchRejectionReason } = await import(
+      "@/lib/partner/api"
+    );
     vi.mocked(fetchPartnerMe).mockResolvedValue({
       partner_id: 1,
       status: "Rejected",
@@ -152,8 +155,9 @@ describe("PartnerStatusRejectedPage (inside the full shell)", () => {
   });
 
   it("shows error banner when fetch fails and recovers on retry", async () => {
-    const { fetchPartnerMe, fetchRejectionReason } =
-      await import("@/lib/partner/api");
+    const { fetchPartnerMe, fetchRejectionReason } = await import(
+      "@/lib/partner/api"
+    );
     vi.mocked(fetchPartnerMe).mockRejectedValue(new Error("network down"));
     vi.mocked(fetchRejectionReason).mockResolvedValue({
       partner_id: 1,
@@ -267,8 +271,9 @@ describe("PartnerStatusRejectedPage (inside the full shell)", () => {
   });
 
   it("carries the help contact affordance", async () => {
-    const { fetchPartnerMe, fetchRejectionReason } =
-      await import("@/lib/partner/api");
+    const { fetchPartnerMe, fetchRejectionReason } = await import(
+      "@/lib/partner/api"
+    );
     vi.mocked(fetchPartnerMe).mockResolvedValue({
       partner_id: 1,
       status: "Rejected",
@@ -290,8 +295,9 @@ describe("PartnerStatusRejectedPage (inside the full shell)", () => {
   });
 
   it("reads STATUS_POLL_INTERVAL_MS from the shared config module", async () => {
-    const { fetchPartnerMe, fetchRejectionReason } =
-      await import("@/lib/partner/api");
+    const { fetchPartnerMe, fetchRejectionReason } = await import(
+      "@/lib/partner/api"
+    );
 
     vi.mocked(fetchPartnerMe).mockResolvedValue({
       partner_id: 1,
@@ -315,8 +321,9 @@ describe("PartnerStatusRejectedPage (inside the full shell)", () => {
   });
 
   it("redirects to pending when the application moves back under verification", async () => {
-    const { fetchPartnerMe, fetchRejectionReason } =
-      await import("@/lib/partner/api");
+    const { fetchPartnerMe, fetchRejectionReason } = await import(
+      "@/lib/partner/api"
+    );
     vi.mocked(fetchPartnerMe).mockResolvedValue({
       partner_id: 1,
       status: "Under Verification",
@@ -336,8 +343,9 @@ describe("PartnerStatusRejectedPage (inside the full shell)", () => {
   });
 
   it("redirects to the partner home when polling finds the operator activated it", async () => {
-    const { fetchPartnerMe, fetchRejectionReason } =
-      await import("@/lib/partner/api");
+    const { fetchPartnerMe, fetchRejectionReason } = await import(
+      "@/lib/partner/api"
+    );
     vi.mocked(fetchPartnerMe).mockResolvedValue({
       partner_id: 1,
       status: "Active",

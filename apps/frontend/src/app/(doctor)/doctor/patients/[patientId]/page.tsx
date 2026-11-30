@@ -126,7 +126,7 @@ function ContactBlock({
   const ageText = contact.age != null ? String(contact.age) : t.notRecorded;
   const genderText =
     contact.gender != null
-      ? (genders[contact.gender] ?? contact.gender)
+      ? genders[contact.gender] ?? contact.gender
       : t.notRecorded;
   return (
     <div className="rounded-lg border border-hairline bg-surface p-4">

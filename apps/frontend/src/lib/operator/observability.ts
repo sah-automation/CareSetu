@@ -614,7 +614,10 @@ export interface BusinessRead {
  * as a bad query.
  */
 export type ProductOutcome =
-  "completed" | "abandoned" | "errored" | "re_recorded";
+  | "completed"
+  | "abandoned"
+  | "errored"
+  | "re_recorded";
 
 /** One window's distinct actors, split by kind (#741). */
 export interface ActiveUserWindow {

@@ -45,11 +45,11 @@ AC:
 - **The stylesheet "modification" is fake.** `.gitattributes` says `* text=auto` with **no `.css` rule**, and `core.autocrlf=true`. The index records `size: 1965` for `doneScreen.module.css`; the file on disk is 1848 bytes with 117 LF and 0 CRLF (1848 + 117 = 1965, i.e. the index still holds the CRLF checkout). Something rewrote the file with LF endings. `git diff` normalizes both sides and reports no change; `git status` compares stat and reports ` M`. `git update-index --refresh` does **not** clear it (it only compares stat and prints `needs update`, exit 1). What clears it is re-normalizing the entry - `git add <path>` (the filtered blob is unchanged, so this stages nothing) or `git checkout -- <path>` (restores the CRLF worktree copy). Pick one, verify `git diff --exit-code` is still 0 afterwards, and record the choice in the issue per AC-1.
 - **The baseline is not one number - it is 11 deterministic failures plus 1 intermittent one, and both live in exactly two files.** Measured 2026-09-27 on `main` at `b6864ea`, six full-suite runs:
 
-  | Command | Result |
+  | Command                                  | Result               |
   | :--------------------------------------- | :------------------- | ---------------------------------- | ------------------- |
-  | `npm run test:unit:frontend` x3 | `Test Files 2 failed | 99 passed (101)`, `Tests 11 failed | 1521 passed (1532)` |
-  | `npm run test:unit:frontend` x2 | `Tests 12 failed     | 1520 passed (1532)` |
-  | `npx vitest run --root apps/frontend` x1 | `Tests 13 failed     | 1519 passed (1532)` |
+  | `npm run test:unit:frontend` x3          | `Test Files 2 failed | 99 passed (101)`, `Tests 11 failed | 1521 passed (1532)` |
+  | `npm run test:unit:frontend` x2          | `Tests 12 failed     | 1520 passed (1532)`                |
+  | `npx vitest run --root apps/frontend` x1 | `Tests 13 failed     | 1519 passed (1532)`                |
 
   The deterministic core, which reproduces in isolation:
 

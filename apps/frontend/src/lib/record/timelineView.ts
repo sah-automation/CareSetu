@@ -11,7 +11,11 @@ import type { RecordEntryType, RecordEntryView } from "@/lib/record/api";
 // settlement entry is real in the schema vocabulary but has no dedicated
 // filter chip - it surfaces only under All.
 export type RecordFilter =
-  "all" | "consultation" | "prescription" | "lab_report" | "metric";
+  | "all"
+  | "consultation"
+  | "prescription"
+  | "lab_report"
+  | "metric";
 
 // Chip order per the binding prototype (#entry-filters): All | Consultations
 // | Prescriptions | Lab results | Metrics. The ratified filter-bar outcome
@@ -360,7 +364,11 @@ export const ENTRY_TONE: Record<RecordEntryType, EntryTone> = {
 // `record.badge` dictionary (no re-keying). Kept beside ENTRY_TONE so a new
 // entry type is wired exactly once, in the view-model seam.
 export type TypeBadgeKey =
-  "consultation" | "prescription" | "labReport" | "metric" | "settlement";
+  | "consultation"
+  | "prescription"
+  | "labReport"
+  | "metric"
+  | "settlement";
 
 export const TYPE_BADGE_KEY: Record<RecordEntryType, TypeBadgeKey> = {
   consultation: "consultation",

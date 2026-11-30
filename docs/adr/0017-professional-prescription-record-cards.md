@@ -33,12 +33,12 @@ The patient timeline `prescription` entry carries the decision-rich shape:
       "name": "Amlodipine",
       "dose": "5 mg",
       "frequency": "once daily",
-      "duration": "30 tablets",
-    },
+      "duration": "30 tablets"
+    }
   ],
   "attributed_doctor_name": "Dr. A. Kumar", // absent -> neutral copy ("issued by your care team")
   "fulfillment_order_id": null, // present only on "delivered" entries
-  "chemist_name": null, // RESERVED for Phase 10 `order.delivered` (MOD-008)
+  "chemist_name": null // RESERVED for Phase 10 `order.delivered` (MOD-008)
 }
 ```
 

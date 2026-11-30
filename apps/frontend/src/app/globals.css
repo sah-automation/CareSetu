@@ -78,8 +78,7 @@
 .home-hero-bg {
   position: relative;
   overflow: hidden;
-  background:
-    radial-gradient(
+  background: radial-gradient(
       56rem 28rem at 12% -10%,
       rgba(15, 118, 110, 0.14),
       transparent 60%

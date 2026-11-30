@@ -89,8 +89,8 @@ export function DoctorPickCard({
 
   const practiceLine =
     entry.partner_type === "doctor"
-      ? (entry.clinic_name ?? entry.area ?? "")
-      : (entry.area ?? "");
+      ? entry.clinic_name ?? entry.area ?? ""
+      : entry.area ?? "";
 
   const experienceLabel =
     entry.experience_years != null

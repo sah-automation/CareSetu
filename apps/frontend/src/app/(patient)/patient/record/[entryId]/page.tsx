@@ -243,7 +243,7 @@ export default function EntryDetailPage() {
               >
                 {filename
                   ? filename.slice(0, 2).toUpperCase()
-                  : (card?.title?.slice(0, 2).toUpperCase() ?? "??")}
+                  : card?.title?.slice(0, 2).toUpperCase() ?? "??"}
               </span>
               <div>
                 <strong className="text-base">

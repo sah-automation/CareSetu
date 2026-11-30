@@ -33,7 +33,12 @@ export const MAX_INTAKE_POLLS = 15;
 
 /** The voice intake page's interactive stages (mirrors the prototype states). */
 export type VoiceStage =
-  "idle" | "recording" | "preview" | "pending" | "poor" | "done";
+  | "idle"
+  | "recording"
+  | "preview"
+  | "pending"
+  | "poor"
+  | "done";
 
 /** Format seconds as a mm:ss stopwatch readout. */
 export function fmtDuration(totalSeconds: number): string {

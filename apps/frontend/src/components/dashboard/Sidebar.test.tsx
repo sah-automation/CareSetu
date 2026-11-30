@@ -519,16 +519,14 @@ describe("Sidebar #574 collapse control placement", () => {
     // The name flips polarity for the same reason: it names the action, and
     // the glyph points the way the rail travels. The two states must not
     // render the same icon, or a stale chevron would invite the wrong click.
-    const expanded = screen
-      .getByTestId("sidebar-toggle")
-      .querySelector("svg")?.innerHTML;
+    const expanded = screen.getByTestId("sidebar-toggle").querySelector("svg")
+      ?.innerHTML;
     expect(expanded).toBeTruthy();
     unmount();
 
     renderDoctor(true);
-    const collapsed = screen
-      .getByTestId("sidebar-toggle")
-      .querySelector("svg")?.innerHTML;
+    const collapsed = screen.getByTestId("sidebar-toggle").querySelector("svg")
+      ?.innerHTML;
     expect(collapsed).toBeTruthy();
     expect(collapsed).not.toBe(expanded);
   });

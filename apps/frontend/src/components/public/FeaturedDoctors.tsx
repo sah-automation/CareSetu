@@ -139,8 +139,8 @@ function DoctorCard({
   const practiceLine = doctor.clinic_name ?? doctor.area ?? "";
   const experienceLabel =
     doctor.experience_years != null
-      ? (dir.experienceYears?.(doctor.experience_years) ??
-        `${doctor.experience_years} years experience`)
+      ? dir.experienceYears?.(doctor.experience_years) ??
+        `${doctor.experience_years} years experience`
       : null;
   const specialtyLine = [
     doctor.specialty ? specialtyLabel(lang, doctor.specialty) : null,

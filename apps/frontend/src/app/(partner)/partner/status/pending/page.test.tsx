@@ -59,8 +59,9 @@ mockSession(["partner"]);
 
 describe("PartnerStatusPendingPage (inside the full shell)", () => {
   it("mounts within the partner AppShell behind the session guard's group", async () => {
-    const { fetchPartnerMe, fetchPartnerVerification } =
-      await import("@/lib/partner/api");
+    const { fetchPartnerMe, fetchPartnerVerification } = await import(
+      "@/lib/partner/api"
+    );
     vi.mocked(fetchPartnerMe).mockResolvedValue({
       partner_id: 1,
       status: "Under Verification",
@@ -87,8 +88,9 @@ describe("PartnerStatusPendingPage (inside the full shell)", () => {
   });
 
   it("shows loading skeletons while fetching", async () => {
-    const { fetchPartnerMe, fetchPartnerVerification } =
-      await import("@/lib/partner/api");
+    const { fetchPartnerMe, fetchPartnerVerification } = await import(
+      "@/lib/partner/api"
+    );
     let resolveMe!: (
       value:
         | import("@/lib/partner/api").PartnerMeView
@@ -122,8 +124,9 @@ describe("PartnerStatusPendingPage (inside the full shell)", () => {
   });
 
   it("shows real partner data after fetch", async () => {
-    const { fetchPartnerMe, fetchPartnerVerification } =
-      await import("@/lib/partner/api");
+    const { fetchPartnerMe, fetchPartnerVerification } = await import(
+      "@/lib/partner/api"
+    );
     vi.mocked(fetchPartnerMe).mockResolvedValue({
       partner_id: 1,
       status: "Under Verification",
@@ -159,8 +162,9 @@ describe("PartnerStatusPendingPage (inside the full shell)", () => {
   });
 
   it("does not render a stale 'Verifying scope' row from a prior round", async () => {
-    const { fetchPartnerMe, fetchPartnerVerification } =
-      await import("@/lib/partner/api");
+    const { fetchPartnerMe, fetchPartnerVerification } = await import(
+      "@/lib/partner/api"
+    );
     vi.mocked(fetchPartnerMe).mockResolvedValue({
       partner_id: 1,
       status: "Under Verification",
@@ -189,8 +193,9 @@ describe("PartnerStatusPendingPage (inside the full shell)", () => {
   });
 
   it("shows error banner when fetch fails and recovers on retry", async () => {
-    const { fetchPartnerMe, fetchPartnerVerification } =
-      await import("@/lib/partner/api");
+    const { fetchPartnerMe, fetchPartnerVerification } = await import(
+      "@/lib/partner/api"
+    );
     vi.mocked(fetchPartnerMe).mockRejectedValue(new Error("network down"));
     vi.mocked(fetchPartnerVerification).mockResolvedValue({
       partner_id: 1,
@@ -225,8 +230,9 @@ describe("PartnerStatusPendingPage (inside the full shell)", () => {
   });
 
   it("carries the help contact affordance", async () => {
-    const { fetchPartnerMe, fetchPartnerVerification } =
-      await import("@/lib/partner/api");
+    const { fetchPartnerMe, fetchPartnerVerification } = await import(
+      "@/lib/partner/api"
+    );
     vi.mocked(fetchPartnerMe).mockResolvedValue({
       partner_id: 1,
       status: "Under Verification",
@@ -247,8 +253,9 @@ describe("PartnerStatusPendingPage (inside the full shell)", () => {
   });
 
   it("reads STATUS_POLL_INTERVAL_MS from the shared config module", async () => {
-    const { fetchPartnerMe, fetchPartnerVerification } =
-      await import("@/lib/partner/api");
+    const { fetchPartnerMe, fetchPartnerVerification } = await import(
+      "@/lib/partner/api"
+    );
 
     vi.mocked(fetchPartnerMe).mockResolvedValue({
       partner_id: 1,

@@ -27,7 +27,9 @@ export interface StaffLoginValues {
 export type StaffLoginRole = "partner" | "operator";
 
 export type StaffLoginFieldError =
-  "phoneInvalid" | "codeRequired" | "codeInvalid";
+  | "phoneInvalid"
+  | "codeRequired"
+  | "codeInvalid";
 
 export interface StaffLoginFieldErrors {
   phone?: StaffLoginFieldError;

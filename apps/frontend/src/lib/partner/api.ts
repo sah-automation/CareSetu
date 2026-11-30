@@ -18,7 +18,10 @@ export type CredentialType =
   | "pharmacist_registration";
 
 export type PartnerStatus =
-  "Registered" | "Under Verification" | "Active" | "Rejected";
+  | "Registered"
+  | "Under Verification"
+  | "Active"
+  | "Rejected";
 
 export interface RegisterPartnerResult {
   partner_id: number;
