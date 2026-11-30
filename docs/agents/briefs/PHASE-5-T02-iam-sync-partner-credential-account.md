@@ -55,3 +55,7 @@ Acceptance criteria (from #245 body):
 - Role grant/deny on `partner.activated`/`partner.rejected` is explicitly a DIFFERENT ticket (#248) - do not implement the consumer here.
 - The `partner` role status values are `('Active','Suspended')` - the deny path in #248 flips `Active -> Suspended`, so keep the grant insert/update compatible.
 - Keep the coordinator (`facade.py`) delegation + re-export style identical to the existing sub-facade pattern so the `IamFacade` public surface stays the only legal cross-module import target (ADR-0006).
+
+
+
+

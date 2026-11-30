@@ -42,3 +42,7 @@ Acceptance criteria (from #261):
 - `iam/facade.py` and `session_facade.py` names: an operator login might be `issue_operator_session(code=...)` taking the TOTP code. Keep the existing `require_operator` RBAC seam in `app/gateway/rbac.py` untouched.
 - Unit tests on this repo use the `_FakeResult`/`_FakeScalar` mock idiom for rowcount/scalar reads - follow it, and do NOT sleep real time; inject a clock/pyotp time for window math (the repo injects `clock` elsewhere, e.g. CircuitBreaker).
 - Check whether pyotp / an RFC-6238 impl is already a dependency; if not, add it to `pyproject.toml` (extend existing test). Keep secrets handling per security-phii-standards (no plaintext secret in logs; decrypt at verify time only).
+
+
+
+

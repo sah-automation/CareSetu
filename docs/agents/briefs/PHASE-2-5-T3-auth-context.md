@@ -46,3 +46,7 @@ Acceptance criteria (verbatim):
 - `StoredSession` shape from `session.ts`: `{ jwt: string, refresh_token: string, scope: string, identity_id: string, phone: string }`. AuthContext reads this on mount.
 - The cookie to clear on logout is `caresetu.access_jwt` (set by backend T1). Use `document.cookie` to clear it since it's httpOnly and JS can't read it, but can set it to expired.
 - Do NOT create the `GET /v1/me` endpoint - that is out of scope for this ticket.
+
+
+
+

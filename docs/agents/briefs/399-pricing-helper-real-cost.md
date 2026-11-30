@@ -36,3 +36,7 @@ A per-model pricing helper computes `cost_paise = input_tokens * price_in + outp
 - Blocked by #398; gate your finalize-write on the result carrying token fields from #398
 - `intake_ai_jobs` already has `input_tokens`/`output_tokens`/`cost_paise` nullable columns - no migration needed
 - Payment math precedent lives in `phase0/harness/` (Whisper/Gemini pricing) as historical reference only; the app gets a new minimal helper
+
+
+
+

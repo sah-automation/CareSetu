@@ -50,3 +50,7 @@ Acceptance criteria:
 - `Usage` requires `cost_inr` + `tier`; use Whisper's published per-second pricing, the same tier vocabulary as `gemini.py`.
 - Confidence is provider-self-reported in `structure` (`structuring_confidence` key); a missing confidence is treated as flagged - do not invent a confidence.
 - Throwaway PHASE-0 code: keep the adapter under `phase0/harness/providers/`, no production wiring.
+
+
+
+

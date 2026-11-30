@@ -48,3 +48,7 @@
 - Route group and IA follow C2a: pages under `(operator)/operator/observability/*` (cost, usage, quality, health), sharing the overview page's `LoadStatus` / retry / empty closure.
 - Adopt the chart primitive lazily and measure it: `/operator` is the channel the `NFR-003` gate already covers. If the page lands over budget, record the finding rather than raising the ceiling.
 - Prior art: the C2a overview page is the composition template; `components/ui/*` shows the local-token component shape to follow.
+
+
+
+

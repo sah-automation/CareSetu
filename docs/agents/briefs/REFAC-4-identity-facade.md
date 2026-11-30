@@ -71,3 +71,7 @@ Total: ~6.0K tokens
 - `register_patient` uses: `normalize_phone` (from domain/phone), `_lock_identity` (from shared), `evaluate_resend` (from domain/resend), `_invalidate_pending_challenges` (from shared), `_issue_challenge` (from shared), `evaluate_failure` (from domain/lockout), events, outbox write, `otp_sender`.
 - After this ticket, `facade.py` is a thin coordinator: constructor creates all three sub-facades, `emit_access_denied` stays directly, and 7 delegation methods forward to sub-facades. Re-export all result models.
 - The coordinator's `__init__` signature must remain identical to today's `IamFacade.__init__` for backward compatibility with `app/main.py` and all tests.
+
+
+
+

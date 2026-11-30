@@ -34,3 +34,7 @@ For this ticket: `npm run test:unit:backend`.
 - Place in `modules/audit/domain/event_filter.py` or similar within the audit module.
 - Regulated acts: consent lifecycle, record access/denial, prescriptions, diagnostics, settlements, partner decisions, patient lifecycle.
 - Operational (skip): notifications, OTPs, metrics, order lifecycle, intake pipeline, case consult.
+
+
+
+

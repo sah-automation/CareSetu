@@ -43,3 +43,7 @@ Acceptance criteria:
 - The 3-second floor is enforced and surfaces a plain-language re-record-or-type prompt (wired to the server unusable-audio signal) - never a silent proceed.
 - Upload retry with backoff must not lose a partial capture on flaky connections.
 - In-button Structuring state on submit (no blocking spinner), then advance to pre-summary review.
+
+
+
+

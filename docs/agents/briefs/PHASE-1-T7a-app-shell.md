@@ -38,3 +38,7 @@ Acceptance criteria:
 - Config is env-driven (DB URL at minimum) and shared - the worker (#30) and gateway (#29) build on it.
 - No business routes in this ticket.
 - Baselines verified green on 2026-08-10.
+
+
+
+

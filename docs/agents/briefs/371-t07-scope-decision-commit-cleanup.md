@@ -1,6 +1,6 @@
-﻿# Brief - 371 T07 Document scope decision + separate unrelated commits
+# Brief - 371 T07 Document scope decision + separate unrelated commits
 
-**Ticket:** #371 Â· **Parent:** #364 Â· **Refreshed:** 2026-09-09
+**Ticket:** #371 · **Parent:** #364 · **Refreshed:** 2026-09-09
 **Reading surface:** ~3K tokens (budget 10K) - within budget
 
 ## Scope
@@ -17,7 +17,7 @@ Acceptance criteria (from ticket):
 
 1. `git log --oneline -30` for the Phase 7 T17 area and commit fd682a1 - to see what was bundled together (~0.5K tokens)
 2. `git show fd682a1 --stat` - the file-level split surface (which files are Phase 7 code, which are docs briefs, which are partner-module changes) (~0.5K tokens)
-3. `docs/roadmap/implementation-roadmap.md` Â§phase-7 - the scope boundary that save_patient_pre_summary_edits crossed (~1K tokens)
+3. `docs/roadmap/implementation-roadmap.md` §phase-7 - the scope boundary that save_patient_pre_summary_edits crossed (~1K tokens)
 4. Where Phase 7 release notes live - to add the "delivered beyond scope" note (~0.3K tokens)
 5. `apps/backend/modules/intake/facade.py` - `save_patient_pre_summary_edits` (line 474) to confirm the delivered scope (~0.7K tokens)
 
@@ -45,3 +45,7 @@ Acceptance criteria (from ticket):
 - Per repo AGENTS.md and the to-tickets skill: do NOT modify or close the parent issue #364; this ticket only cleans the commit history and documents the scope decision.
 - The recommended decision is to KEEP save_patient_pre_summary_edits (it is fully implemented, tested, useful) and document it as "delivered beyond scope" rather than remove it.
 - If the Phase 7 commit was already pushed, an interactive rebase that rewrites shared history is risky - prefer the follow-up revert approach for partner-module changes. Follow resolving-merge-conflicts / normal git hygiene; do not force-push without confirmation.
+
+
+
+

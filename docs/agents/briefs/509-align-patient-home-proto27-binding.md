@@ -69,3 +69,7 @@ Acceptance (from User Story list, faithful):
 - **Never ship the binding's demo KPI (128/84) or the "Log today's BP" CTA** - an existing home test asserts the fabricated value never renders.
 - The parent #498 must remain OPEN (do not close or modify it beyond this chain driving it).
 - Prior briefs for the nine rework tickets live in this same `briefs/` dir (#499-#508) if the implementer wants acceptance context; the #508 review brief summarizes the combined baseline.
+
+
+
+

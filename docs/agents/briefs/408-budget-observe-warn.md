@@ -35,3 +35,7 @@ The AI budget is observe-and-warn only: spend is reported against the configured
 - Blocked by #399 (real cost makes the meter meaningful); the SQL read path and Settings knob remain untouched - no migration, no wiring (Phase 14 owns dashboard/alert)
 - This is a DELIBERATE recorded deviation from spec #344 (`NFR-001`) - the deviation must be stated in the roadmap decision-note area and the docstring, not silently changed
 - `docs/archive/` is superseded; do not reconcile anything there - only the live docs listed
+
+
+
+

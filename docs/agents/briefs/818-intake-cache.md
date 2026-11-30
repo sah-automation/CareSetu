@@ -1,7 +1,7 @@
-# Brief — 818 Patient intake detail and pre-summary cache (PHI-gated)
+# Brief - 818 Patient intake detail and pre-summary cache (PHI-gated)
 
 **Ticket:** #818 · **Parent:** #811 · **Refreshed:** 2026-11-01
-**Reading surface:** ~3.5K tokens (budget 10K) — within budget
+**Reading surface:** ~3.5K tokens (budget 10K) - within budget
 
 ## Scope
 
@@ -18,11 +18,11 @@ Acceptance criteria (verbatim):
 
 ## Read-list (in order)
 
-1. `app/cache.py` from #816 — namespace, get/set/invalidate, PHI gate, metrics (~0.8K).
-2. `modules/intake/facade.py` — `get_intake`, `get_pre_summary`, `submit_intake`, `save_patient_pre_summary_edits`, `mark_pre_summary_reviewed` (~0.9K).
-3. `modules/intake/adapters/routes.py` — patient detail and pre-summary routes (~0.4K).
-4. `tests/unit/test_directory_cache.py` — fake-Redis pattern (~0.5K).
-5. `tests/integration/test_intake_closed_loop.py` — intake integration prior art (~0.5K).
+1. `app/cache.py` from #816 - namespace, get/set/invalidate, PHI gate, metrics (~0.8K).
+2. `modules/intake/facade.py` - `get_intake`, `get_pre_summary`, `submit_intake`, `save_patient_pre_summary_edits`, `mark_pre_summary_reviewed` (~0.9K).
+3. `modules/intake/adapters/routes.py` - patient detail and pre-summary routes (~0.4K).
+4. `tests/unit/test_directory_cache.py` - fake-Redis pattern (~0.5K).
+5. `tests/integration/test_intake_closed_loop.py` - intake integration prior art (~0.5K).
 
 ## Do NOT read
 
@@ -30,14 +30,14 @@ Acceptance criteria (verbatim):
 
 ## Baseline verify (must pass before the first edit)
 
-- `npm run test:unit:backend` — green after #816.
-- `npm run typecheck:backend` — green after #816.
+- `npm run test:unit:backend` - green after #816.
+- `npm run typecheck:backend` - green after #816.
 - Full `npm run typecheck` has a pre-existing frontend declaration failure unrelated to ARCH-P1.
 
 ## Done-verify (acceptance criteria → commands)
 
-- `npm run test:unit:backend` — hit, miss, invalidation, PHI gate off, malformed payload.
-- `npm run test:integration` — second read avoids SQL, invalidation restores a fresh read. Do not treat a skip as a pass.
+- `npm run test:unit:backend` - hit, miss, invalidation, PHI gate off, malformed payload.
+- `npm run test:integration` - second read avoids SQL, invalidation restores a fresh read. Do not treat a skip as a pass.
 - `npm run typecheck:backend`.
 
 ## Handoff notes

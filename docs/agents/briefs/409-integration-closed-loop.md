@@ -31,3 +31,7 @@ The integration closed loop proves the whole remediation end to end. The in-test
 - Blocked by #399 (real cost), #401 (transcribe job + egress audit), #404 (stub migrated off legacy), #408 (exhausted meter completes)
 - The closed-loop stub move off `Ext002AiProvider` was started in #404's test migration - this ticket finishes asserting the NEW behavior on top of that migrated harness
 - If PostgreSQL is unreachable locally, the suite skips; do not weaken the assertions to force a local-only pass
+
+
+
+

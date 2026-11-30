@@ -32,3 +32,7 @@ Frontend recording/upload thresholds can no longer silently diverge from the bac
 - Assert the exact pairs: 180000 ms, 3000 ms, 3, 3, 500 ms
 - Backend is the source of truth by rule; a drift is caught here instead of silently diverging
 - Do not pin `INTAKE_POLL_INTERVAL_MS`/`MAX_INTAKE_POLLS` - they are client-only UI pacing
+
+
+
+

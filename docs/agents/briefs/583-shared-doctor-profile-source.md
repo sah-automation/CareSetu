@@ -166,3 +166,7 @@ npm run lint:frontend
 - **Do not add a frontend role gate to the doctor route group.** A non-doctor partner who hand-types a doctor URL passes the cookie-presence proxy and receives the doctor shell, where the read is refused by the API. This is pre-existing and unchanged: the shared source mounts in the same layout that already pins the doctor role, so the exposure is exactly what it was. Worth its own ticket; not this one.
 - **No em-dashes anywhere** in new prose or comments - the `no-em-dash gate` pre-commit hook fails the build on them. Use plain dashes.
 - **The gate was overridden on this ticket.** `/to-brief` measured the reading surface at ~24K against a 10K budget and offered a five-slice re-cut; the requester declined and took it as one ticket. If the session runs out of context before the acceptance checklist is satisfied, that is the expected failure mode - write down where you stopped rather than half-applying the change.
+
+
+
+

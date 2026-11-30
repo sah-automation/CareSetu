@@ -270,3 +270,7 @@ Investigate whether the `(operator)` layout or `AppShell` has an auth guard that
 - Run `npm run lint` and `npm run typecheck` for both
 - Manual E2E: login with wrong TOTP -> should show "Invalid authentication code" error
 - Manual E2E: login with correct TOTP -> should redirect to `/operator`
+
+
+
+

@@ -57,3 +57,7 @@ Methods: `create_rx_draft`, `save_rx_revision`, `approve_prescription`, `reject_
 - `approve_prescription` freezes by: reading the current `care_rx_items`, comparing against `draft_snapshot` to derive `edited_yn`, setting `issued_at = now()`, `attributed_doctor = doctor_id`, `status = ApprovedIssued`. If items cannot be read, approval is blocked. The verification-declaration gate lives behind an interface so a stricter regulatory rule (CFL-002) can slot in.
 - `reject_prescription` sets `status = Rejected`, records rejection on `care_rx_approvals` with reason. Does NOT touch `care_cases.stage`.
 - `get_approved_prescription(rx_id)` filters: `status = ApprovedIssued AND issued_at IS NOT NULL`. This is the Phase-10 read path.
+
+
+
+

@@ -39,3 +39,7 @@ For this ticket: `npm run lint`, `npm run typecheck`, `npm run test:unit:backend
 - Egress rows cite lineage id + exact version and the disclosed entry ids - this is what T8's "who has seen this" trail renders.
 - Denied attempts land in access-history only, never egress.
 - Owner path bypasses the gate entirely by design (consent governs sharing, never own access).
+
+
+
+

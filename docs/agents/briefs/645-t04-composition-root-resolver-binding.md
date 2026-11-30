@@ -66,3 +66,7 @@ The frontend unit suite has one **pre-existing** failure unrelated to this work:
 - **Degrade to null, never raise.** The consent log is the one surface that proves what was shared. A partner outage must not blank it. Every failure path in the closure returns `None`.
 - **Warning lines name the type only.** The existing attribution closure logs a partner id; do not copy that part. For this resolver the id is the thing you must not log.
 - **The construction order already works.** The consent facade is built before the partner facade is bound into anything else, but your closure only _reads_ `app.state.partner_facade` when called, not when defined. Confirm that ordering holds rather than assuming it.
+
+
+
+

@@ -1,6 +1,6 @@
-﻿# Brief - FIX-11 Type ConsentAuditPayload.action as Literal
+# Brief - FIX-11 Type ConsentAuditPayload.action as Literal
 
-**Ticket:** #231 · **Parent:** #209 · **Refreshed:** 2026-08-25
+**Ticket:** #231 � **Parent:** #209 � **Refreshed:** 2026-08-25
 **Reading surface:** ~2K tokens (budget 10K) - within budget
 
 ## Scope
@@ -32,7 +32,7 @@
 - `npm run typecheck` - verify current state
 - `grep -rn "ConsentAuditPayload" apps/backend/modules/` - confirm all call sites
 
-## Done-verify (acceptance criteria → commands)
+## Done-verify (acceptance criteria ? commands)
 
 - `npm run typecheck` passes
 - `npm run test:unit:backend` passes
@@ -45,3 +45,7 @@
 - The `Literal` type needs to be imported from `typing` (already available in Python 3.11+)
 - The values match the `status` CHECK constraint on `consent_consents` and `kind` CHECK constraint on `consent_events`
 - Callers in `facade.py` already pass string literals - just verify they match the literal values
+
+
+
+

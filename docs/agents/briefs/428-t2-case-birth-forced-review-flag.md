@@ -54,3 +54,7 @@ Confirmed green on this tree (HEAD `a472db1`, 2026-09-15): `npm run test:unit:ba
 - The telemetry counters (`pre_summary_ready_count()`, `pre_summary_low_confidence_count()`, `report_filed_count()`) are asserted in `test_care_events.py`; moving them to a dedicated helper must not change their behaviour or the test expectations.
 - The consultations/drafting facade is NOT in scope - the forced-review flag is record-and-surface only (ADR-0015 posture); the handshake's single gate is untouched (that changes in T4 via `mark_consult_complete`).
 - Review the closing comments of #427 (T1) if landed before you start - the `forced_review` column name/default and `pre_summary_id` NOT NULL must match your insert exactly.
+
+
+
+

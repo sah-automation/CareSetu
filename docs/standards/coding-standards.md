@@ -118,3 +118,7 @@ Everything that varies by environment, provider, service, deployment, or scale i
 - **Naming:** `CONSTANT_CASE`, prefixed by component/scope (`SMS_`, `GEMINI_`, `NEXT_PUBLIC_`); sensitive names end in `_KEY`/`_SECRET` and carry no committed value.
 - **Defaults are dev/CI-friendly, never production:** safe local defaults are fine; production values come from the deployment environment.
 - **Precedence:** environment over code default; an explicit CLI flag may override for a one-off local run, but must never be the only way to reach a production path.
+
+
+
+

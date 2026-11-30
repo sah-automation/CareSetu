@@ -190,3 +190,7 @@ There is **no shared scan helper module.** Six suites import `axe-core` and each
 - **No em-dashes anywhere** (lint-gated by the `no-em-dash gate` pre-commit hook) - use simple dashes. The repo's own comments follow this.
 - **This is the chain's last ticket.** #571 owns the atoms and the ring, #572 owns the swap. If you need a change to either, post it as a finding on the parent (#560) rather than absorbing it here - the chain is designed so each ticket is small enough to review on its own.
 - **This brief is the contract.** Read it, not the world. Never read `dictionaries.ts` whole; never read the 1218-line staff suite.
+
+
+
+

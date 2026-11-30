@@ -42,3 +42,7 @@ Acceptance criteria (from #261):
 - Avoid duplicating the `_partner_uuid` mapping in `partner/` - prefer calling the audit seam. If it's private to `audit/domain/consumer.py`, either expose it via the audit facade or accept the mapping via that facade.
 - Keep `PartnerVerificationDetail` backward compatible (additive field only) so the console contract and existing tests don't regress.
 - This is the audit READ side; do not touch audit WRITE/consumer behavior (related #256/T13 audit work remains separate - see its brief).
+
+
+
+

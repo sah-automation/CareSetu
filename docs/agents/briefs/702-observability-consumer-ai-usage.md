@@ -51,3 +51,7 @@ Build MOD-013's event consumer and its exactly-once behaviour: subscribe to `ai_
   2. Ledger table naming: the harness reads `consumed_events`, the plan/issue name it `obs_consumed_events`. B4a must use the table the harness writes, per acceptance criteria "using the shared `run_handler`/ledger harness".
 - Do not reach into `intake.intake_ai_jobs` by cross-schema SQL unless the read-only exception is explicitly registered - aggregation never crosses schemas otherwise.
 - Prior art to copy: the audit consumer (`register_handlers` in `modules.audit.adapters`) for registration, and the Phase-1 round-trip harness for the test.
+
+
+
+

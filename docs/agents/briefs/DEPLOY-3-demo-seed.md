@@ -41,3 +41,7 @@ Acceptance criteria (verbatim):
 - The script reads `DATABASE_URL` from the environment via `get_settings()` - on the deploy path that is the Supabase direct connection string; locally it defaults to the localhost dev database.
 - The script's `__main__` should be defensive: it is a demo convenience, not a load-bearing path - print the demo phone and which OTP surface is enabled, and fail loudly on connection errors.
 - Test surface: the no-op/converge behaviour is best proven by the two-run done-verify against a scratch DB; keep any unit test to the script's pure logic (e.g. output formatting) rather than faking the engine.
+
+
+
+

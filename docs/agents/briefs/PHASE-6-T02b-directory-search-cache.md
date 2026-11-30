@@ -44,3 +44,7 @@ Acceptance criteria (from ticket):
 - Cache key must include the expanded-area flag, otherwise a narrow-area miss could serve a wide-area payload (or vice versa).
 - Tests assert external behavior (which results come back, invalidation happens, stale never surfaces) - not cache internals.
 - Blocked by #313 - starts once the search core lands.
+
+
+
+

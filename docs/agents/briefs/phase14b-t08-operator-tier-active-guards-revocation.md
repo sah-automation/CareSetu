@@ -46,3 +46,7 @@ Admins can promote or demote an operator and deactivate or reactivate an operato
 - Reads use the token claim and converge within the access-token lifetime.
 - Do not allow an operator to change their own tier or active state.
 - Read only the named sections and grep for interfaces by name. Do not read whole files, unrelated modules, or generated files.
+
+
+
+

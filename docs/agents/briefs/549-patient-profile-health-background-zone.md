@@ -41,3 +41,7 @@ AC:
 - Requires #534 + #535 + #548 landed (APIs + the zone shell). The first-save acknowledgement is sent once with the snapshot PUT; later edits omit it, matching the backend ack contract from #534.
 - Missing/denied data on read renders empty/loading states - the backend never returns the snapshot to a doctor through this surface (that is #540), and the client must not fabricate it.
 - No em-dashes anywhere (lint-gated); use simple dashes.
+
+
+
+

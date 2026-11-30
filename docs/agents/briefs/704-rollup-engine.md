@@ -49,3 +49,7 @@ Blocked by #692 child B4a and B4b (consumer + aggregates feed the rollup).
 - Outbox backlog/dead-letter/breaker are the only cross-schema reads the rollup legitimately needs; reuse the dispatcher's `discover_outbox_tables` + outbox-table contract rather than writing new cross-schema SQL (module isolation rule, ADR-0003; the dispatcher/migration harness are the sanctioned readers).
 - Expose the invocation seam as a small async `run_rollup(engine, target_date)` plus a thin runnable entrypoint (mirroring `worker.main`'s `python -m ...` convention) so B5b's GitHub Action can call it without the web process awake.
 - Alert rows carry severity/kind/title and a PHI-free JSON payload only (`error-handling-observability.md` §5).
+
+
+
+

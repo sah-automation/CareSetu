@@ -49,3 +49,7 @@ Acceptance criteria (verbatim):
 - The `/login` route should be a client component (`"use client"`) since it uses hooks and state.
 - Language toggle: reuse `LangToggle` from `shared.tsx`; the i18n strings are in `otpState.ts`.
 - For the "already authenticated" check: use AuthContext's `isAuthenticated` (from T3). If T3 is not yet merged, fall back to checking `readSession()` from `session.ts` and cookie presence.
+
+
+
+

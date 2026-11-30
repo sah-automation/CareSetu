@@ -1,6 +1,6 @@
-﻿# Brief - 490 Prescription-pending workspace empty state
+# Brief - 490 Prescription-pending workspace empty state
 
-**Ticket:** #490 · **Parent:** #479 · **Refreshed:** 2026-09-19
+**Ticket:** #490 � **Parent:** #479 � **Refreshed:** 2026-09-19
 **Reading surface:** ~5.5K tokens (budget 10K) - within budget
 
 ## Scope
@@ -34,7 +34,7 @@ AC:
 - `npm run test:unit:frontend`
 - Known pre-existing (unrelated): frontend homepage parity fails on one Daltonganj string; backend `test_app_shell` demo/OTP + `test_contract_check` fail under the local `DEFAULT_APP_ENVIRONMENT="dev"` override in `apps/backend/app/config.py`.
 
-## Done-verify (acceptance criteria → commands)
+## Done-verify (acceptance criteria ? commands)
 
 - `npm run test:unit:frontend` - empty-state capture, input gating, manual authoring, error-code mapping, parity
 - `npm run typecheck`
@@ -44,3 +44,7 @@ AC:
 - Blockers #480, #481, #487 must land (dual grants, upload route, distinct codes).
 - Manual authoring is load-bearing for ADR-0015 ("an AI outage never strands a patient's visit") - it must be reachable from the UI.
 - The error-code mapping is the core fix for the confusing "Could not generate the AI draft", not cosmetic.
+
+
+
+

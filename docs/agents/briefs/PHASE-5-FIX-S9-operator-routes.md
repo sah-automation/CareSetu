@@ -42,3 +42,7 @@ Acceptance criteria (from #262):
 - The repo's error envelope: 422 handlers like `INVALID_QUEUE_SORT` (routes.py:415-422) map domain exceptions to HTTP errors - follow that mapping convention for the operator routes (e.g. MFA failure -> a specific error code).
 - Idempotency lives at the gateway (`app/gateway/idempotency.py`) keyed by path+key - sessions are naturally non-idempotent; confirm the route does NOT need the idempotency key (login emits a fresh session each call). Invite/create may want idempotency - wire it if US-15 requires exactly-once invite.
 - Depends (native edge): #261 must land first so login's TOTP gate exists. The brief's read-list assumes #261 already shipped.
+
+
+
+

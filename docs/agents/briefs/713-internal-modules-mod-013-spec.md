@@ -47,3 +47,7 @@ Add the **MOD-013 Observability** spec section to `docs/architecture/internal-mo
 - Placement: spec sections run `MOD-001`..`MOD-012` plus the §3.13 profile-media adapter; append MOD-013 as the next `### 3.x` block after §3.13, keeping the `---` separator convention. Insertion-by-delivery (as MOD-012/§3.13 were) reads better than renumbering after MOD-011.
 - The §4.1 sync row(s) for the operator HTTP facade, the §4.2 subscription rows, and the §5 traceability rows are #715's work - do not pre-claim them even though the spec states the facts they will register.
 - Build-brief heads-up (#701): the plan names the aggregates `obs_*`, but the module-boundary gate requires an `observability_` table prefix and the shared harness hardcodes the ledger as `consumed_events` (not `obs_consumed_events`). If the build resolves these, mirror the settled names; until then write the Data Ownership section from plan §7.2 so the spec and the later matrix registration agree.
+
+
+
+

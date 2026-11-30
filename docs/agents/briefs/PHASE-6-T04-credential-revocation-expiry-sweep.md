@@ -51,3 +51,7 @@ Acceptance criteria (from ticket):
 - `credential.invalidated` with reason `revoked` also denies the MOD-001 partner role via the already-subscribed consumer chain - that behavior already exists; this ticket only adds the directory deindex + reason recording.
 - The sweep must be idempotent on replay (one event per credential, not per pass) - likely keyed on a close-out marker; the `revoked_at`/`invalidation_reason` fields from T01 serve as that marker.
 - No new partner lifecycle status is created; recovery = resubmit credentials through the Phase 5 verification-round flow.
+
+
+
+

@@ -52,3 +52,7 @@
 - Prior art: `lib/audit/api.ts` and `lib/care/api.ts` use the exact `request` + `guardShape` client pattern; `(operator)/operator/page.tsx` + its `page.test.tsx` are the direct page/test templates.
 - The client must conform to the C1a/C1b response shapes (own those tickets); do not invent fields. Route names come from plan §9.1.
 - Keep the overview to the headline KPIs; the cost/usage/quality/latency charts belong to C2b (#709).
+
+
+
+

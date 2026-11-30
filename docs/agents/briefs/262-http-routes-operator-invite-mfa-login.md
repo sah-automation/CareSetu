@@ -52,3 +52,7 @@ Expose the operator invite and the MFA-gated operator login as real HTTP routes.
 - **Cookie pattern:** The operator login route should set the JWT cookie like the patient session route does (L253-258 in routes.py).
 - **Invite route returns:** `OperatorInvitedResult(identity_id, phone_e164)` -- a 201 response with this model.
 - **Login route returns:** `SessionResult(jwt, jti, scope, identity_id, expires_in_seconds, refresh_token)` -- same shape as patient session, with `scope="operator"`.
+
+
+
+

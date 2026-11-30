@@ -66,3 +66,7 @@ Add `POST /v1/auth/partner/session` backend endpoint that mints a partner-scoped
 - The error catch in `ProviderRegisterWizard` must check `err instanceof ApiError || err instanceof AuthApiError` to surface real backend text.
 - Read `docs/adr/0007-split-origin-deployment-session-invariants.md` before finalizing cookie handling on the new route.
 - Commit only this ticket's files; the reconciliation changes from #297 are already committed.
+
+
+
+

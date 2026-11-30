@@ -45,3 +45,7 @@ Replace the skeleton placeholders on the partner status screens with real data f
 - Polling: use `setInterval` to re-fetch every N seconds (e.g. 10s) while status is `"Under Verification"`. Stop polling when status changes to `"Active"` or `"Rejected"`.
 - The rejected screen's resubmit CTA currently reveals a stub notice. Replace with: call `fileAppeal()`, on success route to `/partner/status/pending` (the partner re-enters the queue).
 - Keep the existing card layout and `data-testid` attributes for test stability.
+
+
+
+

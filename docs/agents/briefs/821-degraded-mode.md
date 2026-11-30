@@ -1,7 +1,7 @@
-# Brief — 821 Degraded mode: mock AI and skip optional jobs
+# Brief - 821 Degraded mode: mock AI and skip optional jobs
 
 **Ticket:** #821 · **Parent:** #811 · **Refreshed:** 2026-11-01
-**Reading surface:** ~3.5K tokens (budget 10K) — within budget
+**Reading surface:** ~3.5K tokens (budget 10K) - within budget
 
 ## Scope
 
@@ -18,10 +18,10 @@ Acceptance criteria (verbatim):
 
 ## Read-list (in order)
 
-1. `modules/intake/adapters/ai_provider_ext.py` — `build_ai_gateway` and the mock/real branch (~0.6K).
-2. `worker/main.py` — `build_scheduler` and `run_worker_until_stopped` job registration (~1.2K).
-3. `app/config.py` — `DEGRADED_MODE` from #816, plus the AI provider/demo gates (~0.5K).
-4. `tests/unit/test_ai_gateway_mock.py` — AI factory test prior art (~0.4K).
+1. `modules/intake/adapters/ai_provider_ext.py` - `build_ai_gateway` and the mock/real branch (~0.6K).
+2. `worker/main.py` - `build_scheduler` and `run_worker_until_stopped` job registration (~1.2K).
+3. `app/config.py` - `DEGRADED_MODE` from #816, plus the AI provider/demo gates (~0.5K).
+4. `tests/unit/test_ai_gateway_mock.py` - AI factory test prior art (~0.4K).
 
 ## Do NOT read
 
@@ -29,13 +29,13 @@ Acceptance criteria (verbatim):
 
 ## Baseline verify (must pass before the first edit)
 
-- `npm run test:unit:backend` — green after #816.
-- `npm run typecheck:backend` — green after #816.
+- `npm run test:unit:backend` - green after #816.
+- `npm run typecheck:backend` - green after #816.
 - Full `npm run typecheck` has a pre-existing frontend declaration failure unrelated to ARCH-P1.
 
 ## Done-verify (acceptance criteria → commands)
 
-- `npm run test:unit:backend` — degraded AI selection and scheduler job set in both modes.
+- `npm run test:unit:backend` - degraded AI selection and scheduler job set in both modes.
 - `npm run typecheck:backend`.
 
 ## Handoff notes

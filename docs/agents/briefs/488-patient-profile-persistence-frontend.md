@@ -1,6 +1,6 @@
-﻿# Brief - 488 Patient profile persistence frontend
+# Brief - 488 Patient profile persistence frontend
 
-**Ticket:** #488 · **Parent:** #479 · **Refreshed:** 2026-09-19
+**Ticket:** #488 � **Parent:** #479 � **Refreshed:** 2026-09-19
 **Reading surface:** ~5K tokens (budget 10K) - within budget
 
 ## Scope
@@ -33,7 +33,7 @@ AC:
 - `npm run test:unit:frontend`
 - Known pre-existing (unrelated): frontend homepage parity fails on one Daltonganj string; backend `test_app_shell` demo/OTP + `test_contract_check` fail under the local `DEFAULT_APP_ENVIRONMENT="dev"` override in `apps/backend/app/config.py`.
 
-## Done-verify (acceptance criteria → commands)
+## Done-verify (acceptance criteria ? commands)
 
 - `npm run test:unit:frontend` - profile gate/wizard hydrate + persist tests, parity
 - `npm run typecheck`
@@ -43,3 +43,7 @@ AC:
 - Blocker #482 must be merged (provides PUT/GET /v1/me/profile and the typed "not set" shape).
 - The gate kind mapping (`basics`/`area`, `evaluateGate`) stays as-is; hydration only decides whether the gate fires.
 - Language/`setLang` behavior is unchanged; `preferred_language` persists server-side but the app locale keeps its own store.
+
+
+
+

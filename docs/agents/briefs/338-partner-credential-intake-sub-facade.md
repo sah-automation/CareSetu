@@ -55,3 +55,7 @@ Acceptance criteria (from ticket):
 - The intake path is where rejected partners re-submit and appeal; keep the appeal window and resubmission-throttle semantics byte-identical (PHASE-5 FIX-S14/S13 prior art).
 - Prefilter gate (`domain/prefilter.py`) must not read the directory cache directly - visibility stays with the deep module.
 - Re-export the sub-facade's result models through the coordinator for backward compat.
+
+
+
+

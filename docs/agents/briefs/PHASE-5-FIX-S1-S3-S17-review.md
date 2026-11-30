@@ -33,3 +33,7 @@ NOT a fix ticket. #257 asks a human to REVIEW + COMMIT the already-completed S1/
 - S3 scope reminder: `credential.invalidated` payload OWNER stays iam (iam/adapters/**init**.py:106) - audit registers NO duplicate for it; `partner.registered` is the only registered payload model in audit's `adapters/__init__.py`.
 - The three integration baseline failures were reproduced on a clean commit; if the reviewer sees them, attribute to baseline, not this work (note in the review).
 - After #257 lands, the S4-S19 fix tickets (#258-#270) remain open; each got its own brief in `docs/agents/briefs/PHASE-5-FIX-*`.
+
+
+
+

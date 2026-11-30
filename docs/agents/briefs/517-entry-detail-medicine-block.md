@@ -41,3 +41,7 @@ Acceptance criteria (from the ticket):
 - Doctor attribution renders the translated `issuedBy`/`prescribedBy` prefix with the payload `attributed_doctor_name`; `null` -> neutral copy (or omit), never an invented name. Rx reference renders `Rx #<prescription_id>`.
 - All new copy comes from the #515 dictionary keys - no re-keying in this ticket.
 - Tests assert rendered external copy (medicine lines, doctor, Rx ref, absence on legacy), not implementation internals.
+
+
+
+

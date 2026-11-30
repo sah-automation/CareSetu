@@ -45,3 +45,7 @@ Add an admin-only flag to the navigation item shape and filter it consistently i
 - Backend authorization remains the authority; this is UX filtering.
 - Use the tier from the me response.
 - Read only the named sections and grep for interfaces by name. Do not read whole files, unrelated modules, or generated files.
+
+
+
+

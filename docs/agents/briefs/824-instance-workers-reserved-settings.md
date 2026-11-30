@@ -1,7 +1,7 @@
-# Brief — 824 Instance identity, worker count, and reserved scale settings
+# Brief - 824 Instance identity, worker count, and reserved scale settings
 
 **Ticket:** #824 · **Parent:** #811 · **Refreshed:** 2026-11-01
-**Reading surface:** ~3.5K tokens (budget 10K) — within budget
+**Reading surface:** ~3.5K tokens (budget 10K) - within budget
 
 ## Scope
 
@@ -18,10 +18,10 @@ Acceptance criteria (verbatim):
 
 ## Read-list (in order)
 
-1. `app/config.py` — `Settings` fields, `__post_init__`, `get_settings`, env helpers (~1.1K).
-2. `app/main.py` — lifespan and `app.state` assignment (~0.5K).
-3. `render.yaml` — `startCommand` and the in-process dispatcher comment (~0.5K).
-4. `tests/unit/test_observability_settings.py` — settings-test pattern (~0.6K).
+1. `app/config.py` - `Settings` fields, `__post_init__`, `get_settings`, env helpers (~1.1K).
+2. `app/main.py` - lifespan and `app.state` assignment (~0.5K).
+3. `render.yaml` - `startCommand` and the in-process dispatcher comment (~0.5K).
+4. `tests/unit/test_observability_settings.py` - settings-test pattern (~0.6K).
 
 ## Do NOT read
 
@@ -29,13 +29,13 @@ Acceptance criteria (verbatim):
 
 ## Baseline verify (must pass before the first edit)
 
-- `npm run test:unit:backend` — green on 2026-11-01 (4309 passed, 2 skipped).
-- `npm run typecheck:backend` — green on 2026-11-01.
+- `npm run test:unit:backend` - green on 2026-11-01 (4309 passed, 2 skipped).
+- `npm run typecheck:backend` - green on 2026-11-01.
 - Full `npm run typecheck` has a pre-existing frontend declaration failure unrelated to ARCH-P1.
 
 ## Done-verify (acceptance criteria → commands)
 
-- `npm run test:unit:backend` — identity generation/logging, worker validation, reserved settings defaults and failures.
+- `npm run test:unit:backend` - identity generation/logging, worker validation, reserved settings defaults and failures.
 - `npm run typecheck:backend`.
 
 ## Handoff notes

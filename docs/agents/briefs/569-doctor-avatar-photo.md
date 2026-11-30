@@ -116,3 +116,7 @@ npx vitest run src/components/dashboard/AccountMenu.test.tsx src/components/dash
 - **#570 will want the resolved `photoSrc` and the name, not a second fetch.** Keep whatever you thread down the shell-to-menu path named and stable; the dropdown header avatar and its identity line read from the same two values.
 - **The test at `:528-560` is meant to flip.** Its `fetchPatientPhoto).not.toHaveBeenCalled()` assertion encoded the deliberate omission this ticket removes. Rewrite it to the new behaviour and keep the surrounding shape (`expect(trigger.querySelector("svg")).not.toBeNull()` for the no-photo case, `imageIn(trigger)` for the photo case). Do not delete the case - the person-icon path must stay pinned for a doctor with no photo.
 - **No em-dashes anywhere** (lint-gated by the `no-em-dash gate` pre-commit hook) - use simple dashes.
+
+
+
+

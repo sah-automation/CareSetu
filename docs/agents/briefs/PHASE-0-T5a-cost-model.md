@@ -47,3 +47,7 @@ Acceptance criteria:
 - Gemini per-intake is 1 call (multimodal finding); Whisper/NIM are 2 - the cost ceilings are per-intake, not per-call.
 - The go/no-go rule is mechanical: transcribe floor fail -> NO-GO (text-first intake); structuring/calibration fail while transcription passes -> threshold-tune.
 - The spike report feeds #13 (ADR-0001); keep the numbers exact, they are being recorded as decisions.
+
+
+
+

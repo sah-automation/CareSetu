@@ -46,3 +46,7 @@ Acceptance criteria:
 - The live entry must stay out of the desktop top nav: the patient top nav derives from the same `NAV_CONFIG.patient` list (first 5 non-center), so keep it out of that window (e.g. `mobileOverflow: true`).
 - #522 must exist first so the un-sooned link resolves to a real page.
 - Avoid em-dashes and non-ascii punctuation in copy (git hook `no-em-dash gate`).
+
+
+
+

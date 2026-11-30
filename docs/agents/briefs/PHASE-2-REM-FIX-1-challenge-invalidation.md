@@ -44,3 +44,7 @@ Acceptance criteria:
 - Parent #75 finding: `register_patient`'s existing-phone sent branch leaves two Pending challenges (`["Pending", "Pending"]`) - the old code is shadowed, not invalidated; login must be latest-wins like resend (plan §2.4).
 - Keep the `FOR UPDATE` identity lock semantics untouched; the invalidate runs inside the same transaction as the fresh insert.
 - The `otp.sent` outbox write + `SmsSendRequest` enqueue must stay in the same helper invocation - one issuance, one SMS cost (SMS-cost rule, FIX 2).
+
+
+
+

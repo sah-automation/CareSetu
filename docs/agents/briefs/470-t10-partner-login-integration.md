@@ -1,6 +1,6 @@
-﻿# Brief - 470 F014-T10 Integration: full partner login loop on live Postgres
+# Brief - 470 F014-T10 Integration: full partner login loop on live Postgres
 
-**Ticket:** #470 · **Parent:** #460 · **Refreshed:** 2026-09-17
+**Ticket:** #470 � **Parent:** #460 � **Refreshed:** 2026-09-17
 **Reading surface:** ~7K tokens (budget 10K) - within budget
 
 ## Scope
@@ -9,7 +9,7 @@ The whole partner leg is proven as one vertical flow on live Postgres, asserted 
 
 Acceptance criteria (verbatim from ticket):
 
-- [ ] Integration test drives the full loop end-to-end at the HTTP boundary: register → confirm phone → session → submit credentials → status → operator activation → reach partner home.
+- [ ] Integration test drives the full loop end-to-end at the HTTP boundary: register ? confirm phone ? session ? submit credentials ? status ? operator activation ? reach partner home.
 - [ ] Test proves the partner role grant exists only after the operator activation event, never at login/verify/session time.
 - [ ] Test proves partner verify for a shared phone produces no patient role grant and no `patient.verified` event, and that a patient session for that phone requires the separate patient act.
 - [ ] Existing partner credential-account and partner role-chain integration tests still pass (they may be extended, not weakened).
@@ -31,7 +31,7 @@ Acceptance criteria (verbatim from ticket):
 - `npm run test:unit:backend` (2184 passed on 2026-09-17), `npm run lint`, `npm run typecheck`.
 - `npm run test:integration` - REQUIRES live native PostgreSQL (`TEST_DATABASE_URL`/`DATABASE_URL`, default localhost:5432 caresetu). On 2026-09-17 the local service is reachable; the focused loop-shape subset (`test_iam_partner_role_chain`, `test_iam_partner_credential_account`, `test_iam_registration`, `test_iam_session`, `test_iam_verification`, `test_partner_registration`, `test_partner_credentials`) passed 58/58. The full suite runs long (~>15 min) - record whether it ran. Suite skips cleanly when Postgres is unreachable (do NOT let a skip masquerade as a pass for this ticket).
 
-## Done-verify (acceptance criteria → commands)
+## Done-verify (acceptance criteria ? commands)
 
 - `npm run test:integration` green with the new loop test; the existing partner role-chain / credential-account suites still green.
 - `npm run typecheck`, `npm run lint` green.
@@ -43,3 +43,7 @@ Acceptance criteria (verbatim from ticket):
 - Shared-phone dual-role proof: a phone that later becomes a patient must (a) produce no patient role grant and no `patient.verified` envelope from any partner login/verify/session step, and (b) REQUIRE the separate patient registration/verify act to mint a patient session.
 - The throwaway-schema fixture means each test runs on its own Postgres schema then drops it - use it for the loop; re-seed `seed_daltonganj_service_area` if the truncate wipes it (registration defaults a partner without a declared area to Daltonganj).
 - Sequence AFTER #464-466 merge; the loop exercises the OTP machine through real `MockSmsAdapter` + the dev read-back or direct challenge - keep it at the seam, no shortcut seeds.
+
+
+
+

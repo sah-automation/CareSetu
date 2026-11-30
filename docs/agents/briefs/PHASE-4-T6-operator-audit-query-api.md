@@ -39,3 +39,7 @@ For this ticket: `npm run test:unit:backend`.
 - Pydantic models: `AuditEventView` (single event), `AuditPage` (events list + total_count).
 - RBAC enforcement: use the same pattern as health routes (check user role from JWT claims).
 - The query is a SELECT with optional WHERE clauses built dynamically from the filter parameters.
+
+
+
+

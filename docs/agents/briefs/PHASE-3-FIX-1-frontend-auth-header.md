@@ -1,6 +1,6 @@
-﻿# Brief - FIX-1 Frontend auth header delivery
+# Brief - FIX-1 Frontend auth header delivery
 
-**Ticket:** #222 · **Parent:** #209 · **Refreshed:** 2026-08-25
+**Ticket:** #222 � **Parent:** #209 � **Refreshed:** 2026-08-25
 **Reading surface:** ~3K tokens (budget 10K) - within budget
 
 ## Scope
@@ -39,7 +39,7 @@ All protected backend routes (`/v1/records`, `/v1/consents/*`) work from the fro
 - `npm run test:unit:frontend` - current state: timed out in session, may need longer timeout or manual run
 - `npm run lint:frontend` - should pass
 
-## Done-verify (acceptance criteria → commands)
+## Done-verify (acceptance criteria ? commands)
 
 - `npm run test:unit:frontend` passes
 - `npm run lint:frontend` passes
@@ -51,3 +51,7 @@ All protected backend routes (`/v1/records`, `/v1/consents/*`) work from the fro
 - `AuthContext.fetchMe()` already sends `Authorization: Bearer ${jwt}` correctly - this is the pattern to follow
 - The backend's `jwt_verify` middleware reads from `Authorization` header only, not cookies (line 54)
 - `credentials: "include"` must remain for cookie transport on split-origin deploys (ADR-0005)
+
+
+
+

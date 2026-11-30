@@ -44,3 +44,7 @@ Answer "does adoption stick?" - seven- and thirty-day retention cohorts, read fr
 - The no-ledger-scan criterion is testable: seed thirty days in the rollup with the ledger empty (or truncated) and assert the cohorts still answer. That test is the deliverable.
 - Cohort membership is a pseudonymised actor key, as everywhere else in this schema. Never a name, a phone number, or anything clinical.
 - Derived at read time, not stored. A stored cohort table is a second source of truth that will disagree with the rollup after any recompute.
+
+
+
+

@@ -40,3 +40,7 @@ Acceptance criteria (verbatim):
 - The scan is an API scan against `/openapi.json` (the ZAP API-scan mode), not a full-site crawl.
 - MEDIUM/LOW findings upload as artifacts for human review but must NOT fail the job; HIGH/CRITICAL fail it.
 - Keep the runtime bounded (plan §2 ~17 min/merge upper bound) - the API scan is small; do not add deep-crawl stages.
+
+
+
+

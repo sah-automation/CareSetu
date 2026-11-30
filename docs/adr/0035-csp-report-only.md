@@ -67,3 +67,7 @@ A new public endpoint `POST /v1/csp-report` (no auth, rate-limited) in `MOD-001`
 - Daily CSP violation aggregates are visible in the operator Security page.
 - The enforce-mode flip is an operator decision, not automatic, and is verified against the deployed Vercel frontend.
 - The `csp_violation_high` alert kind provides proactive notification of policy regressions.
+
+
+
+

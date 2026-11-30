@@ -38,3 +38,7 @@ For this ticket: `npm run test:unit:backend`.
 - Event payload: `record_id`, `actor_id`, `actor_type`, `scope`, `accessed_at`, with `metadata` containing optional `denied` and `denial_reason` for denied attempts.
 - `record_view_denied` is a separate event type for denied access attempts -- publish it when a read is denied.
 - No cross-schema imports; the outbox event is consumed by MOD-011 through the dispatcher.
+
+
+
+

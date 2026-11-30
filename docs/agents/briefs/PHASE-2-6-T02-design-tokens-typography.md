@@ -38,3 +38,7 @@ Recorded green on 2026-08-22: lint, typecheck, frontend units 72 tests, measure-
 - Token names unchanged is the whole point - if any component references a renamed token, you drifted.
 - The wizard's `.otpProto` variables should consume the unified source rather than redefine hexes; its rendered copy must stay byte-stable (smoke asserts it) - colors changing is fine, text is not.
 - Reduced-motion rule belongs at the base layer so every future skeleton inherits it.
+
+
+
+

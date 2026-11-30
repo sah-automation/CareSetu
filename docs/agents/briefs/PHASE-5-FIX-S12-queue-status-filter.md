@@ -41,3 +41,7 @@ Acceptance criteria (from #265):
 - The free-string `WHERE status == status` (facade 1071-1072) must only run AFTER validation; an unknown status becomes an explicit error, not an empty list.
 - Keep default `"Under Verification"` exactly as-is (from route 231 and facade 1032).
 - Do not change the sort behavior or touched-view shape; additive validation only.
+
+
+
+

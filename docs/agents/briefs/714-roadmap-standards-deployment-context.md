@@ -48,3 +48,7 @@ Acceptance criteria (verbatim):
 - D3 is blocked by D1 (the ADRs are what D3 registers in CONTEXT). D2 is likewise blocked by D1 only.
 - The roadmap `PHASE-14A` entry should mirror the plan's §12 Batch-1 ticket list (A1-E) as its scope, and `PHASE-14B` keeps the plan §1 "Does NOT cover" carve-out: the full-loop E2E suite and the launch/restore release gate cannot run until Phases 9-13 exist. State the `ops`-table reconciliation explicitly (`cost_meters` subsumed by `obs_ai_cost_budget`; `restore_validations` / `e2e_runs` stay with `PHASE-14B`) rather than silently deleting rows.
 - Prettier may rewrap markdown tables in all four files; the substantive edits are confined to the sections named in the read-list.
+
+
+
+

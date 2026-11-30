@@ -32,3 +32,7 @@
 T1 load (k6) -> T2 security (DAST + posture + SBOM + rate-limit) -> T3 frontend quality (Lighthouse + axe) -> T4 live smoke -> T5 DR drill -> T6 contract check. T2 -> T3 -> T6 serialize on `ci.yml`; T1/T4/T5 are independent.
 
 Full details: see `production-test-suite-plan.md`.
+
+
+
+

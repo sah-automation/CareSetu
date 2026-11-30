@@ -48,3 +48,7 @@ Extract a shared `request<T>` fetch helper and `guardShape<T>` utility to replac
 - `isPartnerView` is defined in both `partner/api.ts` and `operator/api.ts` - pick one canonical location and re-export.
 - The new module can live in `apps/frontend/src/lib/request.ts` (new file) or extend `api-base.ts`. Check which feels cleaner.
 - `auth/api.ts` uses its own `AuthApiError` and raw `fetch()` - do NOT refactor it in this ticket.
+
+
+
+

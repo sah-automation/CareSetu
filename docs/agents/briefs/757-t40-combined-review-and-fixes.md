@@ -51,3 +51,7 @@ Review the whole Batch 3 change set together on both axes the repository cares a
 - Two criteria are mechanically verifiable and should be checked explicitly rather than eyeballed: module isolation (the cross-schema FK scan plus a grep for cross-schema SQL in the new modules) and PHI-freedom (no raw identity reference reaches the observability schema; keys are one-way hashes).
 - A fix that changes a ticket's acceptance criteria invalidates that ticket's brief. Re-verify against the ticket's own done-verify commands and refresh the affected brief.
 - The integration suite skips silently when PostgreSQL is unreachable. A green run that skipped is not evidence - confirm it actually ran.
+
+
+
+

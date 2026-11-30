@@ -42,3 +42,7 @@ Acceptance criteria (verbatim from the ticket):
 - Blocked by #713: if the MOD-013 spec block is not present, stop - the subscriptions must match the spec's "Inbound Events Subscribed" line.
 - Register by editing existing rows in place (the registry is one row per event, subscribers in a cell) - do not add event rows. The `audit.tamper_detected` row currently reads "(telemetry, alert delivery deferred)"; MOD-013 is that telemetry subscriber, so add it there. The `audit.event` (generic) row currently lists `MOD-011 (append to hash chain)`; MOD-013 is an additional subscriber alongside it.
 - The `§4.1`/`§5` matrices are out of scope - leave them untouched for #715.
+
+
+
+

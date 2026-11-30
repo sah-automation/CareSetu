@@ -70,3 +70,7 @@ AC:
 - **Label consistency is a read, not an edit.** The wider-area label is the shared `outsideAreaLabel` copy plus the `fell_back` flag on `DirectorySearchView`; the card's area text is the doctor-declared locality. Do not relabel the card or the pick card from this page. If this page itself needs to say "outside your area", reuse `outsideAreaLabel` so the two surfaces cannot drift.
 - **Relevant ADRs.** **ADR-0011** (credential expiry, lazy-on-read plus daily sweep) is the standing rule the not-found state and the verified marker keep: visibility derives on every read, declared fields never change visibility, and the tick is never stored. **ADR-0012** (one directory entry per partner) is why the page still represents one provider object. **ADR-0003** (db-per-module isolation) is why the locality/area projection change was #612's read-side change and not a schema change here. **ADR-0020** (private profile-media bucket) is why a photo, if the declared band shows one, is streamed through the byte-reader seam (`useProfilePhotoSource`) rather than addressed by URL. The two new ADRs written by #622 (a profile save moves the public directory position; the practice position is a PIN centroid) are the policy behind the address this page renders, not a code contract for this ticket.
 - **Bilingual parity.** Every new label ships in both locales; the parity suite walks both recursively and fails on a one-sided key. Read only the `providerProfile` namespace, and add `hi` alongside every new `en` key.
+
+
+
+

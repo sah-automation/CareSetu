@@ -42,3 +42,7 @@ Reconcile the documentation with what shipped: register every event this work ad
 - The registry is the source of truth and it is read by other people to learn what events exist. An entry that names a payload field that was never published is worse than a missing entry.
 - Batch 3 "supersedes" the deferred Batch 2 scope; say precisely which parts of Batch 2 remain deferred, so the next reader does not think the settings surface or operator tiers landed.
 - Keep it short. This is a documentation ticket and the whole value is in being accurate, not exhaustive.
+
+
+
+

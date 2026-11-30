@@ -33,3 +33,7 @@ Supersedes: the aspect of ADR-0012 that treated the directory's single geo point
 ## Amendment precedent
 
 This decision follows the supersession/clarification pattern established by ADR-0016 (Traceability noting supersession of the earlier blueprint assumption) and ADR-0005 (documented amendments). ADR-0012's body is left intact and now carries a forward pointer to this ADR, so a reader who starts at ADR-0012 is directed here rather than left reading the pre-redesign rule as current.
+
+
+
+

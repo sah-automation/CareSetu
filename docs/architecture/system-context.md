@@ -226,3 +226,7 @@ _(System-wide perimeter constraints derived from `NFR-xxx`)_
 | `EXT-005` (Langfuse)          | `NFR-001`, `NFR-SEC-006`                                   | TLS 1.2+; server-side key; PHI-free allow-listed span metadata; no-op when off   | Defined |
 | `EXT-006` (Grafana Cloud)     | `NFR-001`, `NFR-SEC-006`, `NFR-PERF-003`                   | TLS 1.2+; API token; OTel attribute allow-list; sampler-bounded; no-op when off  | Defined |
 | `EXT-007` (Sentry)            | `NFR-001`, `NFR-SEC-006`                                   | TLS 1.2+; DSN; `before_send` PHI scrub; empty DSN = disabled                     | Defined |
+
+
+
+

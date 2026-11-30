@@ -43,3 +43,7 @@ Stop hardcoding the `+91` country code in `normalizePhone` - read from `NEXT_PUB
 - Options for geolocation: (a) use the browser Geolocation API to derive coordinates, (b) let the user enter them manually, (c) derive from the selected service area. The plan suggests an explicit geolocation step.
 - For `normalizePhone`: the country code is a display/formatting concern. The backend normalizes to E.164 server-side and is authoritative. The frontend should strip non-digits and prepend the configured country code.
 - The `NEXT_PUBLIC_` prefix is required for Next.js client-side env vars.
+
+
+
+

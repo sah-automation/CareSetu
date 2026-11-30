@@ -34,3 +34,7 @@ The unreachable legacy provider is removed. `Ext002AiProvider` is deleted - neve
 - This is NOT the fallback chain or the .env provider list - `FallbackAiGateway` and secondary openai-compatible adapters stay
 - Do not touch `_post_json`'s retry logic while deleting the class unless the migration forces it; #405 extracts the shared retry helper right after
 - The closed-loop references (#409's file) are migrated here, so #409 must land after this ticket
+
+
+
+

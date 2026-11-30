@@ -48,3 +48,7 @@ Acceptance criteria:
 - Egress payload minimum: transcript/text, declared language, age range, sex only - no PII (name/phone/full record). AUDIT: this is a hard security gate, mirror RecordScope-style minimal context.
 - Mock knob must be switchable to produce clean (~0.8) vs low (~0.5) confidence for tests/CI.
 - draft_rx is contract-only in this phase; it becomes live in Phase 8.
+
+
+
+

@@ -1,7 +1,7 @@
-# Brief — 812 Shared Redis client for consent, directory, and later cache callers
+# Brief - 812 Shared Redis client for consent, directory, and later cache callers
 
 **Ticket:** #812 · **Parent:** #811 · **Refreshed:** 2026-11-01
-**Reading surface:** ~3.5K tokens (budget 10K) — within budget
+**Reading surface:** ~3.5K tokens (budget 10K) - within budget
 
 ## Scope
 
@@ -18,12 +18,12 @@ Acceptance criteria (verbatim):
 
 ## Read-list (in order)
 
-1. `modules/consent/redis_cache.py` — `init_redis_client`, `close_redis_client`, `get_redis_client`, `get_cached_decision`, `set_cached_decision`, `invalidate_cached_decision`, `invalidate_all_for_patient`; note the miss-on-error behaviour (~0.9K).
-2. `modules/partner/directory_cache.py` — the same init/close/get shape, namespace constant, serialization, and `record_cache_hit`/`record_cache_miss` usage (~0.9K).
-3. `app/main.py` lifespan — where `init_redis_client` and `init_directory_redis_client` are called and where shutdown closes them (~0.4K).
-4. `app/config.py` — the `redis_url` field and its `get_settings` line only (~0.2K).
-5. `tests/unit/test_directory_cache.py` — fake-Redis pattern to reuse (~0.6K).
-6. `tests/integration/test_directory_search_cache.py` — cache round-trip prior art (~0.5K).
+1. `modules/consent/redis_cache.py` - `init_redis_client`, `close_redis_client`, `get_redis_client`, `get_cached_decision`, `set_cached_decision`, `invalidate_cached_decision`, `invalidate_all_for_patient`; note the miss-on-error behaviour (~0.9K).
+2. `modules/partner/directory_cache.py` - the same init/close/get shape, namespace constant, serialization, and `record_cache_hit`/`record_cache_miss` usage (~0.9K).
+3. `app/main.py` lifespan - where `init_redis_client` and `init_directory_redis_client` are called and where shutdown closes them (~0.4K).
+4. `app/config.py` - the `redis_url` field and its `get_settings` line only (~0.2K).
+5. `tests/unit/test_directory_cache.py` - fake-Redis pattern to reuse (~0.6K).
+6. `tests/integration/test_directory_search_cache.py` - cache round-trip prior art (~0.5K).
 
 ## Do NOT read
 
@@ -32,14 +32,14 @@ Acceptance criteria (verbatim):
 
 ## Baseline verify (must pass before the first edit)
 
-- `npm run test:unit:backend` — green on 2026-11-01 (4309 passed, 2 skipped).
-- `npm run typecheck:backend` — green on 2026-11-01.
+- `npm run test:unit:backend` - green on 2026-11-01 (4309 passed, 2 skipped).
+- `npm run typecheck:backend` - green on 2026-11-01.
 - `npm run typecheck` (full) has a pre-existing frontend failure: missing declaration files for `lucide-react` and `tailwind-merge`. It is unrelated to ARCH-P1; do not fix it here.
 
 ## Done-verify (acceptance criteria → commands)
 
-- `npm run test:unit:backend` — new shared-client tests plus existing consent/directory cache tests.
-- `npm run test:integration` — directory cache round trip (skips only when PostgreSQL is unreachable).
+- `npm run test:unit:backend` - new shared-client tests plus existing consent/directory cache tests.
+- `npm run test:integration` - directory cache round trip (skips only when PostgreSQL is unreachable).
 - `npm run typecheck:backend`.
 
 ## Handoff notes

@@ -53,3 +53,7 @@ Tests: REQ-023 hard-gate (zero prescriptions without approval + verification dec
 - Outbox tests: extract the `Insert` for the outbox table, compile params, validate the `event_type` and `payload` JSON against the Pydantic model.
 - Consent test: call `submit_doctor_input` (or whatever triggers history read), assert `ConsentFacade.check_consent` was called, test both granted and denied paths.
 - Lifecycle test: wire the full happy path as a sequence of facade calls in one test function, asserting status at each step.
+
+
+
+

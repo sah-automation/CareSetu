@@ -135,3 +135,7 @@ Three statements from #560 bind this ticket specifically.
 - **The two repository-wide gates are the durable output of the set**, more than any individual component change. If a finding suggests weakening either, that is a strong signal the finding is wrong.
 - **No em-dashes anywhere** (lint-gated by the `no-em-dash gate` pre-commit hook) - simple dashes only, in code, comments, copy and this report.
 - **This brief is the contract.** Grep for line numbers; do not read files the diff does not touch.
+
+
+
+

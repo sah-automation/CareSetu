@@ -45,3 +45,7 @@ AC:
 - Every consented section is both access-logged and egress-disclosed against the specific authorizing grant (consent_id + version), the same two-ledger discipline as `read_consented_history`.
 - The photo served here is the consented gated route; the profile-media `read` port backs it, never a public object URL.
 - No em-dashes anywhere (lint-gated); use simple dashes.
+
+
+
+

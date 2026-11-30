@@ -47,3 +47,7 @@ Acceptance criteria: see #249 body verbatim.
 - Outbox: emit `partner.registered` (from T04 event constants) into `partner_outbox` in the same transaction as the identity/profile creation.
 - Module mounting: follow `app/main.py` pattern - partner facade on `app.state.partner_facade`, partner router mounted on the app.
 - `register_handlers` in `modules/partner/adapters/__init__.py` already exists as a seam; no changes needed there for this ticket.
+
+
+
+

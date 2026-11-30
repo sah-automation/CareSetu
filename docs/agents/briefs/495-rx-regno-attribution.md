@@ -1,6 +1,6 @@
-﻿# Brief - 495 PHASE-8.1 T10c: issuing doctor name attribution on issued rx e-prescription
+# Brief - 495 PHASE-8.1 T10c: issuing doctor name attribution on issued rx e-prescription
 
-**Ticket:** #495 · **Parent:** #486 · **Refreshed:** 2026-09-19
+**Ticket:** #495 � **Parent:** #486 � **Refreshed:** 2026-09-19
 **Reading surface:** ~2.5K tokens (budget 10K) - within budget
 
 ## Scope
@@ -35,7 +35,7 @@ AC:
 - `npm run test:unit:frontend` - 1056 passed, 3 failed (2 pre-existing jsdom navigation fails in `choose-role/page.test.tsx`, 1 Daltonganj parity string in `page.test.tsx`)
 - Note: sibling #493 and #494 are already committed locally on `feat/phase-8-care-eprescription` - the frequency field and edited tracker exist; this ticket builds on that tree.
 
-## Done-verify (acceptance criteria → commands)
+## Done-verify (acceptance criteria ? commands)
 
 - `npm run test:unit:backend` - new attribution-payload test passes
 - `npm run test:unit:frontend` - issued name render + fallback + parity pass
@@ -46,3 +46,7 @@ AC:
 - Reg-no is out of scope by decision (no scalar reg-no exists - only encrypted `medical_registration` artifact docs and `practice_name`); do not invent a number, do not add schema.
 - Keep the projection additive (an issuer block beside `attributed_doctor`) so unaffected consumers keep compiling.
 - Degrade to the existing "Attributed to you" copy when the issuer name is unavailable.
+
+
+
+

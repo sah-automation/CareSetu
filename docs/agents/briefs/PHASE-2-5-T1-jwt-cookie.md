@@ -44,3 +44,7 @@ Acceptance criteria (verbatim):
 - `secure=true` only in non-dev environments; use the existing `Settings` env detection (check `app/config.py` for dev/test/production detection).
 - The response body must remain byte-for-byte identical - the `Set-Cookie` header is purely additive.
 - Test approach: use `httpx` test client to hit the session endpoint and assert `set-cookie` header presence + attribute values; test both session and refresh paths.
+
+
+
+

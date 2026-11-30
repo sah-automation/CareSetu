@@ -39,3 +39,7 @@ Acceptance criteria (verbatim):
 - The checker needs the backend's `/openapi.json`. The lightest CI path is to boot the app in the job (Postgres 16-alpine service + `uv run --directory apps/backend`) and fetch the schema; a local fallback (`python -c "import app.main"` style, or against a running dev server) is fine for local runs.
 - Mismatch output must be diff-style and name the field/path that drifted (e.g. `RegisterResult.outcome: "no_identity" missing in OpenAPI`), not a raw JSON dump.
 - `fetchDemoOtp` returns `string | null` and tolerates 404 (`DEV_OTP_UNAVAILABLE`) - the checker should treat that route's optionality as in-band, not a mismatch.
+
+
+
+

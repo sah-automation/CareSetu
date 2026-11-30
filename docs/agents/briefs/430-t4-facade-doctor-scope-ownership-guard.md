@@ -1,6 +1,6 @@
-﻿# Brief - T4 PHASE-8 review-close: facade-enforced doctor scope, one ownership guard, real machine handshake gate
+# Brief - T4 PHASE-8 review-close: facade-enforced doctor scope, one ownership guard, real machine handshake gate
 
-**Ticket:** #430 · **Parent:** #426 · **Refreshed:** 2026-09-15
+**Ticket:** #430 � **Parent:** #426 � **Refreshed:** 2026-09-15
 **Reading surface:** ~9.9K tokens (budget 10K) - within budget (facade body largely already loaded from T2/T3 context)
 
 ## Scope
@@ -36,7 +36,7 @@ Acceptance criteria (verbatim from ticket):
 
 Confirmed green on this tree (HEAD `a472db1`, 2026-09-15): `npm run test:unit:backend` (2076 passed), `npm run migration-check` (single head, no cross-schema FK), `npm run lint` (all hooks passed), `npm run typecheck:backend` (no issues).
 
-## Done-verify (acceptance criteria → commands)
+## Done-verify (acceptance criteria ? commands)
 
 - `npm run test:unit:backend` - new ownership tests (foreign doctor not-found on every case-scoped op incl. approved-read), claim-on-handshake test, real-machine-gate test, CFL-002 comment presence (comment, so review-only)
 - `npm run lint`
@@ -49,3 +49,7 @@ Confirmed green on this tree (HEAD `a472db1`, 2026-09-15): `npm run test:unit:ba
 - The handshake currently passes a hard-coded `pre_summary_finalized=True` into the machine after an external gate check; T4 moves the resolution first (`get_finalized_pre_summary`) and passes its real result so the machine's own gate is the single boundary.
 - `get_approved_prescription`'s other caller in the future is MOD-008 (fulfillment, Phase 10) per the sync matrix - the new doctor parameter is added by `internal-modules.md`'s spec and the route; there is no fulfillment caller on the tree yet, so the signature change is safe now.
 - CFL-002: the facade `_check_approval_declaration` gate + machine declaration guard are deliberate two-layer defense; add comments naming the facade gate as the replaceable compliance seam (ADR-0014/0015) and labelling the machine guard defense-in-depth. T7 later fixes envelope copy; keep raising typed care exceptions.
+
+
+
+

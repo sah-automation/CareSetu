@@ -1,6 +1,6 @@
-﻿# Brief - 480 Consent-at-pick dual grants
+# Brief - 480 Consent-at-pick dual grants
 
-**Ticket:** #480 · **Parent:** #479 · **Refreshed:** 2026-09-19
+**Ticket:** #480 � **Parent:** #479 � **Refreshed:** 2026-09-19
 **Reading surface:** ~4.5K tokens (budget 10K) - within budget
 
 ## Scope
@@ -32,7 +32,7 @@ AC:
 - `npm run test:unit:backend`
 - Known pre-existing (unrelated to this ticket): `test_app_shell` demo/OTP tests + `test_contract_check` fail under the local `DEFAULT_APP_ENVIRONMENT="dev"` override in `apps/backend/app/config.py`; frontend homepage parity fails on one Daltonganj string.
 
-## Done-verify (acceptance criteria → commands)
+## Done-verify (acceptance criteria ? commands)
 
 - `npm run test:unit:backend` - pick-doctor returns/records both grants; failure = neither
 - `npm run test:unit:frontend` - sheet copy + parity
@@ -42,3 +42,7 @@ AC:
 
 - pick-doctor already counts toward rate limiting; the second grant is in the same single write, so no new rate-limit surface (#479 D-B).
 - The `prescriptions` scope is what the AI-draft consent-gated read (ticket #487) needs to pass - this lands before/with it.
+
+
+
+

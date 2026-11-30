@@ -521,3 +521,7 @@ These consume G9, G10 and G11. They are the visual half of the reported defects;
 | i18n volume. This plan adds a large number of strings to a dictionary file already around 245KB.                       | Every group adds both locales in the same commit and runs `npm run test:unit:frontend` before finishing. Never stage a half-translated change.                                           |
 | Page-weight budget. G8 spends it and G12 to G18 keep spending it.                                                      | G2 records headroom. G8 measures before adopting anything. Every group re-runs `npm run check:pages`.                                                                                    |
 | Two reversals of ratified decisions.                                                                                   | Both are documented as supersessions in G10, G11 and G19, not applied silently.                                                                                                          |
+
+
+
+

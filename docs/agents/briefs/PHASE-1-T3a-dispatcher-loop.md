@@ -89,3 +89,7 @@ next_attempt_at = :claimed_deadline` so a slow worker cannot delete a row a
 - Partial fan-out in T3a: log a warning, do not delete; the row's
   `next_attempt_at` deadline ages it back through stale reclaim (honest
   at-least-once). #23 layers attempts/backoff/dead-letter on top.
+
+
+
+

@@ -59,3 +59,7 @@ Acceptance criteria (from ticket):
 - "Fail loudly" = a typed error (e.g. `PartnerIamUnavailableError`), never a silent no-op or permissive fallback.
 - After this ticket, `app/main.py` constructs iam and partner independently with zero post-construction glue; `worker/main.py` composes the sweep facade with no iam facade at all.
 - Re-check `grep -R "set_partner_resolver"` for all call sites before deleting the setter.
+
+
+
+

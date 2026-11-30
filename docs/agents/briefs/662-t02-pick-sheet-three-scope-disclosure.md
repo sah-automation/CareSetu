@@ -45,3 +45,7 @@ Acceptance criteria:
 - Copy must say the doctor "may consult" the three record areas alongside the symptoms summary (spec story 5) - do not add new consent screens (story 7).
 - No new dictionary keys are needed if the sentence is edited in place; if a key IS added/renamed, it must be added to both language blocks or the parity test fails.
 - Ticket #663 (backend widen) is independent; landing the copy first briefly claims a grant the backend widens separately - either order keeps CI green.
+
+
+
+

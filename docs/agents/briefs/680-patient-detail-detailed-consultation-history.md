@@ -49,3 +49,7 @@ The patient-detail page's Consultation history renders the full content of each 
 - **The not-shared and empty branches are contracts.** A `null` history renders `NotSharedCard`; an empty `entries` array renders the quiet empty card. Only the populated branch changes to the shared renderer.
 - **Preserve test hooks** and add detail assertions rather than rewriting meaningful behavior assertions.
 - **No em-dashes anywhere** (lint-gated) - use simple dashes.
+
+
+
+

@@ -25,3 +25,7 @@ This deliberately trades the low headcount of full automation for the guarantee 
 - The automated check is deliberately limited to what is verifiable in Phase 5 (format + duplicate). Deeper registry checks are a future decision, not a Phase 5 capability.
 - Operator decisions are individually attributed and audited; the operator console forbids bulk approve/reject so every decision maps to an actor.
 - `KPI-004` (≤ 48 h median activation) is met by age-prioritized queue ordering, not by automation.
+
+
+
+

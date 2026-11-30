@@ -38,3 +38,7 @@ Acceptance criteria:
 
 - Test must skip cleanly (not error) when Postgres is unreachable - this suite is not gated by a running DB.
 - EXT-002 is an HTTP stub; everything runs against the deterministic mock provider (clean/low knob from T05).
+
+
+
+

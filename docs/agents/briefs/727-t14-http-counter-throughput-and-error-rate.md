@@ -48,3 +48,7 @@ Make request throughput and error rate queryable from Postgres, beyond the vendo
 - Route templates only, consistent with #726. The middleware must read the _matched_ route, which means it has to sit somewhere it can see the routing result.
 - Last criterion is a guard rail: do not "helpfully" instrument the application further in this ticket. The cardinality firewall ships as collector configuration (#749) and the app stays as it is.
 - #734's high error-rate alert and #738's throughput panel both read what you build here.
+
+
+
+

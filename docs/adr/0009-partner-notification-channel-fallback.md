@@ -22,3 +22,7 @@ Partners need to be notified of terminal status changes: `[Active]` (they can st
 - `EXT-001` SMS is now shared beyond OTP (it already exists in `MOD-001`); `MOD-010` consumes `EXT-001` for partner notifications through the same backend. This is a seam to keep in mind - SMS capability is no longer OTP-exclusive.
 - `MOD-010` must support two delivery backends and a webhook-driven fallback for terminal partner notifications.
 - Supports the `FEAT-014` acceptance requirement that a rejected partner is notified of the specific failure, reliably.
+
+
+
+

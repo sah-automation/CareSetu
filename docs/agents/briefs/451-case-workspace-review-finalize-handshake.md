@@ -1,6 +1,6 @@
-﻿# Brief - 451 FE: case workspace - review, finalize, handshake
+# Brief - 451 FE: case workspace - review, finalize, handshake
 
-**Ticket:** #451 · **Parent:** #438 · **Refreshed:** 2026-09-16
+**Ticket:** #451 � **Parent:** #438 � **Refreshed:** 2026-09-16
 **Reading surface:** ~3.2K tokens (budget 10K) - within budget
 
 ## Scope
@@ -32,12 +32,16 @@ AC:
 
 - `npm run test:unit:frontend` - currently green (71 files, 801 tests).
 
-## Done-verify (acceptance criteria → commands)
+## Done-verify (acceptance criteria ? commands)
 
 - `npm run test:unit:frontend` - workspace tests: stage + forced-review display, full pre-summary + consented history render, single-action finalize call, handshake moves to prescription-pending; parity test passes.
 
 ## Handoff notes
 
 - Blockers #442 (finalize), #448 (pre-summary read), #450 (console) must be merged.
-- The handshake is the consult-complete milestone on PreSummary → PrescriptionPending; do not build the rx UI here.
+- The handshake is the consult-complete milestone on PreSummary ? PrescriptionPending; do not build the rx UI here.
 - All copy bilingual in the same pass.
+
+
+
+

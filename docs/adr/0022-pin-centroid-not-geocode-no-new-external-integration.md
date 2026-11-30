@@ -34,3 +34,7 @@ The practice position is stored as a **PIN centroid** derived from the declared 
 - No new external integration is added; no `EXT-xxx` is registered for geocoding as part of this change.
 - The structured address parts (locality, clinic name, etc.) are stored and displayed; the geo point remains the single centroid.
 - If a declared PIN cannot be resolved to a centroid, the save path records the resolution outcome and the user can correct the PIN (as validated by integration tests/proofs in the batch).
+
+
+
+

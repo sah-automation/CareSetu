@@ -35,3 +35,7 @@ Resolution must produce: the staff login page composition and credential scheme 
 - Operators get MFA eventually (roadmap Phase 5 mentions role grants/MFA) - decide whether MFA is designed-in now as a later slot or out of the top-level blueprint.
 - Current `/choose-role` page exists because one OTP login serves all roles; split auth may obsolete it - coordinate with "Shell & navigation model" (its brief audits the same surfaces).
 - Phone lockout and OTP budgets (5-min validity, attempt caps) are settled domain vocabulary in `CONTEXT.md` - reuse, don't reinvent.
+
+
+
+

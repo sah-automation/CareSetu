@@ -80,3 +80,7 @@ One read serves today, week-to-date and month-to-date, selected by a closed peri
 - The per-doctor figures depend on the pick having happened. A patient's spend before a doctor is picked is genuinely unattributed, and it is shown as unattributed rather than spread across doctors.
 - A re-pick moves an intake's spend between doctors, because the edge holds the current pairing and the day is re-derived from it. A historical day can therefore move when a patient changes doctor. This is accepted: the alternative, a doctor that never changes, is less true than a number that moves when the truth moves.
 - The observability schema grows by two tables and one nullable pair of dimensions. Both migrations are additive on the single-head chain (`npm run migration-check`).
+
+
+
+

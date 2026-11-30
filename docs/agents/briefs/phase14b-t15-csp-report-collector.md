@@ -46,3 +46,7 @@ Add a public, rate-limited CSP report collector capped at 16 KB that accepts bot
 - Never log a raw report.
 - CSP enforcement is out of scope.
 - Read only the named sections and grep for interfaces by name. Do not read whole files, unrelated modules, or generated files.
+
+
+
+

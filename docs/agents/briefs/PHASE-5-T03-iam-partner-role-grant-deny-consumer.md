@@ -60,3 +60,7 @@ Acceptance criteria (from #248 body):
 - `partner.activated`/`partner.rejected`/`credential.invalidated` are already-declared literals in `bus/events.py` (no new constants). They are also in `REGULATED_ACT_TYPES` for the audit chain - do not remove them.
 - The worker composition root already imports `iam_register_handlers`; wiring it to register the new consumers is all that's required (no `_MODULE_REGISTERS` change).
 - `test_module_layout.py` and the enforced module layout (each module's adapters has `register_handlers`) already hold - this ticket fills in iam's empty one.
+
+
+
+

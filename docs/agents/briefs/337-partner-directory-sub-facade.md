@@ -57,3 +57,7 @@ Acceptance criteria (from ticket):
 - The daily sweep close-out stays reachable through the coordinator (worker calls `facade.close_out_expired_credentials`) - keep the coordinator's public wrapper, no worker change here (that lands in WI-3 #336).
 - WI-3 (#336) blocks on this ticket: the sweep wrapper's iam-freedom is decided here (it must not require iam).
 - Re-export the sub-facade's result models through the coordinator for backward compat.
+
+
+
+

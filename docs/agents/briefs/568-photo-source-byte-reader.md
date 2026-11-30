@@ -113,3 +113,7 @@ npx vitest run src/lib/profile/useProfilePhotoSource.test.ts "src/app/(doctor)/d
 - **The doctor's suite needs no new mocking.** It already mocks the whole `@/lib/doctor/api` module and already stubs `URL.createObjectURL`. Injecting through the parameter is what keeps that true - resist the urge to add a second mock layer.
 - **What you deliberately do not do:** the doctor's photo ref is already in hand from `fetchDoctorProfile()` at `page.tsx:912`. Do not add a second read to get it, and do not touch the chrome. #569 fetches the doctor's ref in the shell; that is a different, later concern.
 - **No em-dashes anywhere** (lint-gated by the `no-em-dash gate` pre-commit hook) - use simple dashes.
+
+
+
+

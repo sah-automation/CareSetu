@@ -36,3 +36,7 @@ The AI gateway result models gain optional input/output token counts defaulting 
 - Prior art: `docs/agents/briefs/379-t02-openai-compatible-adapter-structure-leg.md` / `380-t03-fallback-chain-gateway.md` / `381-t04-wire-builder-pipeline-bookkeeping-and-env-documentation.md`
 - #399 (real cost write) consumes these fields; keep the field names `input_tokens`/`output_tokens` so the job-write maps onto `intake_ai_jobs` columns that already exist
 - Do not change the egress context in `ai_gateway.py` here - #400 owns `AiEgressContext`
+
+
+
+

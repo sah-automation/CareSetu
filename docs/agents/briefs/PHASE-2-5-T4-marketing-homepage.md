@@ -49,3 +49,7 @@ Replace the current root page (`/`) redirect to `/patient` with a public marketi
 - Ticket 2 (Tailwind CSS setup) may not be merged yet. If Tailwind is not available, use inline styles or CSS modules as fallback.
 - The existing `PatientAuthWizard` component is not in scope for this ticket.
 - This is a purely frontend change - no backend modifications required.
+
+
+
+

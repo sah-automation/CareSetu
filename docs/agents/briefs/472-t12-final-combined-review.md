@@ -1,6 +1,6 @@
-﻿# Brief - 472 F014-T12 Final review: combined partner-login implementation (/code-review)
+# Brief - 472 F014-T12 Final review: combined partner-login implementation (/code-review)
 
-**Ticket:** #472 · **Parent:** #460 · **Refreshed:** 2026-09-17
+**Ticket:** #472 � **Parent:** #460 � **Refreshed:** 2026-09-17
 **Reading surface:** ~5K tokens fresh (budget 10K) - within budget (builds on the eleven prior briefs' loaded context)
 
 ## Scope
@@ -9,7 +9,7 @@ A final, whole-feature review: every ticket 01-11 has landed, and the entire par
 
 Acceptance criteria (verbatim from ticket):
 
-- [ ] A `/code-review` pass over the combined `01 → 12` implementation reports the Standards and Spec findings side by side.
+- [ ] A `/code-review` pass over the combined `01 ? 12` implementation reports the Standards and Spec findings side by side.
 - [ ] Every confirmed defect or spec drift from that review is fixed and re-verified; fixes land as part of this ticket's branch with the review noted.
 - [ ] The repo harness is green after the fixes: unit suites, integration (with live Postgres), lint, typecheck, migration-check.
 - [ ] Any unresolved finding is documented back on this ticket with an explicit reason, not silently dropped.
@@ -31,7 +31,7 @@ Acceptance criteria (verbatim from ticket):
 
 Full harness on the pre-review tree (all eleven tickets merged): `npm run test:unit:backend` (2184 passed on the shared base), `npm run test:unit:frontend` (936 passed), `npm run lint`, `npm run typecheck`, `npm run migration-check` - all green this session. `npm run test:integration` requires live native PostgreSQL (reachable locally; the full suite runs long).
 
-## Done-verify (acceptance criteria → commands)
+## Done-verify (acceptance criteria ? commands)
 
 - `npm run test:unit:backend`, `npm run test:unit:frontend`, `npm run lint`, `npm run typecheck`, `npm run migration-check` all green after any fixes.
 - `npm run test:integration` (live Postgres) and `npm run test:e2e` (Playwright) re-run where the review touched those surfaces.
@@ -43,3 +43,7 @@ Full harness on the pre-review tree (all eleven tickets merged): `npm run test:u
 - Pay special attention to cross-ticket seams where each slice passes alone but the combined behavior must hold: the OTP machine shared by #462/#463, the phone-verified marker read by #464 and written by #463, the same router/facade files touched by #462-466 in sequence, the confirm-before-mint order enforced by #464 on the #468 wizard, and the state-driven landing of #469 feeding off #465's renewal + #466's gates.
 - Watch spec-drift hotspots flagged during briefing: consultation-fee `[Active]` rule (was doctor-only before #466), the `partnerState`/suspended landing edge (#469), and the no`partner.verified` rule (any event added by #462/463 is a Spec violation).
 - Any true contract gap (not just a bug) needs a spec change back at #460, not a silent scope expansion - the AC's "explicitly documented" escape hatch is for findings, not for moving the feature goalposts.
+
+
+
+

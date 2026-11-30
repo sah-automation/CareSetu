@@ -57,3 +57,7 @@ npx vitest run --reporter=verbose "intake/voice/page" "intake/text/page"
 - Text page has 5 wrappers: `note-attach` button (line ~338), `note-recording` div (line ~354), `note-preview` div (line ~381), `submit-zone` div (line ~415), `ctrl-pending` div (line ~441)
 - Tests use `expectVisible` helper which checks `not.toHaveAttribute("hidden")` - this still works after switching to conditional rendering (elements present = not hidden)
 - The `note-attach` button on the text page is special: it uses `hidden={noteStage !== "idle"}` directly on the button element, not on a wrapper div. Wrap it with `{noteStage === "idle" && <button>}`
+
+
+
+

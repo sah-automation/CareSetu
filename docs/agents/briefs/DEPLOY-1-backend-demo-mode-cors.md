@@ -44,3 +44,7 @@ Acceptance criteria (verbatim):
 - `demo_mode=True` with `sms_provider=provider` raises in `__post_init__` (fail-closed: never let the demo flag ride a real provider).
 - The existing tests build the app via `create_app(Settings(...))` with an injected dataclass - drive the new flags the same way rather than mutating the process environment.
 - The 404 path keeps the existing `DEV_OTP_UNAVAILABLE` error envelope unchanged.
+
+
+
+

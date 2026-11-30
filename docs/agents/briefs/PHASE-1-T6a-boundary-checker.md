@@ -41,3 +41,7 @@ Acceptance criteria:
 - Table namespace prefixes (`consent_consents`, ...) are asserted by the same checker.
 - Wire it into pre-commit (a script hook) and the CI lint job; it must run over the real 11-module tree.
 - Baselines verified green on 2026-08-10.
+
+
+
+

@@ -14,7 +14,7 @@ Acceptance criteria (verbatim from ticket):
 - [ ] Non-JSON / no-detail responses still fall back to the existing generic envelope
 - [ ] Full frontend unit suite passes (no other request caller regresses)
 
-**Blocked by:** None — can start immediately
+**Blocked by:** None - can start immediately
 
 ## Read-list (in order)
 

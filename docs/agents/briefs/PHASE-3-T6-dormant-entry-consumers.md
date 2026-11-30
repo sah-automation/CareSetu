@@ -40,3 +40,7 @@ For this ticket: `npm run lint`, `npm run typecheck`, `npm run test:unit:backend
 - This is the first ticket giving a second module real handlers - the worker's mirror assertion over `MODULE_SCHEMAS` order must keep passing.
 - Entries carry enough payload structure for T7's timeline rendering (type, filed-by, filed-at, summary fields per entry kind).
 - Synthetic-event tests double as the seeding pattern T11 reuses.
+
+
+
+

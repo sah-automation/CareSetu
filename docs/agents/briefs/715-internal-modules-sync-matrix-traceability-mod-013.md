@@ -43,3 +43,7 @@ Acceptance criteria (verbatim from the ticket):
 - Sibling boundaries in the D re-cut: D2a (#713) owns the MOD-013 spec block; D2c (#716) owns the `§4.2` event registry; D1 (#711) owns the ADRs and `system-context.md`; D3 (#714) owns the roadmap, the two standards docs, the deployment plan, and `CONTEXT.md`. This ticket owns ONLY the `§4.1` and `§5` matrix rows in `internal-modules.md`.
 - Blocked by #713: if the MOD-013 spec block is not present, stop - the matrices must match the spec. With the spec present, derive each MOD-013 row from the interfaces it states; introduce no edge the spec does not state.
 - The `§4.2` event registry is out of scope even though MOD-013 consumes events - leave every subscriber cell untouched for #716.
+
+
+
+

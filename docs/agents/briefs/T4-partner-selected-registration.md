@@ -52,3 +52,7 @@ Acceptance criteria (from #326):
 - The new POST route rides the same public, unauthenticated-but-rate-limited directory router; keep the adapter thin (parse body -> facade method -> write outbox row); no business logic in the route.
 - Document the new event in the MOD-002 event registry docs (roadmap/internal-modules §4.2) so the cross-reference matrices stay the source of truth.
 - Ticket #328 (frontend emission) waits on this; it consumes the route + registered name.
+
+
+
+

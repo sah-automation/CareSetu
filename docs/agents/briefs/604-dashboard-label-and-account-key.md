@@ -66,3 +66,7 @@ Not needed here: `npm run lint` at baseline (it is in done-verify), `npm run tes
 - **Every new and changed string ships in both locales, and the parent records the review rule: a key present in one locale and missing from the other fails review.** The Hindi replacement for the landing label must be a real Hindi word for the landing area, and it must not be the current value, which is the Devanagari spelling of a country name.
 - **Relevant ADRs.** None directly constrain this ticket. The two ADRs this parent work writes are reserved as **0021** (a profile save moves the public directory position) and **0022** (the practice position is a PIN centroid, not a geocode), and both are owned by **#622**, a sibling that does not block this one. The design-system decision that does bear on the new key is recorded precedent rather than an ADR: the i18n layer stays app-owned, so shadcn brings no translations and the dictionary is the only string source.
 - **Out of scope, do not drift into:** the `nav` entries for the other three roles, the patient More-sheet's `profileSettingsLabel`, the doctor landing page's own review-queue copy, any component change beyond re-pointing the one label expression in the account menu, and any consolidation of the five copy-pasted chip groups (that belongs to the section-shell ticket).
+
+
+
+

@@ -34,3 +34,7 @@ Resolution must produce: one named pattern per concern (empty/loading/error skel
 - `REQ-006`: notification/UI language follows the patient's language setting - decide where that setting lives (profile field vs device) and its default.
 - §5.2 promises specific fallback copy (retry prompts, low-confidence warnings) - conventions must accommodate those verbatim messages.
 - No PHI in telemetry/logs applies client-side too - error reporting patterns must respect it.
+
+
+
+

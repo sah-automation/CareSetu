@@ -52,3 +52,7 @@ A single presentational component that renders one consultation-history record e
 - **Presentational only.** No fetch, no hook, no state beyond rendering. This is why no production seam is introduced.
 - **Every new string in both locales.** English and Hindi dictionaries both, preserving parity.
 - **No em-dashes anywhere** (lint-gated) - use simple dashes in code comments and copy.
+
+
+
+

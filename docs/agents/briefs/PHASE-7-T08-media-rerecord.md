@@ -43,3 +43,7 @@ Acceptance criteria:
 
 - The 3-attempt cap is enforced server-side and tested even when the client claims more attempts - never trust the client.
 - Audio is PHI: encryption at rest, stored under the intake/ object prefix; a failed transfer up to 3 retries then a typed error, never a silent partial.
+
+
+
+

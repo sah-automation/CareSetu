@@ -50,3 +50,7 @@ Acceptance criteria (from #274):
 - Keep the extracted `_run_idempotent` reusing `request.app.state.idempotency_store` (the same `IdempotencyStore` instance) and the same key derivation (`f"{request.url.path}:{key}"`) so behaviour is unchanged - this is a pure dedup, not a behaviour change.
 - This ticket is blocked by #272 (MFA enrollment) to avoid route-merge conflicts in `iam/adapters/routes.py`. Do not start until #272 has landed.
 - Parent for all Phase-5 review-fix briefs is #243. Findings drawn from the code-review S2/S3.
+
+
+
+

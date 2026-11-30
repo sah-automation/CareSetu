@@ -46,3 +46,7 @@ AC:
 - The intake store key-validates object keys and nonce-prepends plaintext for AES-256-GCM - preserve both; the local backend's ephemeral-dev-key behavior (`<root>/<prefix>/<subject_id>/<uuid>.enc`) is the pattern to keep in tests.
 - Only the storage-key ref flows to 530/533/542; nothing in this ticket reaches a profile model or route - refs-only-in-SQL is enforced by the caller tickets, not here.
 - No em-dashes anywhere (lint-gated); use simple dashes.
+
+
+
+

@@ -50,3 +50,7 @@ Acceptance criteria (synthesized from the ticket's user stories and decisions):
 - Do not use the Button `loading` prop: it disables the button and removes the stop-early affordance the ticket requires. Render the spinner inline in the button children.
 - Re-record and submit already share one audio-teardown path (`revokeAudioUrl`); the new `play`/`pause`/`ended` listeners must be detached inside that same path or audio keeps playing after the stage leaves preview. Page unmount needs the same teardown.
 - The test must fake `Audio`/`HTMLMediaElement` (jsdom cannot play). Prior art in the suite: the microphone recorder is already faked at the module seam.
+
+
+
+

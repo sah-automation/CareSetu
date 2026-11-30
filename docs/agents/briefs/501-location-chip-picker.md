@@ -41,3 +41,7 @@ A patient sees their persisted location as a chip: on mobile at the top of the h
 - The profile draft has free-text `area`, not a city enum. The single-city enum is a home-side concept: map Daltonganj into `draft.area` so the profile flow is untouched.
 - REQ-008 single-service-area: one city means "no re-entry"; Find Care's default is the persisted area, and with a single city the directory result set is unchanged (Daltonganj = the whole service area). Do not invent multi-city behavior or distance differences.
 - Keep the picker a small presentational sheet; no new data seam. Desktop chip mounts in the light top bar, mobile chip at the top of the feed; same component, two placements.
+
+
+
+

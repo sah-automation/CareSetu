@@ -34,3 +34,7 @@ This is the map's destination artifact. It synthesizes; it does not re-decide. W
 - Doc structure mirrors the five surfaces + shared sections so later per-phase detailed plans can cite stable headings.
 - The PHASE-2.6 sketch proposes scope only (homepage, shell rework, split-auth pages, profile-completion skeleton); actual phase ticketing is a separate effort per the map's Out-of-scope section.
 - Follow repo coding standards for docs (plain markdown, no em-dashes).
+
+
+
+

@@ -43,3 +43,7 @@ After the implementation tickets land, run the repo's two-axis `/code-review` ov
 - **Fix with evidence.** Only fix real bugs, regressions and standard violations; re-run the full suite after each fix. If a "finding" is by-design per the spec (for example the deliberate service-area non-rendering or the frontend-only constraint), record why it stands rather than changing it.
 - **Do not expand scope.** The out-of-scope list in #673 (backend, pagination, other focus-rings, design tokens, consent semantics, prototype folder) still binds this review.
 - **No em-dashes anywhere** (lint-gated) - use simple dashes.
+
+
+
+

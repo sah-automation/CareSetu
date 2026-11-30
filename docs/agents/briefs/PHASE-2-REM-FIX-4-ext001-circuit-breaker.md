@@ -46,3 +46,7 @@ Acceptance criteria:
 - While open, `send()` must raise `SmsDeliveryError(retries_exhausted=True)` so `SmsDeliveryQueue._deliver` warns and fires `_on_delivery_failed` -> `otp.failed(delivery)` unchanged (FIX 5/REM T5 #81 audit path).
 - Breaker state resets on restart - documented, same posture as idempotency/rate-limit in-process state.
 - `SmsDeliveryError` lives in `modules.iam.domain.exceptions`; the `mask_phone` redaction is the log surface for the open-state marker.
+
+
+
+

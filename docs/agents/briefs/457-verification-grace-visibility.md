@@ -1,6 +1,6 @@
-ï»¿# Brief - 457 Re-verification grace window: pending new-round credentials must not de-list an Active partner
+# Brief - 457 Re-verification grace window: pending new-round credentials must not de-list an Active partner
 
-**Ticket:** #457 Â· **Parent:** #455 Â· **Refreshed:** 2026-09-17
+**Ticket:** #457 · **Parent:** #455 · **Refreshed:** 2026-09-17
 **Reading surface:** ~5K tokens (budget 10K) - within budget
 
 ## Scope
@@ -40,3 +40,7 @@ Acceptance criteria:
 - The fully-unscoped `has_invalid_credential` predicate is the root cause: it scans ALL rounds for any unverified/expired/revoked row. Keep the lazy read-hide (ADR-0011) philosophy - the fix is scope (approved-round rows count), not caching.
 - #456's activation transition stamps the CURRENT round's rows `verified = true` on approval - your predicate's notion of "approved round" must agree with that seam so approve keeps visibility.
 - Reject path is `close_out_credentials` from `operator_decision` (deindex once per partner) - unchanged by this ticket, only validated.
+
+
+
+

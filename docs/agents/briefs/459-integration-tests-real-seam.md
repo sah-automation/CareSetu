@@ -1,6 +1,6 @@
-ï»¿# Brief - 459 Integration fixtures drive the real activation seam (drop hand-built SQL rows)
+# Brief - 459 Integration fixtures drive the real activation seam (drop hand-built SQL rows)
 
-**Ticket:** #459 Â· **Parent:** #455 Â· **Refreshed:** 2026-09-17
+**Ticket:** #459 · **Parent:** #455 · **Refreshed:** 2026-09-17
 **Reading surface:** ~6K tokens (budget 10K) - within budget
 
 ## Scope
@@ -36,3 +36,7 @@ Acceptance criteria:
 - Depends on #456 (the seam) and #457 (the corrected visibility predicate) - the converted fixtures exercise both: activate via decision path, and re-submission scenarios depend on the round-scoped predicate.
 - The expiry-sweep test's de-listing assertion depends on `close_out_credentials` (unchanged) - the fixtures should drive it through the real seams end to end.
 - If a fixture legitimately needs a partner visible WITHOUT a full operator round (e.g. an unrelated test's data seed), keep it only with a comment naming the exemption; the AC forbids partner-setup hand-writes, not all seeds.
+
+
+
+

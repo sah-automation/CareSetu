@@ -50,3 +50,7 @@ Acceptance criteria:
 - The function is used in two places: `facade.py:166` (`emit_access_denied`) and `session_facade.py:220` (refresh replay path)
 - After the move, `facade.py` should import it alongside `OtpSender` from the same `domain.shared` import block
 - ADR-0006 section 4 explicitly places shared internals in `domain/shared.py` - this move is consistent with that decision
+
+
+
+

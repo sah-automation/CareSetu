@@ -91,3 +91,7 @@ Consider whether slices 6/7 can start after the client slice even if the full au
 ## 8. Manual verification (post-implementation)
 
 Backend must be running on :8000 and frontend on :3000 with `.env` loaded (including `IAM_MFA_SECRET_KEY`). Seed via `scripts/seed_demo.py`. Walk: partner register → status → operator login (MFA via recorded TOTP secret) → queue → decision → partner status update; patient record + access history; doctor landing. See `docs/plans/` sibling plan `phase2-iam-auth-plan.md` for the prior phase's doc style; this file follows the same `phase<N>-<area>-plan.md` convention.
+
+
+
+

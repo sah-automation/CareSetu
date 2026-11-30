@@ -47,3 +47,7 @@ Fix AI cost being silently zero. Populate the intake `PRICING_TABLE` with real p
 - `_complete_ai_job` imports `compute_cost_paise` at module import, so a config-derived table must be resolvable lazily (per call, or rebuilt from `get_settings()`) rather than frozen at import if Settings is env-driven. Keep the pure function unit-testable without a database.
 - "Free" and "unknown" are distinguishable only if the config carries an explicit zero rate for free models; absent = unknown = flagged. Make the flag visible (structured log and/or a returned sentinel) without breaking the `int -> int` cost contract the column expects.
 - Predecessor A5 (#693) adds the observability Settings gates; if it introduced a pricing/rate setting shape, conform to it rather than inventing a parallel one.
+
+
+
+

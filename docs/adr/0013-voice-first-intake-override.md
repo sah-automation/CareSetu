@@ -56,3 +56,7 @@ The override is paired with a deliberate plan to improve ASR quality:
 - ADR-0001's AMB-006 threshold (0.70 structuring confidence, `low_confidence` flag) still applies: low-confidence pre-summaries force doctor review regardless of intake mode.
 - The B3 ladder is a documented behavioral contract for the `MOD-005` intake state machine (transitions: `Re-record -> Structuring` on retry, `Re-record -> forced text` on exhaustion).
 - The Phase 0 spike numbers are a historical baseline, not a current verdict; the override is a deliberate product decision with explicit structural mitigations, not an aspiration.
+
+
+
+

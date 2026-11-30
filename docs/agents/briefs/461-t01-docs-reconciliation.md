@@ -48,3 +48,7 @@ Acceptance criteria (verbatim from ticket):
 - Stale text inventory (grep targets): blueprint §4.2 "No OTP for staff" + "email + password for all staff roles", §4.3 wizard step 1 email/password, §4.6 "until Phase 5 MOD-001 staff auth exists", §10 G3 email+password credential type, roadmap §2.2b "email-credential backend" deferred line. Correct these in place.
 - Event registry: partner phone verification must stay SILENT. Do not add a `partner.verified` event anywhere - the parent spec explicitly forbids it and the registry confirms no such event.
 - Tests for #461 are doc-level only (no code); route-seam tests for the new vocabulary land in OB-462 and later.
+
+
+
+

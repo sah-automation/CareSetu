@@ -50,3 +50,7 @@
 **GitHub Actions secrets** - `SUPABASE_DATABASE_URL`, `RENDER_DEPLOY_HOOK_URL`.
 
 Full details: see `portfolio-deployment-plan.md`.
+
+
+
+

@@ -43,3 +43,7 @@ Acceptance criteria:
 - The i18n parity test (`dictionaries.test.ts`) is the hard gate for "bilingual copy passes the i18n parity test" - every visible string needs a Hi key.
 - Voice is default-highlighted but never forced; text is equal-first-class per the prototype.
 - The patient dashboard page is `app/(patient)/patient/page.tsx` (`dashboard.tsx` does not exist).
+
+
+
+

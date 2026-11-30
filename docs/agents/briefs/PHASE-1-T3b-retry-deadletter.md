@@ -94,3 +94,7 @@ now())`. Backoff scheduling composes with it by returning a failed row to
 - Existing config-error tests (`test_row_without_registered_payload_model_*`,
   `test_row_with_no_registered_handlers_*`) must stay green untouched: those
   paths keep leaving the row on the reclaim path without counting attempts.
+
+
+
+

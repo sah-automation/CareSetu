@@ -44,3 +44,7 @@ Recorded green on 2026-08-22: lint, typecheck, frontend units 8 files / 72 tests
 - Today the wizard's lang resets to `"en"` every reload and `<html lang>` is static - persistence and sync are net-new here.
 - Dictionary keys should be grouped by surface (e.g. `auth.*`, `home.*`, `nav.*`) so later tickets add their sections without merge friction.
 - Logged-in persistence is intentionally client-held profile-field intent only (D1); do NOT write a server field this phase.
+
+
+
+

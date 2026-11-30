@@ -39,3 +39,7 @@ AC:
 - Runs directly on #534's delivered surface: if the snapshot ticket's schema/facade internals differ from expectation, conform to what shipped, not to this brief.
 - No client-supplied ids and no DELETE/UPDATE this ticket - append/list only; revise-in-place is out of scope (v1 stores timestamped rows, per the parent spec's out-of-scope note).
 - No em-dashes anywhere (lint-gated); use simple dashes.
+
+
+
+

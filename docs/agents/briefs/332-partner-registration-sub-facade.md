@@ -55,3 +55,7 @@ Acceptance criteria (from ticket):
 - Re-export the sub-facade's result models through the coordinator for backward compat (IAM precedent).
 - The register-time iam sync (ADR-0010) must stay on this path unchanged; it is the reason the sub-facade keeps an iam reference.
 - Direct-seam unit coverage drives the sub-facade through a mocked engine only - do not script exact SQL call order.
+
+
+
+

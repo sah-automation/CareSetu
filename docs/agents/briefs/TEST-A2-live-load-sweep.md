@@ -50,3 +50,7 @@ Acceptance criteria (verbatim):
 ## Delta 2026-08-23
 
 - Hardened after CD run 32648093502 breached the original bound on queueing alone (p95 5.75 s with error rate and sweep_failures passing): the sweep now runs 10 VUs (down from 20) against the same 90 s window, and the duration threshold is p95 < 4 s (up from 2.5 s, aligning with the CI regression-bound philosophy in patient-flow.js). The job also warms both `/health` and `/v1/me` before k6 starts instead of a single warm-up request. Rationale lives in the live-sweep.js header.
+
+
+
+

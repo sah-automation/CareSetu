@@ -53,3 +53,7 @@ Turn the operator console's single sidebar entry with five page tabs into a grou
 - Disclosure state is per-operator preference or per-navigation - decide, and note it. It is not part of this ticket's criteria either way, but an unstated default is a future bug.
 - Coming-soon items inside sub-menus must stay non-interactive. The existing non-interactive rendering lives in the link component; reuse it rather than re-implementing dimming for the nested case.
 - Nine sub-destinations under one group is why this is a disclosure. If the group renders as a flat list, the criterion has failed even though every destination is reachable.
+
+
+
+

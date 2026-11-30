@@ -1,6 +1,6 @@
-ï»¿# Brief - T5 PHASE-8 review-close: Idempotency-Key on the seven care POST mutations
+# Brief - T5 PHASE-8 review-close: Idempotency-Key on the seven care POST mutations
 
-**Ticket:** #431 Â· **Parent:** #426 Â· **Refreshed:** 2026-09-15
+**Ticket:** #431 · **Parent:** #426 · **Refreshed:** 2026-09-15
 **Reading surface:** ~6.4K tokens (budget 10K) - within budget
 
 ## Scope
@@ -23,7 +23,7 @@ Acceptance criteria (verbatim from ticket):
 2. One IAM usage pattern, e.g. `modules/iam/adapters/routes.py` `register_patient`/`invite_operator` (~L177 / ~L388) - the `return await run_idempotent(request, lambda: facade.method(...))` shape to copy. (~0.6K)
 3. `care/adapters/routes.py` - all seven care POST handlers: consult-complete (~L178), doctor-input (~L244), rx/draft (~L272), rx/{id}/revision (~L300), rx/{id}/approve (~L328), rx/{id}/reject (~L357), close (T3's new route). Wrap each mutating call; GETs (`get_case`, `list_open_cases`, approved-read) stay unwrapped. (~2.3K)
 4. Prior art tests: `tests/unit/test_idempotency_store.py` (store semantics) and an IAM replay test such as `tests/unit/test_iam_register_route.py` - the `_client_with_store` fixture wiring (`app.state.idempotency_store`), blank-key pass-through, TTL-expired re-executes, failed-mutation-not-cached assertions. (~1.8K)
-5. `docs/standards/api-standards.md` Â§5 Idempotency & Retries - the normative contract. (~0.3K)
+5. `docs/standards/api-standards.md` §5 Idempotency & Retries - the normative contract. (~0.3K)
 
 ## Do NOT read
 
@@ -33,7 +33,7 @@ Acceptance criteria (verbatim from ticket):
 
 Confirmed green on this tree (HEAD `a472db1`, 2026-09-15): `npm run test:unit:backend` (2076 passed), `npm run migration-check` (single head, no cross-schema FK), `npm run lint` (all hooks passed), `npm run typecheck:backend` (no issues).
 
-## Done-verify (acceptance criteria â†’ commands)
+## Done-verify (acceptance criteria ? commands)
 
 - `npm run test:unit:backend` - route-level idempotency-replay tests on approve, consult-complete, and close (replay returns first response without re-executing; differing key re-executes; missing key passes through)
 - `npm run lint`
@@ -47,3 +47,7 @@ Confirmed green on this tree (HEAD `a472db1`, 2026-09-15): `npm run test:unit:ba
 - Do not let the wrapper change facade behaviour: a replay returns the _stored first response_, so the facade must have already run. The state machines' no-op/illegal-transition safety is what makes a re-executed bad retry harmless - belt-and-braces per the spec.
 - The store app-state wiring pattern for tests is `app.state.idempotency_store = IdempotencyStore()` in the fixture (see IAM route tests); reuse the same fixture style rather than inventing a new one.
 - #430 (T4) must land first so the wrapped facade call signatures are final; check #430's closing comments for the final `close_case_without_rx` signature before wrapping it.
+
+
+
+

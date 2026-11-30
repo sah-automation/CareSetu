@@ -42,3 +42,7 @@ Compute agreement per evaluator as count, mean absolute error, within-tolerance 
 - Synthetic-only by construction.
 - No production judge agreement.
 - Read only the named sections and grep for interfaces by name. Do not read whole files, unrelated modules, or generated files.
+
+
+
+

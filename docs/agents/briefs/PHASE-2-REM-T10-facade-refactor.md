@@ -41,3 +41,7 @@ Frontend, dispatcher internals, `docs/archive/`, and the behaviour-fix tickets t
 - Emitted events (`patient.auth_failed`, `patient.verified`) and result statuses (`verified`, `wrong_code`, `expired`, `spent`, `locked`, `sent`, `cooldown`, `suspended`, `no_identity`) must be byte-identical before and after - the PWA renders these and the unit suites pin them.
 - The shared reject helper replaces the three bodies exactly: decision -> `patient.auth_failed` outbox in the same transaction -> `VerifyOtpResult`. T7 extends where `patient.auth_failed` is emitted but does not change this write.
 - The refresh seam stays backend-only: no route, no frontend consumer, no outbox event - just document its status (internal-only rotation path) as part of the refactor.
+
+
+
+

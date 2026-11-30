@@ -1,6 +1,6 @@
-﻿# Brief - FIX-6 Fix latency test to assert p95 < 50ms
+# Brief - FIX-6 Fix latency test to assert p95 < 50ms
 
-**Ticket:** #226 · **Parent:** #209 · **Refreshed:** 2026-08-25
+**Ticket:** #226 � **Parent:** #209 � **Refreshed:** 2026-08-25
 **Reading surface:** ~1K tokens (budget 10K) - within budget
 
 ## Scope
@@ -29,7 +29,7 @@ Latency NFR is actually verified: test asserts `p95 < 50` instead of `p50 < 100`
 
 - `npm run test:unit:backend` - verify current state (integration needs DB)
 
-## Done-verify (acceptance criteria → commands)
+## Done-verify (acceptance criteria ? commands)
 
 - `npm run test:integration` passes (if DB available)
 - `grep -n "p50 < 100" tests/integration/test_consent_check_gate.py` returns no matches
@@ -41,3 +41,7 @@ Latency NFR is actually verified: test asserts `p95 < 50` instead of `p50 < 100`
 - Line 316: `p95 = latencies[int(len(latencies) * 0.95)]` - already calculated, just not asserted
 - The test comment on line 289 says "check median < 50ms as a proxy" - update comment to reflect the actual assertion
 - Consider: should we keep the p50 assertion as a secondary check? The spec only requires p95 < 50.
+
+
+
+

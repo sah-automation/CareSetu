@@ -48,3 +48,7 @@ Acceptance criteria (from #276):
 - The queue (`PartnerQueueItem.practice_name`) and detail views already SELECT the column, so no view/serializer change should be needed once the value is written. Verify rather than assume.
 - Add a max-length constraint (the column is `String(120)`) so the Pydantic field rejects over-long values before the DB truncates/errors.
 - Parent for all Phase-5 review-fix briefs is #243. Finding drawn from the code-review P6.
+
+
+
+

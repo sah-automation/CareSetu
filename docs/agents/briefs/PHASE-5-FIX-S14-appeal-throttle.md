@@ -41,3 +41,7 @@ Acceptance criteria (from #267):
 - Reuse the EXACT same error + 422 shape as `submit_credentials`' throttle block (whatever `ReSubmissionThrottledError`-style domain exception it raises), so client handling is uniform.
 - Preserve the appeal-vs-resubmit distinction: an accepted appeal still sets `appeal_used=True`, still emits `verification_started_envelope`, and STILL must not double-advance the counter - it should be rate-limited, not merged into the re-submission counter. The throttle budget check applies; the counter semantics stay distinct (per the T09 brief).
 - The `_apply_transition(START_VERIFICATION, verification=True)` in appeal (857-859) must only fire if the throttle gate passes; otherwise the appeal is rejected before any transition side-effects.
+
+
+
+

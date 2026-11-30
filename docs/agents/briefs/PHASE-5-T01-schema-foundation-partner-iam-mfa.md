@@ -63,3 +63,7 @@ Acceptance criteria (from #244 body):
 - Follow ADR-0003 (db-per-module isolation): all `partner_*` tables live in the `partner` schema, all operator-MFA columns in the `iam` schema; no cross-schema FKs (the migration-check cross-schema-FK scan enforces this).
 - The two migration files are created as separate revisions with the download `down_revision` chaining `v4.0` then `v4.1`; `depends_on` not needed for a linear chain.
 - Event types `partner.activated` / `partner.rejected` / `credential.invalidated` and `partner.registered` already exist as literals in `bus/events.py` `REGULATED_ACT_TYPES` - no new constants here; this ticket is storage only.
+
+
+
+

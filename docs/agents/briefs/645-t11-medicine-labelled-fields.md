@@ -61,3 +61,7 @@ The prescribing doctor is attributed beneath the medicine list, on the page that
 - **Keep the section headings.** `medicines`, `prescribedBy`, and `rx-reference` are the section labels the record page is navigated by. Preserve their test ids and their visual order.
 - **The labels are the accessibility win too.** Term / definition pairs (`<dt>` / `<dd>`) mean a screen reader announces "Dose: 9" rather than reading three orphaned values in sequence. That is a second reason to use real definition lists instead of styled divs.
 - **Hindi wrapping is not this ticket.** The Devanagari label-wrap problem is on the _doctor_ health background (#659), not here. If you notice the same collision risk in these labels, note it, do not fix it here.
+
+
+
+

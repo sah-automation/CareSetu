@@ -37,3 +37,7 @@ For this ticket: `npm run lint`, `npm run typecheck`, `npm run test:e2e` (auth-l
 - Seed via synthetic outbox rows fanned out through the real dispatcher - do NOT insert record_entries directly; that would bypass the idempotency contract the phase proves.
 - Bilingual spot-checks are assertions on rendered strings after locale toggle, not screenshot diffs.
 - Journey asserts the stop-forward copy and egress-slice visibility post-revocation - those are story-level acceptance, not cosmetic.
+
+
+
+

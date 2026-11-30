@@ -41,3 +41,7 @@ Acceptance criteria: see #251 body verbatim.
 - Document upload: encrypted object storage under the `partner/` prefix. Access limited to: the partner (owner), the reviewing operator, and the audit trail. Classification is sensitive-class (NOT PHI) per `security-phii-standards.md`. Use the existing upload/sealing pattern from the intake module if one exists, or the simplest encrypted write path.
 - Re-verification: if a partner was `[Rejected]` and submits new credentials, this opens a new verification round (round N+1) with a fresh `partner.verification_started` event.
 - Tests: mirror `test_consent_state_machine.py` style - pure domain unit tests for every valid and invalid transition path through the pre-filter.
+
+
+
+

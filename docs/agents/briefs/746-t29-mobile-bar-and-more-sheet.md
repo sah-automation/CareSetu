@@ -46,3 +46,7 @@ Make every destination reachable on a phone. The mobile bar shows a small fixed 
 - The bar has a fixed capacity and a pinned-overflow rule. Adding nine sub-destinations changes what fits - read the split helper's arithmetic before deciding what the fixed set is, and keep the patient shell's split behaviour identical.
 - Group headers and indentation in the sheet must match the sidebar's grouping, or the same destination looks like two different places.
 - The test that matters: every destination in the configuration appears in the sheet. Assert it by walking the configuration in the test, not by listing names - a hard-coded list in the test passes while the behaviour is broken.
+
+
+
+

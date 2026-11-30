@@ -49,3 +49,7 @@ Let AI quality numbers outlive the vendor's retention window by pulling Langfuse
 - Unconfigured vendor no-ops silently, exactly like the other vendor integrations. A missing key must not fail the nightly run.
 - Run it on the rollup's schedule, or as a step after the rollup - not on its own timer. Two schedules for one system of record is one schedule too many.
 - The allow-list stays as it is. If the pull needs a field the allow-list does not carry, the field needs a PHI decision, not a code change.
+
+
+
+

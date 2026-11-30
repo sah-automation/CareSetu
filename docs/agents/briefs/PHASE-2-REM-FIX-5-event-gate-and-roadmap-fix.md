@@ -43,3 +43,7 @@ Acceptance criteria:
 - Parent #75 finding: the gate only scans changed files in pre-commit; `test_repo_is_clean` catches drift only in pytest. Repo-wide scanning closes the gap.
 - Risk noted in the plan: gating `otp` could surface pre-existing snake_case tokens. The only known one (a local variable at test_iam_registration.py:168) is renamed in this ticket.
 - `git ls-files -z` + stdlib subprocess is the exact pattern `test_event_names.py::_tracked_repo_files` already uses - keep the fallback stdlib-only like the other `check_*.py` gates.
+
+
+
+

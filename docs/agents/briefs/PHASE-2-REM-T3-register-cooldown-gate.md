@@ -51,3 +51,7 @@ Acceptance criteria:
 - Result-shape naming and the `suspended`/`locked` strings in `RegisterResult` must be updated in `api.ts` in lockstep with the facade model so `useOtpFlow` can branch; `submitPhone` currently only reads `is_existing`/`attempts_left`/`cooldown_remaining_seconds`/`expires_in_seconds` and transitions to the otp stage unconditionally - it must now render refusal (cooldown stays on the phone step with the matching countdown/`lockout` message; locked sets `challenge: "locked"`, suspended shows `t.suspendedNotice`).
 - ADR-0004 §4 says lockout is enforced on `verify_otp` and `resend_otp`; extending it to the register login branch is the remediation and does not change the decision, only its coverage. Lockout remains a counter, never identity state; `Suspended` stays operator-only.
 - First-time registration and out-of-cooldown login must be byte-identical to today (challenge issued, `otp.sent`, SMS sent, full challenge fields) so the regression is confined to the refusal branch.
+
+
+
+

@@ -110,3 +110,7 @@ Verify each with the repo harness (`AGENTS.md`): `npm run test -w @caresetu/fron
 - Fix 6: the backend `OperatorLoginRequest` (routes.py:109-118) has **no password field** - it takes `{ phone, code }` where `code` is `[0-9]{6}` TOTP. The current frontend sends the password value as `code` on the first submit (`StaffLoginForm.tsx:158`), which will 422 unless the password is exactly 6 digits. The fix must align client + server protocol; confirm with the backend owner whether `SESSION_MFA_REQUIRED` is still emitted given there is no password step.
 - Fix 1: `practice_latitude`/`practice_longitude` are `nullable=False` (schema) and required `Field` (routes) - the fields cannot simply be dropped; a real user/derived geolocation value is required, not silent `0,0`.
 - Fix 3 i18n touches the shared dictionary shape - the existing dictionary-shape tests must stay green and both `en`/`hi` variants must be added together.
+
+
+
+

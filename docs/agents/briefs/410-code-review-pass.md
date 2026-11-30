@@ -33,3 +33,7 @@ With all remediation slices merged, the combined T01-T12 implementation is revie
 - Blocked by #398-#409 (all of T01-T12)
 - This is the gate that guarantees the consolidated pre-shipping pass lands coherent and green - same promise the spec's "Verify with the repo harness before declaring done" list makes
 - Only commit when the user's workflow expects it (the ticket's acceptance explicitly calls for committing the review fixes); do not touch the parent issue #397
+
+
+
+

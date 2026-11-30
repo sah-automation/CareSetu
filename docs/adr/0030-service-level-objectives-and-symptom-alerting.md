@@ -103,3 +103,7 @@ The figures come from the Postgres `observability` schema, so an objective's his
 - The latency figure an alert compares and the figure the provider board shows are the same one, so an operator who sees a breach and then opens the board sees one story rather than two.
 - A request floor below which the error-rate alert stays silent is part of the symptom rule, and it is a number someone chose. If it is set too high, a real small-scale outage is invisible; too low, a quiet night pages. It is a threshold to revisit, not a constant to forget.
 - Objectives survive vendor churn because they are measured in Postgres. A lost vendor loses dimensional detail, never the objective's history.
+
+
+
+

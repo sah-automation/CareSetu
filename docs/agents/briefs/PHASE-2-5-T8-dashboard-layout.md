@@ -56,3 +56,7 @@ Acceptance criteria (verbatim):
 - Logout: calls `logout()` from AuthContext, which clears localStorage, clears cookie, and redirects to `/`.
 - Use existing icons from `icons.tsx` where possible (Home, Heart, Shield, etc.); create simple text/emoji fallbacks for icons not yet available.
 - Responsive behavior: sidebar full width (240px) on desktop (>= 1024px), collapsed to icon-only (64px) on tablet (< 1024px). Use Tailwind responsive utilities (`lg:` prefix).
+
+
+
+

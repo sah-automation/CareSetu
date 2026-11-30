@@ -40,3 +40,7 @@ Fix the partner pending status page to show the current verification round's sta
 - `decision_reason` carries the rejection reason from a prior verification round - it is semantically wrong for a fresh "Under Verification" application.
 - Check `PartnerVerificationStatusView` in `partner/api.ts` for what fields the backend exposes. The correct field might be `verification.status` (current round status) or a dedicated current-verification-scope field.
 - If no appropriate field exists, drop the row entirely rather than showing stale data.
+
+
+
+

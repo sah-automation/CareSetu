@@ -42,3 +42,7 @@ Acceptance criteria (verbatim):
 - Render free may not emit `HSTS` / `X-Content-Type-Options` by default (plan §3.B2 note) - this ticket MUST add edge header config (Render service headers / Vercel config) if the live headers are missing, not weaken the check.
 - TLS/cipher assertions need a TLS client in the script (e.g. `ssl` + `socket` with a probe, or an httpx/openssl-based handshake) - report observed protocol/ciphers on failure.
 - The posture stays a hard fail; "tolerant" only means fail-on-clear-regression semantics, the header checks themselves are absolute.
+
+
+
+

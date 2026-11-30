@@ -30,3 +30,7 @@ Uploads validate content-type (JPEG/PNG/WebP only, GIF rejected) and size, then 
 - Keys (not resized blobs) in SQL mean the image-resize pipeline can be added later without touching the profile API contract.
 - Every doctor read of a patient photo flows through the consent gate, preserving the standing-grant boundary for visual PHI.
 - The adapter is registered in `internal-modules.md` §3.13 under the same schema-less exception ADR-0019 registers for the `MOD-012` console seam: it owns no private schema, no outbox, and no domain tables, so the `coding-standards.md` §2 / ADR-0003 "one module, one schema" rule does not apply to it. It remains a port, not a `MOD-xxx` bounded context.
+
+
+
+

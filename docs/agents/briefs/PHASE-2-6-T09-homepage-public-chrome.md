@@ -38,3 +38,7 @@ Recorded green on 2026-08-22: lint, typecheck, frontend units 72 tests, measure-
 - Providers-band CTAs must carry the application-type preset (query param consumed by ticket 11's wizard route) - land the hrefs now even though the target route arrives with ticket 11.
 - The featured-cards integration point: one marked client function returning typed provider cards; empty state when it yields none. Do not invent an API route.
 - Footer operator link is discreet (low-emphasis) per prototype.
+
+
+
+

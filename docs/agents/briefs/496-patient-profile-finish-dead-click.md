@@ -1,6 +1,6 @@
-﻿# Brief - 496 PHASE-8.1 T14: patient profile Finish dead click after fresh OTP login (identity resolution + never-silent save)
+# Brief - 496 PHASE-8.1 T14: patient profile Finish dead click after fresh OTP login (identity resolution + never-silent save)
 
-**Ticket:** #496 · **Parent:** #479 · **Refreshed:** 2026-09-20
+**Ticket:** #496 � **Parent:** #479 � **Refreshed:** 2026-09-20
 **Reading surface:** ~8K tokens (budget 10K) - within budget
 
 ## Scope
@@ -41,7 +41,7 @@ Tests required by the ticket:
 - `npm run typecheck` - passes.
 - Note: `src/app/(doctor)/doctor/cases/[caseId]/page.test.tsx` stage-chip test is flaky (timeout on a cold run, passes on rerun) - not caused by this work.
 
-## Done-verify (acceptance criteria → commands)
+## Done-verify (acceptance criteria ? commands)
 
 - `npm run test:unit:frontend` - Seam 1 three-case host+provider tests, resume-seam unit coverage, existing suites still green
 - `npm run typecheck`
@@ -54,3 +54,7 @@ Tests required by the ticket:
 - Key insight for wiring the seam: `ProfileProvider` keys on `user?.id ?? "anon"` and hydration is dep-driven on `identityId`, so once the seam applies identity, the provider remounts and hydrates - a reload is never needed even if the seam resolves slightly after route change.
 - The save-error copy already exists bilingual (`profile.save.error`); the seam-2 account-menu assertion is new (no existing e2e asserts masked phone). `AccountMenu` shows full phone in `identityLine` and last-2-digits in the avatar trigger.
 - ADR-0007: end-to-end seam must be re-run against the deployed split-origin topology before closeout, not trusted on localhost alone.
+
+
+
+

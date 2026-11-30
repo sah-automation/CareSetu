@@ -46,3 +46,7 @@ Fix the operator login form to send a 6-digit TOTP `code` (not a password value)
 - The backend `OperatorLoginRequest` at `iam/adapters/routes.py:109-118` accepts `{ phone, code }` where code must be exactly 6 digits. There is no password field. The current frontend incorrectly sends the password value as `code` on first submit.
 - The `SESSION_MFA_REQUIRED` error code (returned when MFA is needed) triggers a state transition to a TOTP input step. Confirm whether the backend still emits this given there is no password step - the two-step flow may be unnecessary if the first submit already expects TOTP.
 - `staffLoginState.ts` `validateStaffLogin()` currently requires a password for operator mode. This needs to change to require a 6-digit TOTP code instead.
+
+
+
+

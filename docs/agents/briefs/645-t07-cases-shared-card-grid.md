@@ -68,3 +68,7 @@ Each card carries the patient's avatar initial, name and age, the case identifie
 - **The skeleton is hand-rolled on this page** (raw animated divs) while the patients page uses the shared `Skeleton` primitive. Matching the new card shape is in scope; swapping to the primitive is a small, natural part of that. Do not go further.
 - **No query parameters.** The endpoint takes none, the facade returns the full derived list creation-ascending, and the frontend must not invent a filter or a page control here. Pagination on this surface specifically is deferred by the spec.
 - **The case identifier stays on the card.** A doctor has to cite an exact case in a note or a referral. Name and age are additive, not a replacement.
+
+
+
+

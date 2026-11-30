@@ -1,6 +1,6 @@
-﻿# Brief - 453 FE: case workspace - approve, reject, close
+# Brief - 453 FE: case workspace - approve, reject, close
 
-**Ticket:** #453 · **Parent:** #438 · **Refreshed:** 2026-09-16
+**Ticket:** #453 � **Parent:** #438 � **Refreshed:** 2026-09-16
 **Reading surface:** ~2.6K tokens (budget 10K) - within budget
 
 ## Scope
@@ -32,7 +32,7 @@ AC:
 
 - `npm run test:unit:frontend` - currently green (71 files, 801 tests).
 
-## Done-verify (acceptance criteria → commands)
+## Done-verify (acceptance criteria ? commands)
 
 - `npm run test:unit:frontend` - workspace tests: approve gated on the declaration, issued rx rendered after approval, reject persists a reason, close moves stage to Closed; idempotency header asserted; parity test passes.
 
@@ -41,3 +41,7 @@ AC:
 - Blocker #452 must be merged.
 - No approval issues without the declaration: the UI must not send the approve request unless the declaration is true (mirrors revision-freeze approval).
 - All copy bilingual in the same pass.
+
+
+
+

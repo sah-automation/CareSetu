@@ -43,3 +43,7 @@ Run advisory prompt-injection heuristics before AI egress. Detect instruction ov
 - Never store patient text in the event or signal.
 - Do not block the pipeline in this batch.
 - Read only the named sections and grep for interfaces by name. Do not read whole files, unrelated modules, or generated files.
+
+
+
+

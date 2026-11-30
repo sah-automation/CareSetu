@@ -40,3 +40,7 @@ A "Recent activity" card on the home showing the top 3-4 events of the patient's
 - Access-history is a separate client/surface by construction - the recent-activity slice reads only the record timeline, so "never mixed in" is guaranteed by not importing the audit client at all.
 - Render through the existing describe/format helper so per-type badges/copy stay consistent with My Record; take the top 3-4 after the timeline's reverse-chronological sort.
 - View all targets the live My Record route from the patient nav config.
+
+
+
+

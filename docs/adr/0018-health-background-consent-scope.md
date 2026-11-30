@@ -32,3 +32,7 @@ As delivered, the acknowledgment is write-time and mandatory, never a defaulted 
 - All existing rows survive the additive migration; the fail-closed gate, cache keys, and egress ledger keep their proven shape.
 - The first acknowledged save is the consent-confirmation moment - after it, auto-grant and Settings revocation keep the grant fully patient-controlled.
 - The snapshot is patient-authored, not a care-generated record entry: it lives in the `health` schema under `MOD-003` as its own tables (`health_background_snapshots`, `health_background_metrics`), so no record-entry, timeline, or record-access semantics leak into it.
+
+
+
+

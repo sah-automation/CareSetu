@@ -48,3 +48,7 @@ Give the operator the answer to "is this spend healthy?" - spend today, week to 
 - Projected month-end burn must state its assumption (elapsed days of the billing period, period end date). A projection with no stated basis is a guess with a decimal in it.
 - Money stays in paise integers in the domain; the existing quantisation and wire-decimal rules decide what the client sees. Follow the existing reads exactly - the frontend already parses these.
 - #732 extends this same read with the unit-metric and attribution facets; keep the domain dataclasses open to that without merging the two tickets' work.
+
+
+
+

@@ -45,3 +45,7 @@ Acceptance criteria:
 - The code-review skill runs Standards and Spec reviews in parallel sub-agents and reports side by side - use it as-is.
 - Known baseline facts from briefing: backend unit 2919 passed, frontend unit 2148 passed, lint/typecheck/migration-check green (head `3e7c5a1d8f24`), integration 263 passed with 1 pre-existing failure (`tests/integration/test_consent_check_gate.py::test_p95_latency_under_50ms` - p95 latency budget, environment-sensitive). That failure is NOT a regression of this work; re-run it before dispositioning any latency finding.
 - Spec out-of-scope traps most likely to creep: revocation semantics, consent cache rules (ADR-0004), egress log, browse/find pick extension, e2e widening.
+
+
+
+

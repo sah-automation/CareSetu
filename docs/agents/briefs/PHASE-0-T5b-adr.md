@@ -43,3 +43,7 @@ Acceptance criteria:
 - The spec pins these already; the ADR records them as decided: confidence split (transcription vs structuring), threshold 0.70, `low_confidence` = quality gate not a 4th lifecycle state, forced-review = hard usage gate on `rx_draft`/`consult`, cleared only by timestamped attributed doctor review.
 - Vocabulary to flag: pre-summary, transcription confidence, structuring confidence, low_confidence flag, forced doctor review, dialect cohort, well-formed subset, silent-error bound.
 - This is a doc-only change - the tree must stay green (baseline + done-verify prove it).
+
+
+
+

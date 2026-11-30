@@ -23,3 +23,7 @@ A credential whose date simply passed is the deferred/expiry path; a credential 
 - No background scanner exists; the sweep reuses the cron + scheduler pattern from the daily backup job and its cost is a single indexed query per day.
 - `credential.invalidated` fires exactly once per expired credential (lazy reads never emit it - they only suppress display), preserving the events registry's at-least-once + idempotent-subscriber contract.
 - Detection latency for official bookkeeping is ≤ one daily pass; if that bound is ever unacceptable, the sweep cadence changes, not the architecture.
+
+
+
+

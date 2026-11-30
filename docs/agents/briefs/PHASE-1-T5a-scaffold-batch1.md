@@ -40,3 +40,7 @@ Acceptance criteria:
 - Table namespace prefixes: `consent_consents`, `care_prescriptions`, etc.
 - No business logic in this ticket - packages and seams only.
 - Baselines verified green on 2026-08-10.
+
+
+
+

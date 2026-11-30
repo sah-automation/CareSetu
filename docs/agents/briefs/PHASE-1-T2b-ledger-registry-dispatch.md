@@ -41,3 +41,7 @@ Acceptance criteria:
 - Success = handler returned without exception; the handler writes its own ledger row as part of its own transaction.
 - `dispatch` here is the synchronous fan-out step; the poll loop that drives it lands in #22 (T3a).
 - Baselines verified green on 2026-08-10.
+
+
+
+

@@ -81,3 +81,7 @@ E2E register → OTP (mocked SMS) → verify → authenticated session → prote
 - Stronger-than-OTP identity (`GAP-001` kept open, OTP baseline).
 - Record/consent behavior (Phase 3).
 - `iam` schema is owned by MOD-001 only (ADR-0003); no cross-schema reads.
+
+
+
+

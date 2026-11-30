@@ -44,3 +44,7 @@ Acceptance criteria (from #31; all delivered):
 - Backend port 8000 (uvicorn default), frontend port 3000 (Next.js default); neither is pinned elsewhere in the repo, the Caddyfile is what fixes them for staging.
 - Backend app shell/gateway stubs already exist (`apps/backend/app/main.py`); the edge is deliberately independent of them.
 - `tests/unit` resolves `from scripts.<module> import ...` because `apps/backend/pyproject.toml` sets `pythonpath = [".", "../.."]`.
+
+
+
+

@@ -1,11 +1,11 @@
-ï»¿# Brief - 485 Patient Find page + Inbox coming-soon nav
+# Brief - 485 Patient Find page + Inbox coming-soon nav
 
-**Ticket:** #485 Â· **Parent:** #479 Â· **Refreshed:** 2026-09-19
+**Ticket:** #485 · **Parent:** #479 · **Refreshed:** 2026-09-19
 **Reading surface:** ~5K tokens (budget 10K) - within budget
 
 ## Scope
 
-The patient shell stops lying about navigation: `/patient/find` becomes a real authed directory-browse page reusing the verified-directory client and provider cards (blueprint Â§5.3), with "Book consultation" deep-linking into the intake pick step when an intake is in progress. "Inbox" is dimmed as coming-soon until Phase 13 (`FEAT-019`/`MOD-010`); "Bookings and Orders" stays coming-soon by design. After this, no patient nav item 404s and no dead nav item navigates.
+The patient shell stops lying about navigation: `/patient/find` becomes a real authed directory-browse page reusing the verified-directory client and provider cards (blueprint §5.3), with "Book consultation" deep-linking into the intake pick step when an intake is in progress. "Inbox" is dimmed as coming-soon until Phase 13 (`FEAT-019`/`MOD-010`); "Bookings and Orders" stays coming-soon by design. After this, no patient nav item 404s and no dead nav item navigates.
 
 AC:
 
@@ -34,7 +34,7 @@ AC:
 - `npm run test:unit:frontend`
 - Known pre-existing (unrelated): frontend homepage parity fails on one Daltonganj string; backend `test_app_shell` demo/OTP + `test_contract_check` fail under the local `DEFAULT_APP_ENVIRONMENT="dev"` override in `apps/backend/app/config.py`.
 
-## Done-verify (acceptance criteria â†’ commands)
+## Done-verify (acceptance criteria ? commands)
 
 - `npm run test:unit:frontend` - nav-config (Find live, Inbox soon, Bookings soon), find page from directory fixtures, AppShell nav
 - `npm run typecheck`
@@ -42,5 +42,9 @@ AC:
 ## Handoff notes
 
 - Inbox pending Phase 13 (`FEAT-019`/`MOD-010`); bookings pending Phase 9 - dim them, do not build pages.
-- Blueprint Â§5.3 is the binding spec for the authed Find Care page; "Book consultation" resumes an in-progress intake's pick step, not a fresh physician-pick flow.
+- Blueprint §5.3 is the binding spec for the authed Find Care page; "Book consultation" resumes an in-progress intake's pick step, not a fresh physician-pick flow.
 - `DirectoryBrowser` may need a booking/`onSelect` seam or a wrapper in the patient page - check `lib/directory/links.ts` and the pick-page continuation target before extending the shared component.
+
+
+
+

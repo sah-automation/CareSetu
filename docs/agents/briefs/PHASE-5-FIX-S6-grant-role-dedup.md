@@ -39,3 +39,7 @@ Acceptance criteria (from #260):
 - Keep both public names (`grant_partner_role`, `grant_operator_role`) as thin wrappers so the callers in `iam/adapters/__init__.py` and `iam/identity_facade.py` need no changes - OR switch all call sites to one `grant_role` if the maintainers prefer a single entry point. Confirm which in the ticket.
 - Note there is NO operator suspend mirror (`suspend_partner_role` is partner-only) - do not invent one; out of scope.
 - The unit tests may patch/assert on rowcount via the `_FakeResult`/`_FakeScalar` mock idiom used elsewhere in this repo's iam tests - keep that contract.
+
+
+
+

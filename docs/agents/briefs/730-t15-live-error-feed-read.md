@@ -48,3 +48,7 @@ Serve a live, unified error stream from Postgres - the system of record - so fai
 - The feed is served from Postgres, not Sentry. Sentry is a crash tracker and a deep-link target; do not proxy a query to it from here.
 - Filter states must compose with #735's acknowledgement status. If #735 has landed, all three states are filterable; if not, leave the status set open rather than hard-coding two.
 - An empty feed is an ambiguous signal. The capture-liveness indicator from #727 is what disambiguates it - reference it in the page rather than duplicating it here.
+
+
+
+

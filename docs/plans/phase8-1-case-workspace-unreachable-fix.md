@@ -1,6 +1,6 @@
-ï»¿# PHASE-8.1 case workspace unreachable: born-but-unclaimed care case is undiscoverable
+# PHASE-8.1 case workspace unreachable: born-but-unclaimed care case is undiscoverable
 
-**Branch:** `feat/phase-8-care-eprescription` Â· **Date:** 2026-09-19
+**Branch:** `feat/phase-8-care-eprescription` · **Date:** 2026-09-19
 **Status:** Plan written for `/to-spec` in a fresh session. Bug found by the localhost
 browser walkthrough of PHASE-8.1 (patient pick-a-doctor -> doctor console -> case
 workspace). No fix applied yet.
@@ -90,7 +90,7 @@ Rationale vs the alternative (claim-at-finalize via `pre_summary.ready` carrying
 - A preserves the pre-finalize review workspace's consented-history section (`#451` AC: doctor
   reads full pre-summary + consented history inside the workspace) and matches the already
   recorded "claimable by the first doctor who completes the handshake" posture
-  (`docs/plans/t9-review-close-findings-plan.md` Â§4 F3 - which NOTE-ONLY'd this exact gap at
+  (`docs/plans/t9-review-close-findings-plan.md` §4 F3 - which NOTE-ONLY'd this exact gap at
   the backend-only review; the Phase 8.1 frontend surfaced it as a real product dead-end).
 - B is a smaller diff but leaves the case invisible until finalize and would not render the
   review-history section, regressing `#451`'s AC.
@@ -170,7 +170,7 @@ imports in `rx_facade` and its tests.
   NON-assigned doctor (they should; the resolver allowance only applies to the assignee).
   Adjust fixtures only if a born case's intake already carries an assignment in those tests.
 
-Re-run the full unit suite (see Â§6). Optionally re-check `tests/unit/test_care_routes.py`
+Re-run the full unit suite (see §6). Optionally re-check `tests/unit/test_care_routes.py`
 (list/get adapters) - no behavioral change expected since routes only forward the doctor id.
 
 ### Step 5 - manual browser re-verify
@@ -205,7 +205,7 @@ skips if absent).
 - Do not change the claim semantics of `mark_consult_complete` or flip
   `allow_unclaimed=False` reads globally.
 - Do not alter `GET /v1/care/cases` pagination (pre-existing standards finding, escalated to
-  #426 per `t9-review-close-findings-plan.md` Â§2) or the sync `gateway.draft_rx` AI call.
+  #426 per `t9-review-close-findings-plan.md` §2) or the sync `gateway.draft_rx` AI call.
 - Do not change intake pipeline, pick-a-doctor write, prescription machines, drafting cap,
   i18n, or any frontend code.
 - Do not touch `docs/archive/`.
@@ -217,3 +217,7 @@ skips if absent).
   default, or set `APP_ENVIRONMENT=dev` in the launch shell instead.
 - Untracked `docs/agents/briefs/*` from PHASE-8/8.1 and a stray `var/` - confirm what is
   intentional before push.
+
+
+
+

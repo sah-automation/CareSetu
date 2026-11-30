@@ -40,3 +40,7 @@ into a `<style>` element through `dangerouslySetInnerHTML`. Its input is the
 chart theme configuration and token colors authored in the application, never
 free text or other untrusted input. Any new HTML sink requires a design review
 and an update to this note before it may land.
+
+
+
+

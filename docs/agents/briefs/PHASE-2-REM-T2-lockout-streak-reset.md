@@ -45,3 +45,7 @@ Frontend beyond the outcome strings and `submitOtp` branch, dispatcher internals
 - In-window behavior is pinned by the facade guard: `lockout_remaining_seconds(lockout_until, now)` returns non-None while open and the identity row is `FOR UPDATE`-locked, so failures never reach the counter inside the window - keep that. The boundary is inclusive: at `now == lockout_until` the lockout has ended, so a failure at that instant starts a fresh streak.
 - Keep it a counter: reset `lockout_failed_attempts` to 0 when the window lifts before re-counting; never write `status` or touch the `Suspended` path (`_reject_suspended` / operator-only, Phase 5).
 - `test_failure_after_lockout_expired_relocks_immediately` currently documents the buggy behavior; flip it to assert a fresh streak (counter 1) and add the in-window counterpart (counter still grows while the window is open). The integration tests in `test_iam_resend_lockout.py` already prove success resets the counter and the window is 15 minutes.
+
+
+
+

@@ -45,3 +45,7 @@ Acceptance criteria:
 - Blocked by #101 - both edit `facade.py`; the FIX 1 helper extraction lands first. Re-grep `_record_failed_attempt` if the name no longer resolves (FIX 1's branch may have refactored the region).
 - SMS-cost rule: only attempts against a challenge that was actually issued incurred SMS cost, so only those count. `no_challenge` never sent an SMS; `suspended`/`locked` are guards, not attempts.
 - ADR-0004 decision 4's counter-reset sentence must stay consistent with the never-extends-inside-the-window statement (ADR-0001 records the 0.70 forced-review threshold, unrelated).
+
+
+
+

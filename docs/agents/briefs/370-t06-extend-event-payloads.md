@@ -1,6 +1,6 @@
-﻿# Brief - 370 T06 Extend event payloads with missing PRD fields
+# Brief - 370 T06 Extend event payloads with missing PRD fields
 
-**Ticket:** #370 Â· **Parent:** #364 Â· **Refreshed:** 2026-09-09
+**Ticket:** #370 · **Parent:** #364 · **Refreshed:** 2026-09-09
 **Reading surface:** ~5K tokens (budget 10K) - within budget
 
 ## Scope
@@ -21,7 +21,7 @@ Acceptance criteria (from ticket):
 1. `apps/backend/modules/intake/domain/events.py` - `IntakeCapturedPayload` (line 38), `IntakeRetryRequestedPayload` (line 49), and their envelope builders `intake_captured_envelope` (line 125), `intake_retry_requested_envelope` (line 135) (~1.5K tokens)
 2. `apps/backend/modules/intake/facade.py` - `submit_intake` (lines 109-193) passes patient_id/mode/duration to the builders (~1.7K tokens)
 3. `apps/backend/modules/intake/adapters/pipeline.py` (post-T01) - where `intake_retry_requested_envelope` is emitted, to supply the `reason` field (~1.5K tokens)
-4. `docs/architecture/internal-modules.md` Â§4.2 - event registry table to reflect the extended payloads (~0.7K tokens)
+4. `docs/architecture/internal-modules.md` §4.2 - event registry table to reflect the extended payloads (~0.7K tokens)
 5. Prior art: `tests/unit/test_intake_events.py` - the payload/envelope unit-test seam asserting new fields (~1.5K tokens)
 
 ## Do NOT read
@@ -46,4 +46,8 @@ Acceptance criteria (from ticket):
 - Adding required fields changes the builder signatures; every caller must be updated in this ticket (mypy strict will catch stragglers).
 - The `reason` on intake.retry_requested is descriptive (e.g. "unusable_audio") alongside the existing record_attempt - keep record_attempt.
 - duration_s is optional (`float | None`) - voice reports it, text mode is None.
-- Register the extended payload shapes in the Â§4.2 registry per the cross-reference rule.
+- Register the extended payload shapes in the §4.2 registry per the cross-reference rule.
+
+
+
+

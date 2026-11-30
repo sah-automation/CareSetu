@@ -35,3 +35,7 @@ Replace the 5-line doctor page stub with a non-empty landing page for an activat
 - The page is a server component currently. If it needs client-side session data, convert to `"use client"` and use `readSession()`. Alternatively, keep it simple with static placeholder content that doesn't need session data.
 - The prototype `post-login-routing.html` shows a multi-role card pattern, but that's out of scope for this ticket. Just make the page non-empty.
 - Blueprint section 4.2/4.3 reference for doctor landing content is minimal -- placeholder content (welcome + "Your profile is being verified" or "Next steps") is acceptable.
+
+
+
+

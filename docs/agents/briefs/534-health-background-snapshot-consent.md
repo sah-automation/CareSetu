@@ -46,3 +46,7 @@ AC:
 - The snapshot is patient-owned health-schema data, NOT care record entries: own tables keyed by patient identity, and never wired into `read_consented_history` here (that is the doctor detail route's job in #540).
 - The first-save acknowledgement is an explicit flag on the PUT request (like `verification_declaration` on approval); an idempotent replay of the first save carries the same flag.
 - No em-dashes anywhere (lint-gated); use simple dashes.
+
+
+
+

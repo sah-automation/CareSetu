@@ -52,3 +52,7 @@ Acceptance criteria:
 - Denied rows: `actor_display_name` will be null for patient-type actors by backend design - the label then falls to role word, which for a patient-type actor is itself the identity-type word; never surface a resolved name there.
 - Story 24: zero non-self rows must render the existing empty state - do not invent a new empty state.
 - Frontend tests currently asserting raw role words are updated as part of the change, not deleted.
+
+
+
+

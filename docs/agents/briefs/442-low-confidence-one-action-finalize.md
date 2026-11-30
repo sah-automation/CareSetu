@@ -1,6 +1,6 @@
-﻿# Brief - 442 BE: low-confidence one-action finalize
+# Brief - 442 BE: low-confidence one-action finalize
 
-**Ticket:** #442 · **Parent:** #438 · **Refreshed:** 2026-09-16
+**Ticket:** #442 � **Parent:** #438 � **Refreshed:** 2026-09-16
 **Reading surface:** ~2.7K tokens (budget 10K) - within budget
 
 ## Scope
@@ -30,7 +30,7 @@ AC:
 
 - `npm run test:unit:backend` - expect the 3 known pre-existing dev-OTP env failures in `test_app_shell.py`/`test_seed_demo.py`; they are unrelated to this slice and must stay failing identically.
 
-## Done-verify (acceptance criteria → commands)
+## Done-verify (acceptance criteria ? commands)
 
 - `npm run test:unit:backend` with the state-machine, review-facade, and low-confidence test files targetted: new transition tests pass; old tests still pass.
 - No review-route test regressions.
@@ -39,3 +39,7 @@ AC:
 
 - The machine change is small: the review action's selection must emit the finalize transition for low-confidence inputs (today the transition exists but nothing issues it).
 - Attribution (timestamped review record) must not be weakened - the gate stays a real doctor action.
+
+
+
+

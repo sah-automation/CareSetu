@@ -53,3 +53,7 @@ Capture server errors where they happen but never on the failing request's hot p
 - The fingerprint (#730 collapses by it) is decided here. Derive it from the stable attributes of a failure only: a fingerprint that includes a trace id or a timestamp collapses nothing.
 - In-process buffer and in-process counter are correct for the current single-instance topology and are the stated reason horizontal scaling stays deferred. Do not add a Redis hand-off; that is a different decision with its own ticket.
 - Draining goes through the module facade, not direct table access.
+
+
+
+

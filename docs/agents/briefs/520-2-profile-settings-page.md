@@ -52,3 +52,7 @@ Acceptance criteria:
 - The save-status convention is never-silent: blocked, failed, and success paths all set `saveStatus` before anything else.
 - Baseline unit suite is not fully green at HEAD (1 pre-existing failure) - do not chase it; attribute new failures only to your change.
 - Avoid em-dashes and non-ascii punctuation in copy (git hook `no-em-dash gate`).
+
+
+
+

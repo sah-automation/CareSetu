@@ -52,3 +52,7 @@ Drafting cap: max 3 attempts (2 rejections). Cap limits only AI draft generation
 - Revision-freeze is a data invariant, not a state machine transition - it is enforced at the facade layer. The state machine only models the legal status transitions.
 - `edited_yn` derivation: compare `issued rx_items` against `draft_snapshot` - if any field differs, `edited_yn = true`. This is facade logic, not machine logic.
 - `Fulfilled` is a terminal state that only arrives via inbound event from Phase 10 - the machine should accept the transition but no action in this ticket triggers it.
+
+
+
+

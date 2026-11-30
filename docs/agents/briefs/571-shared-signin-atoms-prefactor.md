@@ -205,3 +205,7 @@ npx vitest run src/components/auth/staff/StaffLoginForm.test.tsx --root apps/fro
 - **Two blockers, still open at brief time** (#562, #563), and the full suite is red until they land. The `variantB` contract test is green independently, so the ring work proceeds now; the full-suite done-verify waits.
 - **No em-dashes anywhere** (lint-gated by the `no-em-dash gate` pre-commit hook) - use simple dashes. The repo's own comments follow this.
 - **This brief is the chain's foundation.** When #572 and #573 are implemented, their read-lists point here, not back at `shared.tsx` and `variantB.module.css` from scratch. Keep the names you introduce stable.
+
+
+
+

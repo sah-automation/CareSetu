@@ -42,3 +42,7 @@ Wire the existing `StaffLoginForm.tsx` to the real operator login flow. Submit c
 - After successful login: `saveSession(sessionResult, phone)` then route via `postLoginTarget({ surface: "staff", roles, partnerState? })`. The `roles` come from `MeResult` (fetch `/v1/me` with the new JWT to get roles).
 - Phone masking: the backend masks phones server-side. The frontend should also mask when displaying (e.g., `+91XXXXXX1234`). Check if IAM already returns masked phones or if the frontend needs to mask.
 - The existing `Notice` type can be extended with `{ kind: "mfa", message: string }` for the MFA step, or reuse `{ kind: "envelope" }`.
+
+
+
+

@@ -1,6 +1,6 @@
-ï»¿# Brief - T6a PHASE-8 review-close: facade split (expand) - two state-machine facades + thin compatibility wrapper
+# Brief - T6a PHASE-8 review-close: facade split (expand) - two state-machine facades + thin compatibility wrapper
 
-**Ticket:** #432 Â· **Parent:** #426 Â· **Refreshed:** 2026-09-15
+**Ticket:** #432 · **Parent:** #426 · **Refreshed:** 2026-09-15
 **Reading surface:** ~9.6K tokens (budget 10K) - within budget (facade body already loaded from T2/T3/T4 context)
 
 ## Scope
@@ -33,7 +33,7 @@ Acceptance criteria (verbatim from ticket):
 
 Confirmed green on this tree (HEAD `a472db1`, 2026-09-15): `npm run test:unit:backend` (2076 passed), `npm run migration-check` (single head, no cross-schema FK), `npm run lint` (all hooks passed), `npm run typecheck:backend` (no issues).
 
-## Done-verify (acceptance criteria â†’ commands)
+## Done-verify (acceptance criteria ? commands)
 
 - `npm run test:unit:backend` - full suite green with ZERO route/test edits (proves the wrapper is behaviour-identical)
 - `npm run lint` - includes the module-boundary checker
@@ -44,7 +44,11 @@ Confirmed green on this tree (HEAD `a472db1`, 2026-09-15): `npm run test:unit:ba
 
 - Structure: add two concrete classes (e.g. `CaseConsoleFacade` and `PrescriptionFacade`) sharing one ownership-guard import and the shared view/derive/assemble helpers via import, never copy; keep `CareFacade` as a thin delegating wrapper with an identical public signature so `app/main.py`, routes, and every test keep constructing `CareFacade` unchanged.
 - Constructor seams stay symmetric: both new facades take `engine`; the prescription facade needs `intake_facade` (AI draft via `request_rx_draft`) and `health_facade` (consent-gated history); the case-console facade needs `intake_facade` (`get_finalized_pre_summary`). The wrapper constructs both.
-- `internal-modules.md` Â§3.6 and the coding standard Â§8 ("split large facades along their state machines") are the normative backing for this ticket.
+- `internal-modules.md` §3.6 and the coding standard §8 ("split large facades along their state machines") are the normative backing for this ticket.
 - This is the **expand** step: no route/test/behaviour edits at all. T6b (#434), serialized after this, deletes the wrapper and re-points wiring/tests - keep the wrapper's method names identical to today's `CareFacade` so T6b's migration is purely mechanical.
 - Do NOT invent a new event, schema, or module boundary; care stays one module (the boundary checker in lint enforces it).
 - If the facade has drifted since these briefs (check #426's closing comments and the outputs of #427-431), re-verify the method inventory before partitioning.
+
+
+
+

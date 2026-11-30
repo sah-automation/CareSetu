@@ -45,3 +45,7 @@ Acceptance criteria:
 - After a manual refresh with ready + no pre-summary the page already keeps `preSummary === null` (swallow) - the degraded note must render there too, matching the initial-load branch.
 - New keys go under `intake.status` in both locales in the same shape as neighbors; parity test fails if one locale misses a key.
 - Pre-summary-page ticket #389 adds its copy under the disjoint `intake.preSummary` namespace of the SAME dictionaries file - land the two tickets sequentially on the branch.
+
+
+
+

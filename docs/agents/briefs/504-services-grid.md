@@ -37,3 +37,7 @@ A patient gets a fixed 4-tile services grid: Consult a doctor, Book a lab test, 
 
 - Pure presentational slice: no data seam, no new providers. Fixed order must match the prototype row exactly.
 - "Soon" is copy on the tile, not a disabled mechanism - but the tile must not navigate. Start visit carries the accent styling and navigates to the live start-visit tab.
+
+
+
+

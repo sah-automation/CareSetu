@@ -57,3 +57,7 @@ Methods: `mark_consult_complete`, `get_case`, `list_doctor_cases`, `submit_docto
 - Same-transaction outbox: the domain INSERT and `write_outbox()` call happen inside the same `async with engine.begin()` block.
 - Doctor attribution: all writes record `doctor_id` (the `partner_id` from the authenticated doctor).
 - Deferred (not this ticket): Redis caching of the doctor's pending-cases list noted in internal-modules §3.6 - out of issue #416 scope.
+
+
+
+

@@ -39,3 +39,7 @@ Acceptance criteria (verbatim):
 - The middleware checks `request.url.path.startswith(self.auth_path_prefix)` before keying, so the crafted scopes must use `/v1/auth/...` paths.
 - `RateLimitMiddleware.__init__` accepts `enabled=True, max_requests=..., window_seconds=...` directly - no app needed, matching the existing `_prune` test pattern at `test_gateway.py:570`.
 - The `stub call_next` can be a simple `async def` returning a 200 `Response`.
+
+
+
+

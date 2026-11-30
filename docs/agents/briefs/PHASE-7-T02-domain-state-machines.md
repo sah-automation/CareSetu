@@ -43,3 +43,7 @@ Acceptance criteria:
 - Pure no-I/O rule is structural: the machine modules import nothing from schema/facade/adapters; keep them side-effect free.
 - Boundary is strict: confidence 0.70 is clean, anything strictly below or missing is flagged low_confidence.
 - The `intake` module skeleton already exists; new machine modules land under `modules/intake/domain/`.
+
+
+
+

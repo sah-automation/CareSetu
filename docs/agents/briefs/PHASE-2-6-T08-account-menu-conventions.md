@@ -39,3 +39,7 @@ Recorded green on 2026-08-22: lint, typecheck, frontend units 8 files / 72 tests
 - Phone display uses T05's additive `phone` field - if it is missing at runtime (stale session), degrade gracefully to subject-id-only rather than crashing.
 - Trace id in error banners: client-generated short id per banner instance; no backend dependency this phase.
 - Breadcrumbs only at depth 2+ - patient Home stub counts as depth 1.
+
+
+
+

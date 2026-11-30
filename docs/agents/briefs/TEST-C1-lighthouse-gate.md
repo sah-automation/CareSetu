@@ -40,3 +40,7 @@ Acceptance criteria (verbatim):
 - `next start` must serve the built app on a free port (mirror `scripts/measure-pages.cjs`); Lighthouse then scans `http://localhost:<port>/patient`.
 - Playwright's Chromium from the e2e install step lives under the runner's ms-playwright cache - `CHROME_PATH` must resolve that executable; do not download a second browser.
 - The served app needs no backend for the scan to be meaningful (the wizard pages render client-side) - do not boot a backend unless the scan 404s without one.
+
+
+
+

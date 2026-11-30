@@ -40,3 +40,7 @@ Replace the duplicated `POLL_INTERVAL_MS = 10_000` in both partner status screen
 - This is the simplest ticket - purely mechanical extraction.
 - If no shared config module exists, create `apps/frontend/src/lib/config.ts` (or similar) and export the poll interval constant. If one exists, add the constant there.
 - The `NEXT_PUBLIC_` prefix is required for Next.js client-side env vars.
+
+
+
+

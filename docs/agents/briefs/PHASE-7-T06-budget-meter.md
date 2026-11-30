@@ -43,3 +43,7 @@ Acceptance criteria:
 
 - Spend is surfaced via a SQL aggregate (Postgres-first), not an in-memory counter; fake engine rows must reflect in the aggregate for the under-budget test.
 - Hard-stop is a gate: over-budget blocks the call decision (intake degrades to raw doctor review, per T11).
+
+
+
+

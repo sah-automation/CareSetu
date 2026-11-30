@@ -54,3 +54,7 @@ Subscribes to `pre_summary.ready`, `pre_summary.low_confidence`, `report.filed`.
 - ADR 0014 covers: revision-freeze guarantee, verification declaration requirement, `edited_yn` derivation, issuance immutability (no supersede/void).
 - ADR 0015 covers: AI as drafting-assistant only, 3-attempt drafting cap, manual-authoring always-open fallback, gate-behind-seam compliance posture (CFL-002).
 - T08 is blocked by T00 because the doc-delta pass must use the canonical vocabulary the glossary registers.
+
+
+
+

@@ -1,7 +1,7 @@
-# Brief — 813 Database engine factory with pooling and engine-like protocol
+# Brief - 813 Database engine factory with pooling and engine-like protocol
 
 **Ticket:** #813 · **Parent:** #811 · **Refreshed:** 2026-11-01
-**Reading surface:** ~4.5K tokens (budget 10K) — within budget
+**Reading surface:** ~4.5K tokens (budget 10K) - within budget
 
 ## Scope
 
@@ -18,11 +18,11 @@ Acceptance criteria (verbatim):
 
 ## Read-list (in order)
 
-1. `app/main.py` — engine creation (`create_async_engine(..., poolclass=NullPool)`), lifespan, facade construction, and shutdown (~0.9K).
-2. `app/config.py` — `Settings` fields, `__post_init__`, `get_settings`, `_env_bool`/`_env_int`/`_env_float` (~1.2K).
-3. Facade constructors only: `modules/iam/facade.py`, `modules/consent/facade.py`, `modules/care/case_facade.py` — how `self._engine` is stored and used (~0.6K).
-4. `tests/integration/conftest.py` — engine, migrated-schema, and clean-tables fixtures (~0.6K).
-5. `tests/unit/test_observability_settings.py` — settings-test pattern for defaults, env parsing, and validation (~0.6K).
+1. `app/main.py` - engine creation (`create_async_engine(..., poolclass=NullPool)`), lifespan, facade construction, and shutdown (~0.9K).
+2. `app/config.py` - `Settings` fields, `__post_init__`, `get_settings`, `_env_bool`/`_env_int`/`_env_float` (~1.2K).
+3. Facade constructors only: `modules/iam/facade.py`, `modules/consent/facade.py`, `modules/care/case_facade.py` - how `self._engine` is stored and used (~0.6K).
+4. `tests/integration/conftest.py` - engine, migrated-schema, and clean-tables fixtures (~0.6K).
+5. `tests/unit/test_observability_settings.py` - settings-test pattern for defaults, env parsing, and validation (~0.6K).
 
 ## Do NOT read
 
@@ -30,15 +30,15 @@ Acceptance criteria (verbatim):
 
 ## Baseline verify (must pass before the first edit)
 
-- `npm run test:unit:backend` — green on 2026-11-01 (4309 passed, 2 skipped).
-- `npm run test:integration` — skips when native PostgreSQL is unreachable.
-- `npm run typecheck:backend` — green on 2026-11-01.
+- `npm run test:unit:backend` - green on 2026-11-01 (4309 passed, 2 skipped).
+- `npm run test:integration` - skips when native PostgreSQL is unreachable.
+- `npm run typecheck:backend` - green on 2026-11-01.
 - Full `npm run typecheck` has a pre-existing frontend declaration failure unrelated to ARCH-P1.
 
 ## Done-verify (acceptance criteria → commands)
 
-- `npm run test:unit:backend` — new settings and factory tests.
-- `npm run test:integration` — pooled and no-pool engines serve a query. Do not treat a skip as a pass for these tests.
+- `npm run test:unit:backend` - new settings and factory tests.
+- `npm run test:integration` - pooled and no-pool engines serve a query. Do not treat a skip as a pass for these tests.
 - `npm run typecheck:backend`.
 
 ## Handoff notes

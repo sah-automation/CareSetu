@@ -41,3 +41,7 @@ Acceptance criteria:
 - The voice-note attach is doctor-only: stored for the doctor, never fed to the structuring pipeline; it must be non-blocking.
 - 2000-char cap enforced in page (server also caps per T07/T08).
 - Bilingual hint: Hindi and English are both accepted.
+
+
+
+

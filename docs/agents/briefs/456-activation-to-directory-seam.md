@@ -1,6 +1,6 @@
-ï»¿# Brief - 456 Runtime activation-to-directory seam (approved doctors appear in search)
+# Brief - 456 Runtime activation-to-directory seam (approved doctors appear in search)
 
-**Ticket:** #456 Â· **Parent:** #455 Â· **Refreshed:** 2026-09-17
+**Ticket:** #456 · **Parent:** #455 · **Refreshed:** 2026-09-17
 **Reading surface:** ~9K tokens (budget 10K) - within budget
 
 ## Scope
@@ -42,3 +42,7 @@ Acceptance criteria:
 - The uncommitted `apps/backend/app/config.py` change (`DEFAULT_APP_ENVIRONMENT` production->dev) is pre-existing local dev state and causes the 3 OTP/demo unit-test failures; do not revert or "fix" it as part of this ticket - record it.
 - `operator_gate_facade.operator_decision` already flushes the directory cache on approve via `directory_cache.directory_visibility_changed()` (best-effort); keep that - the seam is the missing state write, not the cache flush.
 - The v6_0 migration (`9f6c2e1b7d3a4`) backfill SQL is the authoritative "certified" shape for the index row + credential-validity conditions; #458 mirrors your transition's semantics.
+
+
+
+

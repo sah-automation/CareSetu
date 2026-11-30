@@ -121,3 +121,7 @@ This is the sentence that makes the guard above a spec requirement rather than a
 - **One line, one ticket.** If the edit needs a second class, a second file, or a new assertion, it is not this ticket - it is a finding for the parent spec.
 - **No em-dashes anywhere** (lint-gated by the `no-em-dash gate` pre-commit hook) - simple dashes only.
 - **This brief is the contract.** Grep for line numbers; do not read the components.
+
+
+
+

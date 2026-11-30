@@ -42,3 +42,7 @@ Add a Slack HTTP webhook delivery channel behind an environment-only secret and 
 - The webhook URL is environment-only.
 - No secret appears in the database or UI.
 - Read only the named sections and grep for interfaces by name. Do not read whole files, unrelated modules, or generated files.
+
+
+
+

@@ -46,3 +46,7 @@ Consume existing events into minute-granular security signals for auth failures,
 - CSP and prompt-injection signals land in their own tickets.
 - Do not add a generic event mirror.
 - Read only the named sections and grep for interfaces by name. Do not read whole files, unrelated modules, or generated files.
+
+
+
+

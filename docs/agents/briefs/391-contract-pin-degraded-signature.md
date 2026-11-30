@@ -37,3 +37,7 @@ Acceptance criteria:
 - Pure test ticket: drives no endpoint change. It locks the exact signature (status `ready_for_review` + not-found envelope) that tickets #389/#390 branch on.
 - If building a "Ready-for-Review intake with no pre-summary row" in the test harness is awkward because the pipeline normally creates the row, construct the intake state at the DB/fixture level (insert intake + transition to Ready-for-Review without a pre-summary row) rather than driving the full AI pipeline.
 - Do not introduce a degraded marker or endpoint - the issue explicitly keeps the API contract unchanged.
+
+
+
+

@@ -1,6 +1,6 @@
-ï»¿# Brief - 458 Backfill migration for already-approved Active partners (verified + directory index)
+# Brief - 458 Backfill migration for already-approved Active partners (verified + directory index)
 
-**Ticket:** #458 Â· **Parent:** #455 Â· **Refreshed:** 2026-09-17
+**Ticket:** #458 · **Parent:** #455 · **Refreshed:** 2026-09-17
 **Reading surface:** ~5K tokens (budget 10K) - within budget
 
 ## Scope
@@ -37,3 +37,7 @@ Acceptance criteria:
 - The seam (#456) is blocked-by-this? No - this is blocked BY #456 (semantics source). Do not author the SQL until the seam's exact conditions are visible in the merged transition.
 - The v6_0 migration used raw `op.execute` SQL - match that style unless the #456 transition used the ORM; prefer identical expressions either way.
 - Migration must leave genuinely-correct data: never stamp `verified = true` on a round that the operator did not approve (`partner_verifications.status = 'approved'` gate).
+
+
+
+

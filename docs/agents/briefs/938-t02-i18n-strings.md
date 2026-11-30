@@ -14,7 +14,7 @@ Acceptance criteria (verbatim from ticket):
 - [ ] Existing keys untouched
 - [ ] i18n dictionary tests pass
 
-**Blocked by:** None — can start immediately
+**Blocked by:** None - can start immediately
 
 ## Read-list (in order)
 

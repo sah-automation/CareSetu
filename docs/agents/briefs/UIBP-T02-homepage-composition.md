@@ -35,3 +35,7 @@ Resolution must produce: an ordered homepage section spec (purpose + content + k
 - Doctors register via `FEAT-014` open registration / gated activation - the "Are you a doctor?" CTA enters that flow with type preset; it does not create an activated, searchable profile.
 - Disease/specialty categories: PRD has provider-type search, not disease browsing - decide whether categories are a marketing navigation aid over specialties or flagged as a future feature gap.
 - Bilingual EN/Hindi is a PRD requirement (`REQ-006`) for the patient UI; decide homepage toggle placement here, mechanics land in "Cross-cutting UX patterns".
+
+
+
+

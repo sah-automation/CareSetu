@@ -68,3 +68,7 @@ Total: ~7.8K tokens
 - `resend_otp` uses: `_lock_identity` (from shared), `evaluate_resend` (from domain/resend), `_invalidate_pending_challenges` (from shared), `_issue_challenge` (from shared), `evaluate_failure` (from domain/lockout), `lockout_remaining_seconds` (from domain/lockout), events, outbox write, `otp_sender`.
 - The coordinator creates `OtpFacade` in its `__init__` and delegates `verify_otp` and `resend_otp`.
 - `_grant_patient_role` is a small static helper (inserts into `iam_role_grants`). It's used by `verify_otp`. Move it to `domain/shared.py` or keep it in `otp_facade.py` - either works since it's a single INSERT.
+
+
+
+

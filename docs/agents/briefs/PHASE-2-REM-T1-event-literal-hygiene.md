@@ -40,3 +40,7 @@ Acceptance criteria:
 - Parent #75 standards finding: "event-name single source of truth" - local redefinition and the stale catalog note are the concrete instances.
 - `bus.events` is the code-side mirror of the §4.2 registry (per its docstring, the registry is the doc-side source of truth); the "reserved" note at the top of the file is contradicted by the registry row already listing `MOD-001` as publisher and by the facade emitting `otp.failed` on lockout via `otp_failed_envelope` in the domain events module.
 - ADR-0004 §6 lists `otp.failed` among the auth events that flow through the outbox; ADR-0002 establishes the outbox as the async seam. No behaviour change is permitted - pure constant/import substitution.
+
+
+
+

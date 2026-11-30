@@ -45,3 +45,7 @@ Operator verification detail page at `/operator/verification/[id]`: shows partne
 - Approve: simple button with confirmation. Reject: modal/sheet with reason textarea, submit button disabled until reason is non-empty.
 - After decision: `router.push("/operator")` to go back to queue.
 - The `audit_events` list shows the partner's full audit chain. Display it as a timeline with event type, actor, timestamp, and hash links.
+
+
+
+

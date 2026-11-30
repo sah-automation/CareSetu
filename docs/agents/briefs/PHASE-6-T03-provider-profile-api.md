@@ -47,3 +47,7 @@ Acceptance criteria (from ticket):
 - The public profile route name `providers/...` is the one place `provider` (display word) is legal; `partner` is the domain word everywhere in schema/model/events.
 - A 404 (not a "hidden" 200) for non-`[Active]` / no-index partners matches the privacy posture; verify against how the frontline renders the not-found state (T06).
 - Integration test pattern: `tests/integration/` live-Postgres tests with alembic upgrade/downgrade fixtures.
+
+
+
+

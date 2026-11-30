@@ -43,3 +43,7 @@ Acceptance criteria (from ticket):
 - `FeaturedDoctor` today carries a `consultType` field the PRD drops - do not perpetuate it into the new surface.
 - i18n parity: every EN string needs its Hindi pair, or `dictionaries.test.ts` fails.
 - Blocked by #317 - starts once the browse page + `/directory` route land.
+
+
+
+

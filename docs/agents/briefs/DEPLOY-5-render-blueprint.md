@@ -39,3 +39,7 @@ Acceptance criteria (verbatim):
 - `$PORT` must survive shell interpolation in the YAML so Render's injected port is used - do not quote it in a way that the shell sees a literal.
 - `GATEWAY_JWT_SIGNING_KEY` is a placeholder value in the blueprint for reproducibility (Render secrets or the deploy-time env override it); do NOT commit a real key.
 - Keep env names exactly as `Settings` reads them (`DATABASE_URL`, `APP_ENVIRONMENT`, `GATEWAY_JWT_VERIFY_ENABLED`, `GATEWAY_JWT_SIGNING_KEY`, `GATEWAY_RATE_LIMIT_ENABLED`, `SMS_PROVIDER`, `DEMO_MODE`, `CORS_ALLOWED_ORIGINS`) - DEPLOY-1/#112 made them real.
+
+
+
+

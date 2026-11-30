@@ -49,3 +49,7 @@ Acceptance criteria (from #323):
 - Sweep predicates to index over, from the unchanged WHERE: `expires_at IS NOT NULL` / overdue + `invalidation_reason IS NULL` + `verified` (the `[Active]` profile join is on `profile_id`/`identity_id`).
 - Single-head today is `9f6c2e1b7d3a`; your migration becomes the new head and must stay single-head.
 - Ticket #324 (bounded results) also touches `search_directory`; it does not touch the sweep or migrations - no overlap beyond both passing `test:integration`.
+
+
+
+

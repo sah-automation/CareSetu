@@ -1,7 +1,7 @@
-# Brief — 823 Module router flags
+# Brief - 823 Module router flags
 
 **Ticket:** #823 · **Parent:** #811 · **Refreshed:** 2026-11-01
-**Reading surface:** ~3K tokens (budget 10K) — within budget
+**Reading surface:** ~3K tokens (budget 10K) - within budget
 
 ## Scope
 
@@ -19,10 +19,10 @@ Acceptance criteria (verbatim):
 
 ## Read-list (in order)
 
-1. `app/main.py` — router inclusion block (~0.6K).
-2. `app/config.py` — `Settings` fields, `__post_init__`, `get_settings` (~0.7K).
-3. `modules/partner/adapters/routes.py` — the distinction between `router` (partner onboarding/verification) and `directory_router` (~0.4K).
-4. `tests/unit/test_app_shell.py` — app construction and route-availability prior art (~0.6K).
+1. `app/main.py` - router inclusion block (~0.6K).
+2. `app/config.py` - `Settings` fields, `__post_init__`, `get_settings` (~0.7K).
+3. `modules/partner/adapters/routes.py` - the distinction between `router` (partner onboarding/verification) and `directory_router` (~0.4K).
+4. `tests/unit/test_app_shell.py` - app construction and route-availability prior art (~0.6K).
 
 ## Do NOT read
 
@@ -30,13 +30,13 @@ Acceptance criteria (verbatim):
 
 ## Baseline verify (must pass before the first edit)
 
-- `npm run test:unit:backend` — green on 2026-11-01 (4309 passed, 2 skipped).
-- `npm run typecheck:backend` — green on 2026-11-01.
+- `npm run test:unit:backend` - green on 2026-11-01 (4309 passed, 2 skipped).
+- `npm run typecheck:backend` - green on 2026-11-01.
 - Full `npm run typecheck` has a pre-existing frontend declaration failure unrelated to ARCH-P1.
 
 ## Done-verify (acceptance criteria → commands)
 
-- `npm run test:unit:backend` — disabled-router 404, health/identity availability, directory availability when partner onboarding is disabled.
+- `npm run test:unit:backend` - disabled-router 404, health/identity availability, directory availability when partner onboarding is disabled.
 - `npm run typecheck:backend`.
 
 ## Handoff notes

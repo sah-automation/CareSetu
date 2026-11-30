@@ -957,3 +957,7 @@ _Traceability: `REQ-005`, `NFR-002`, `GAP-011`, `GAP-013`_
 | `NFR-004`               | `NFR-004`                       | `GAP-012`                                   | Baseline Approved (Section 6)                  |
 
 > **Delivery annotation - doctor-console/profiles batch (#529, delivered 2026-09-24).** The batch created no new feature id; it extended five existing ones additively, each annotated with a `Delivery Notes (batch #529)` block in its section above: `FEAT-002` (the `health_background` record scope, independently grantable and revocable - `ADR-0018`), `FEAT-003` (access-history surface markers for the doctor console), `FEAT-005` (private patient and doctor profile surfaces on encrypted, non-public photo storage - `ADR-0020`), `FEAT-008` (the doctor Patients list as the care-loop anchor, plus the section-gated patient detail - `ADR-0019`), and `FEAT-020` (consent-lifecycle and egress completeness for the new scope and the new reads). The module and storage side of the same delivery is registered in `docs/architecture/internal-modules.md` §3.12/§3.13, §4.1, §4.2, and §5.
+
+
+
+

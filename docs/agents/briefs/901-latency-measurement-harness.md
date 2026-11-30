@@ -50,3 +50,7 @@ Deliverables:
 - **Header scope:** the Server-Timing-style header is developer-facing debug only - not a telemetry source (OTel `METRICS_ENABLED` already histograms server latency). Instrumentation tagged `caresetu_tstmp` (single-grep removal per user story 7).
 - **Sibling tickets** #902/#903/#904 depend on this probe's exit code as their before/after gate - keep the CLI surface stable once shipped.
 - Backend root is `apps/backend/` (not repo root); new backend unit tests go in `tests/unit/`, integration in `tests/integration/`.
+
+
+
+

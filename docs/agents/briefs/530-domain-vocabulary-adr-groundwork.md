@@ -59,3 +59,7 @@ AC:
 - The doctor-console seam is greenfield (`modules/doctor` does not exist today); the parent spec says "one new module seam: modules/doctor". Whether the facade/routes land in a new module or in care/intake affects what gets registered in §4.1/§4.2 - decide and register it here so #539/#540 conform.
 - `health_background` appears in three code places that must stay consistent (see #531 brief) - the glossary enum must name all three.
 - No em-dashes anywhere (lint-gated); use simple dashes.
+
+
+
+

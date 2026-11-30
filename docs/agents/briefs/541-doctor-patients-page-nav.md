@@ -44,3 +44,7 @@ AC:
 - The nav un-soo touches `NAV_CONFIG.doctor` only; the landing page's hardcoded coming-soon cards are elsewhere (#544) and unrelated.
 - Mobile: adding the Patients destination goes through `splitMobileTabs`/`NAV_CONFIG`, preserving the center accent and overflow behavior asserted by the shell tests.
 - No em-dashes anywhere (lint-gated); use simple dashes.
+
+
+
+

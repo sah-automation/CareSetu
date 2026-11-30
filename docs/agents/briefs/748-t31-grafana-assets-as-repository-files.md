@@ -50,3 +50,7 @@ Put Grafana dashboards, alert rules and the datasource into the repository as pr
 - Agree the dashboard identifier scheme with #736, which deep-links to these dashboards by identifier. If they disagree, every deep link lands on nothing.
 - The alert-rule cap is a small deliberate number. Write the test that enforces it so a future rule addition has to argue for its place.
 - `no unbounded status label` is a cardinality rule, not a style rule: a panel grouped by raw status code multiplies series without bound. Assert it in the generator test rather than reviewing for it.
+
+
+
+

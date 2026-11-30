@@ -40,3 +40,7 @@ Acceptance criteria:
 - The full-11 layout test is the input to #26 (T6a, boundary checker) which lints the real tree.
 - No business logic - packages and seams only.
 - Baselines verified green on 2026-08-10.
+
+
+
+

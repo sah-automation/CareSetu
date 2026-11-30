@@ -51,3 +51,7 @@ Give observability a granular, per-job record of AI spend so per-patient and per
 - Pseudonymous keys are one-way hashes. Never store the raw identity reference, and never store anything clinical, in this schema.
 - Downstream, #725 recomputes the daily aggregate in full rather than incrementing it, because that is what makes a late-arriving doctor edge idempotent. Write the table so full-row upsert is natural.
 - Blockers: #718 (shared integration fixture), #719 (event identity + trace), #722 (draft metering). All three are prerequisites for the `draft`-appears-as-a-produced-task-type criterion.
+
+
+
+

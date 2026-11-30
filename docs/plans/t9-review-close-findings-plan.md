@@ -1,6 +1,6 @@
-﻿# T9 (#437) - PHASE-8 review-close: combined two-axis review findings + implementation plan
+# T9 (#437) - PHASE-8 review-close: combined two-axis review findings + implementation plan
 
-**Branch:** `feat/phase-8-care-eprescription` · **Ticket:** #437 (parent #426) · **Date:** 2026-09-15
+**Branch:** `feat/phase-8-care-eprescription` � **Ticket:** #437 (parent #426) � **Date:** 2026-09-15
 **Status:** Plan written in a full session; implementation reserved for a fresh session (context budget exhausted).
 
 ---
@@ -27,35 +27,35 @@ Run on the pre-review tree (all ten tickets merged, HEAD `8adbeec`):
 1. **Hard - sync LLM call in user-critical path.**
    `POST /v1/care/cases/{id}/rx/draft` with `source="ai_draft"` calls
    `gateway.draft_rx()` synchronously in the request:
-   `care/adapters/routes.py:317` → `care/rx_facade.py._create_ai_draft` →
-   `intake/facade.py:894` (`gateway.draft_rx`, ≤30 s EXT-002 call). The care
+   `care/adapters/routes.py:317` ? `care/rx_facade.py._create_ai_draft` ?
+   `intake/facade.py:894` (`gateway.draft_rx`, =30 s EXT-002 call). The care
    facade holds its DB transaction open across the external call. Violates
-   `third-party-integration-standards §1` and `ai-engineering-standards A1`.
+   `third-party-integration-standards �1` and `ai-engineering-standards A1`.
    **PRE-EXISTING** (predates review-close: `request_rx_draft` is T05 #421
    intake work; the list route is T06 #422). Not in #426 declared scope.
-   → ESCALATE to #426, do not fix in T9 (brief: "no new seams", scope guard).
+   ? ESCALATE to #426, do not fix in T9 (brief: "no new seams", scope guard).
 2. **Hard - list endpoint has no pagination.**
    `GET /v1/care/cases` (`care/adapters/routes.py:224`) returns a bare
-   `list[CaseDetailView]`; api-standards §4 requires `{items, next_cursor, total}`.
+   `list[CaseDetailView]`; api-standards �4 requires `{items, next_cursor, total}`.
    **PRE-EXISTING** (route born in T06 #422). Not in #426 scope.
-   → ESCALATE to #426, do not fix in T9.
+   ? ESCALATE to #426, do not fix in T9.
 3. **Judgement - duplicated block in `rx_facade`.** The load-prescription +
    `check_case_ownership` + belongs-to-case + build-PrescriptionState shape is
    repeated in ~5 methods (`create_rx_draft`, `save_rx_revision`,
    `approve_prescription`, `reject_prescription`, `get_approved_prescription`).
    The ownership guard itself IS shared (`check_case_ownership`), so per #426
    decision 15 the security check is centralized. This is a Fowler Duplicated
-   Code smell only. → Accept as judgement call; refactoring at the final
+   Code smell only. ? Accept as judgement call; refactoring at the final
    review-gate adds risk with no contract benefit. NOTE ONLY.
 4. **Judgement - `_check_approval_declaration` (rx_facade:810) speculative.** It is
    the documented CFL-002 replaceable seam (ADR-0014) - spec-pinned, NOT
-   speculative. → SKIP (overridden by documented standard).
+   speculative. ? SKIP (overridden by documented standard).
 5. **Judgement - `MAX_REJECTED_DRAFTS = 2` (prescription_machine.py:94) without an
    ADR number.** The drafting cap is pinned in the CONTEXT.md glossary and #426
-   decision ("two AI drafts per case"). → SKIP (judgement call).
-6. **Judgement - v8.2 migration alters `verification_declaration` TEXT→BOOLEAN.**
+   decision ("two AI drafts per case"). ? SKIP (judgement call).
+6. **Judgement - v8.2 migration alters `verification_declaration` TEXT?BOOLEAN.**
    coding-standards says migrations additive; no data exists at migration time,
-   so safe in practice. → SKIP (borderline, accepted).
+   so safe in practice. ? SKIP (borderline, accepted).
 
 ### Spec axis (1 substantive + 1 wording artifact + 1 seam + 1 observation)
 
@@ -67,7 +67,7 @@ Run on the pre-review tree (all ten tickets merged, HEAD `8adbeec`):
   for the SAME pre_summary at BOTH Draft creation (`intake/adapters/pipeline.py:789`)
   and Final review (`intake/facade.py:817`) - two DISTINCT event_ids. Under
   concurrent delivery (multi-worker), both passes of the guard can SELECT
-  "no row" then both INSERT → two care cases for one pre_summary. Same-event
+  "no row" then both INSERT ? two care cases for one pre_summary. Same-event
   replays are safe (ledger dedupe by event_id), but the distinct-event case is
   not DB-enforced. The docstring even claims "exactly one care case per
   finalized pre-summary".
@@ -77,9 +77,9 @@ Run on the pre-review tree (all ten tickets merged, HEAD `8adbeec`):
   same hardening axis). NO new seam, machine unchanged, cap unchanged.
 - **F2 (wording artifact - no code change) - close-reason 400 vs 422.** #426
   testing decision says "close-reason 400"; the route returns FastAPI `422`
-  (`test_care_routes.py:425` asserts 422). api-standards §3 mandates `422` for
+  (`test_care_routes.py:425` asserts 422). api-standards �3 mandates `422` for
   validation errors - the platform convention (brief #429 wording: "missing
-  reason is a 400/validation failure" = loose). → Keep 422; NOTE ONLY.
+  reason is a 400/validation failure" = loose). ? Keep 422; NOTE ONLY.
 - **F3 (seam consequence - consistent, no fix) - PreSummary-stage doctor input
   unreachable.** Born case has `doctor_id` NULL; `check_case_ownership`
   (allow_unclaimed=False) blocks `submit_doctor_input` and `list_doctor_cases`
@@ -88,11 +88,11 @@ Run on the pre-review tree (all ten tickets merged, HEAD `8adbeec`):
   is the intended #426 T4 posture ("a born case is claimable by the first doctor
   who completes mark_consult_complete; the guard blocks it for every other
   operation") - the handshake claims the case, then input works. Text in
-  `case_facade.py:341-343` is slightly over-broad. → Optional cosmetic docstring
+  `case_facade.py:341-343` is slightly over-broad. ? Optional cosmetic docstring
   nudge; not a functional bug. NOTE ONLY.
 - **F4 (observation) - forced-review history is boolean-only, no timestamp.**
   ADR-0015 explicitly says record-and-surface, so this matches the decision.
-  → NOTE ONLY.
+  ? NOTE ONLY.
 
 ## 3. Verdict
 
@@ -102,7 +102,7 @@ is inside #426's declared scope and (b) is cheap + low-risk to close.
 
 The two hard standards findings (sync LLM, pagination) are pre-existing, outside
 #426's scope, and the brief's scope guard says escalate rather than silently
-expand → record in the review report, escalate to #426.
+expand ? record in the review report, escalate to #426.
 
 ## 4. Implementation plan (fresh session)
 
@@ -226,3 +226,7 @@ npm run scan
 - `care/adapters/routes.py:224` pagination (escalate, out of scope)
 - Prescription/case machines, drafting cap, forced-review posture, UI/frontend,
   docs/archive, intake/pipeline semantics.
+
+
+
+

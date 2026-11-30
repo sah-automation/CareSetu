@@ -40,3 +40,7 @@ Register the MOD-006 domain vocabulary in CONTEXT.md "Language (glossary)" as a 
 - Precedent: Phase 2, 5, 6 each added a per-phase glossary section the same way (see PHASE-2-T11-doc-deltas, spec/phase-5-partner-onboarding).
 - Where a term already exists in the glossary (e.g. "pre-summary", "forced doctor review" from Phase 7) do NOT duplicate it - new terms only.
 - Term names are the ones the domain tickets (T02/T03) will use literally: `case stage`, `consult complete milestone`, `draft snapshot`, `revision-freeze approval`, `verification declaration`, `edited_yn`, `close-without-prescription`, `prescription source`. Exact match or the naming lock fails.
+
+
+
+

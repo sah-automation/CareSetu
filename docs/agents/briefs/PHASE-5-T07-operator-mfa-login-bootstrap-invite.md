@@ -47,3 +47,7 @@ Acceptance criteria: see #250 body verbatim.
 - Operator login reuses the existing register -> verify OTP -> issue session flow, but the session scope resolves to `operator` instead of `patient`. The `_resolve_active_role` helper in `session_facade.py:361` already queries `iam_role_grants` by role - just pass `"operator"` instead of `"patient"`.
 - Invitation: a credentialed operator (existing operator session) invites a new phone; the invited identity is created and given a pending/MFA-bound state until first login completes MFA.
 - Blocking: #244 (MFA schema fields) and #245 (partner identity) must land first so MFA fields exist on `iam_identities` and the operator role grant constraint is active.
+
+
+
+

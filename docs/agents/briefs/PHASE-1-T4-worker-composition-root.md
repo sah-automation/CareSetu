@@ -85,3 +85,7 @@ Acceptance criteria (verbatim from #30):
 - **New package** `apps/backend/worker/` with `__init__.py` + `main.py`
   (`python -m worker.main` from `apps/backend`; separate process). No APScheduler.
 - Keep the worker's `DispatcherConfig` and `Settings` injectable so tests need no DB.
+
+
+
+

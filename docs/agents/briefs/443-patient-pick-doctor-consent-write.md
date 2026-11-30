@@ -1,6 +1,6 @@
-﻿# Brief - 443 BE: patient pick-a-doctor + consent write
+# Brief - 443 BE: patient pick-a-doctor + consent write
 
-**Ticket:** #443 · **Parent:** #438 · **Refreshed:** 2026-09-16
+**Ticket:** #443 � **Parent:** #438 � **Refreshed:** 2026-09-16
 **Reading surface:** ~2.8K tokens (budget 10K) - within budget
 
 ## Scope
@@ -31,7 +31,7 @@ AC:
 
 - `npm run test:unit:backend` - expect only the 3 known pre-existing dev-OTP env failures in `test_app_shell.py`/`test_seed_demo.py`.
 
-## Done-verify (acceptance criteria → commands)
+## Done-verify (acceptance criteria ? commands)
 
 - `npm run test:unit:backend` - new route tests (pick writes choice + consent, cross-actor rejected, unassigned-doctor reads rejected) pass; existing patient-intake and consent tests stay green.
 
@@ -39,3 +39,7 @@ AC:
 
 - This is the assignment seam blockers #447/#448 depend on; keep the assignment write idempotent/replay-safe per the app-shell idempotency contract if a client may retry.
 - Consent is recorded in the same transaction as the pick - check the existing grant lineage/version mechanics (`grant_consent`) rather than inventing a parallel consent path.
+
+
+
+

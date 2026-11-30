@@ -1,7 +1,7 @@
-# Brief — 814 Read-replica routing with AP allowlist and CP guard
+# Brief - 814 Read-replica routing with AP allowlist and CP guard
 
 **Ticket:** #814 · **Parent:** #811 · **Refreshed:** 2026-11-01
-**Reading surface:** ~4K tokens (budget 10K) — within budget
+**Reading surface:** ~4K tokens (budget 10K) - within budget
 
 ## Scope
 
@@ -19,13 +19,13 @@ Acceptance criteria (verbatim):
 
 ## Read-list (in order)
 
-1. `app/db/engine.py` from #813 — primary engine factory, the `begin()`/`connect()` protocol, and where replica engines will fit (~0.8K).
-2. `app/main.py` — middleware order and engine/facade wiring (~0.6K).
-3. `modules/partner/adapters/routes.py` — directory search and provider paths (~0.5K).
-4. `modules/care/adapters/routes.py` — care-case list and detail paths (~0.4K).
+1. `app/db/engine.py` from #813 - primary engine factory, the `begin()`/`connect()` protocol, and where replica engines will fit (~0.8K).
+2. `app/main.py` - middleware order and engine/facade wiring (~0.6K).
+3. `modules/partner/adapters/routes.py` - directory search and provider paths (~0.5K).
+4. `modules/care/adapters/routes.py` - care-case list and detail paths (~0.4K).
 5. `app/main.py` patient profile route (`/v1/me/profile`) (~0.3K).
-6. `tests/unit/test_gateway.py` — probe-route and middleware test prior art (~0.7K).
-7. `tests/integration/conftest.py` — integration fixtures (~0.4K).
+6. `tests/unit/test_gateway.py` - probe-route and middleware test prior art (~0.7K).
+7. `tests/integration/conftest.py` - integration fixtures (~0.4K).
 
 ## Do NOT read
 
@@ -33,14 +33,14 @@ Acceptance criteria (verbatim):
 
 ## Baseline verify (must pass before the first edit)
 
-- `npm run test:unit:backend` — green after #813.
-- `npm run typecheck:backend` — green after #813.
+- `npm run test:unit:backend` - green after #813.
+- `npm run typecheck:backend` - green after #813.
 - Full `npm run typecheck` has a pre-existing frontend declaration failure unrelated to ARCH-P1.
 
 ## Done-verify (acceptance criteria → commands)
 
-- `npm run test:unit:backend` — allowlist predicate table, router selection, cooldown, fallback, context reset.
-- `npm run test:integration` — replica vs primary selection through a probe route. Do not treat a skip as a pass.
+- `npm run test:unit:backend` - allowlist predicate table, router selection, cooldown, fallback, context reset.
+- `npm run test:integration` - replica vs primary selection through a probe route. Do not treat a skip as a pass.
 - `npm run typecheck:backend`.
 
 ## Handoff notes

@@ -35,3 +35,7 @@ Recorded green on 2026-08-22: lint, typecheck, frontend units 72 tests.
 - The `type` query param arrives from ticket 09's provider-band CTAs; default sensibly when absent.
 - Review step must faithfully summarize entered data before declarations; declarations are checkboxes, not passive text.
 - Uploads stay local this phase: validate type/size client-side, show what would be submitted, never pretend an upload occurred server-side.
+
+
+
+

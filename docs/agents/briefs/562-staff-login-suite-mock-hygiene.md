@@ -122,3 +122,7 @@ npm run test:unit:frontend
 - **Watch the 1097-vs-1218 line-count trap.** `Measure-Object -Line` in PowerShell skips blank lines and under-reports this file by ~120 lines. Use `(Get-Content <f>).Count` if you need a real count.
 - **#563 is running against the same tree.** Once you land, #563's implementer inherits whatever mock lifecycle you establish. If your fix is a reusable per-file pattern, say so in the PR - the wizard suite has the same class of problem and will want the same shape.
 - **No em-dashes anywhere (lint-gated).** Use simple dashes. `npm run lint` runs pre-commit, which includes prettier and a trailing-whitespace hook, so run it before declaring done.
+
+
+
+

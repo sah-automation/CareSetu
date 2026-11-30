@@ -84,3 +84,7 @@ Address all four review findings in a single focused pass:
 - F1 and F3 are independent of each other and of F4; F2 should land first as a confidence-building warm-up.
 - The `common_models.py` file becomes empty after F3 and should be deleted to avoid a dead import target.
 - The `CredentialValidityPort` protocol should be kept minimal - only the methods the sub-facades actually call. Additional methods on the `credential_validity` module that are not called through the protocol boundary should not be added to the protocol.
+
+
+
+

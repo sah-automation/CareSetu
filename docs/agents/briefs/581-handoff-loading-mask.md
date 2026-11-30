@@ -145,3 +145,7 @@ Criterion by criterion:
 - **No em-dashes anywhere** in code, comments, or the commit message - the `no-em-dash gate` pre-commit hook enforces it and the codebase follows the rule in its own prose. Use simple dashes.
 - **Leave #566 and #537 exactly as they are.** #577 supersedes two of #566's unchecked acceptance criteria _by reference, not by amendment_, and removes the duration #537 specified. Do not close or edit either issue; #582 owns the closeout.
 - **This brief is the contract.** Read it, not the world. Do not read the two host flows, the 3419-line dictionary, or the design-token gate whole.
+
+
+
+

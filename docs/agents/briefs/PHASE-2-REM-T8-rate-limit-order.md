@@ -48,3 +48,7 @@ Acceptance criteria:
 - Test conflict to reconcile: `test_rate_limit_is_per_identity_when_authenticated` in the gateway unit tests currently depends on JWT running before the limiter (principal attached when the limiter keys). Under the flipped order it no longer holds - replace/augment it with the two AC 4 tests: garbage-token spray exhausts the IP cap at 429, and valid auth flows (missing-header anonymous register/verify, and a valid Bearer on the protected route) still pass.
 - The iam route tests (test_iam_register/verify/resend/session_route) only assert `RateLimitMiddleware in middlewares` presence, not order - unaffected by the flip.
 - The dev/test OTP read-back route `/v1/auth/dev/otp` sits under the auth path prefix, so it is counted too; keep the E2E cap (10/60s) in mind so the Playwright loop still fits under it.
+
+
+
+

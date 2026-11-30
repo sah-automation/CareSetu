@@ -42,3 +42,7 @@ Acceptance criteria:
 - Non-flakiness: generous bound, and no timing on a cold path - warm up (a few unmeasured calls) before the timed batch so first-call compilation/cache warm-up is excluded; the bound is far below the 100 ms budget for CI variance.
 - The unreachable-host engine convention from the existing unit tests doubles as the no-DB-round-trip proof: `validate_token` uses only the signing key and the clock, so the benchmark must drive it through the same seam without touching PostgreSQL.
 - Signing and timing a batch needs a fixed signing key and a fixed clock (reuse the `MutableClock` convention), plus tokens minted by `issue_token` for the same key.
+
+
+
+

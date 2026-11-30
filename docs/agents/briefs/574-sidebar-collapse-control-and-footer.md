@@ -180,3 +180,7 @@ Standards hook: `docs/standards/coding-standards.md` §9 / §9.1 (lines 90-99) -
 - **Two blockers, still open at brief time** (#562, #563). The sidebar, shell, dictionary and nav-config suites are green independently, so the component and dictionary work can start while you wait - the full-suite done-verify cannot.
 - **No em-dashes anywhere** (lint-gated by the `no-em-dash gate` pre-commit hook) - simple dashes only, in code, comments and copy.
 - **This brief is the contract.** Grep for line numbers; do not read the components beyond the slices above.
+
+
+
+

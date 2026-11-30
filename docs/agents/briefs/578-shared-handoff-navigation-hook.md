@@ -121,3 +121,7 @@ Criterion by criterion:
 - **The fresh-identity trap is the one way this hook ships broken**, because both consumers pass inline closures and a per-render re-arm produces "the button does nothing and the flow never navigates" - a symptom that looks like the old frozen screen and would be misfiled as a network problem. Write that test first, before the hook, and see it fail.
 - **No em-dashes anywhere** in code, comments, or the commit message. The repo's `no-em-dash gate` pre-commit hook enforces it and the codebase follows the rule in its own prose. Use simple dashes.
 - **This brief is the contract.** Read it, not the world. Do not read the handoff component, the two forms, or the dictionary.
+
+
+
+

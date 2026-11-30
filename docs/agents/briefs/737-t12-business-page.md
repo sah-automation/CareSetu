@@ -50,3 +50,7 @@ Give the operator a Business lens page: one page whose panels answer whether thi
 - Test ids are the contract for the state assertions. Use the panel frame's existing id convention rather than inventing parallel ones.
 - Deep links here use the widened shape from #736. If #736 has not landed, the page can ship without the deep-link affordance and #736 or #738 adds it - but say which in the ticket comment, so it does not get lost.
 - Bilingual parity is a build gate: a missing key in either locale fails the build. Add both before finishing.
+
+
+
+

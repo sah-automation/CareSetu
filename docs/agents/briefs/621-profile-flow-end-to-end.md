@@ -59,3 +59,7 @@ Acceptance criteria:
   - **ADR-0016 (partner login method - phone OTP)** - why the active doctor logs in through the staff OTP form and lands on `/doctor`, which is the entry point the new test must leave before navigating to the profile.
   - **ADR-0019 (derived doctor patients list)** - the precedent for a doctor-console e2e extension riding the operator-activation seam rather than seeding state by hand.
 - **Judgement call while mapping the surface.** The ticket body lists "the profile page and the public provider profile route as they now stand" on the read-list. The profile page today is a single 39 KB `"use client"` file that #605/#615/#616/#617 are splitting, so reading it whole would cost more than the entire budget and would be stale by the time the test runs. Item 6 reads the `data-testid` inventory and the public response type instead - the same facts the test needs, at a twelfth of the cost.
+
+
+
+

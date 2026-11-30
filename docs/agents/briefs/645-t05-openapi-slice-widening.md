@@ -48,3 +48,7 @@ Both #646 and #648 must have landed before you start: a schema name that does no
 - **Regeneration runs through the repo's Python shim**, not a bare `python`: `node scripts/py.cjs scripts/export_openapi_schemas.py`. The script's `--check` mode is the same comparison the pin test performs, so it is the fast pre-commit confirmation.
 - **This is the guard that prevents the #624 class of bug.** A field added to either new backend DTO now automatically gains a removal case in the frontend contract test, because that test generates its cases by walking these schemas. Nothing about that is in scope here - but it is why widening the slice is part of the same change as the DTOs rather than a follow-up.
 - **The frontend unit suite has one pre-existing failure** in `record/page.test.tsx` (an access-history empty state expecting "No access yet."). It fails on the untouched tree and is not yours.
+
+
+
+

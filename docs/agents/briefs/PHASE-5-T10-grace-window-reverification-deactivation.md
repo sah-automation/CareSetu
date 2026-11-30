@@ -57,3 +57,7 @@ Acceptance criteria (verbatim from #254):
 - The `credential.invalidated` effect (role denial + directory deindex) is consumed through the T03 iam chain (#248) - this ticket only emits the event; it does not reach into iam. Verify the chain end-to-end via the iam facade contract, not by touching iam's schema.
 - Timeline is event-driven only: the lapse auto-drop is triggered by the reverify flow's deadline, not by a scheduled scanner (that is Phase 6 - document it as such in a note).
 - Prior art: ADR-0008 two-step gate (operator-only activation), T04 state machine grace-window transitions.
+
+
+
+

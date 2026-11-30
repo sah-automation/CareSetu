@@ -41,3 +41,7 @@ Acceptance criteria (from #322):
 - Baseline truth (2026-09-06, before any edit): backend unit 1243 pass; integration 198 pass / **2 pre-existing failures unrelated to MOD-002** (`test_bootstrap_schemas.py`, `test_consent_check_gate.py::test_p95_latency_under_50ms`) - do not chase them.
 - The facade constants already exist (`24.04` / `84.07`); the change is making them the single importable source and removing the duplicated test literals + the "intentional duplication" comment.
 - Do not touch the `.env.example` `NEXT_PUBLIC_DEFAULT_LATITUDE/LONGITUDE` values - those are the frontend's build-time defaults, not part of this ticket.
+
+
+
+

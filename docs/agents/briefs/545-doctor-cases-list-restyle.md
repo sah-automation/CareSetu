@@ -39,3 +39,7 @@ AC:
 - Visual-only: data fetching, state logic, endpoints, and existing tests are the contract - leave them untouched so the tests keep passing as-is.
 - No shared `StatusChip` component exists today (chips are inline tone spans); either reuse the class trios or introduce the chip primitive here consistently with #546/#547.
 - No em-dashes anywhere (lint-gated); use simple dashes.
+
+
+
+

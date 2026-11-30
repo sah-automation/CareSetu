@@ -61,3 +61,7 @@ Acceptance criteria (verbatim from #253):
 - Throttle is a business rule in the state machine / facade guard (max 3 re-submission rounds then cooldown), protecting the operator queue (`NFR-001` headcount, ADR-0008). Never enforced via iam/Redis lockout - that is not this module's seam.
 - Every accepted re-submission / appeal publishes the same bus events as a first submission (`partner.verification_started`) so downstream consumers (notify T12, audit T13) behave uniformly.
 - Prior art: ADR-0008 two-step gate (reject reason + operator-only activation), `modules/consent/domain/state_machine.py` transition patterns.
+
+
+
+

@@ -48,3 +48,7 @@ Give the product manager a Product lens page: active users with stickiness and t
 - Bilingual parity is a build gate - both locales before finishing, not after.
 - This is the last lens page before the IA work. If the shared helper needed adjusting for this page's shape, change the helper, not the call site - three lenses must share one wire contract.
 - #744 adds the destinations for all three lenses to the nav configuration. This ticket adds a route and a label; it does not restructure navigation.
+
+
+
+

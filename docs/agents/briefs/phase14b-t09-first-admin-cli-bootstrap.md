@@ -42,3 +42,7 @@ Add a CLI command that promotes an existing identity to admin so a fresh deploym
 - This is a deployment bootstrap tool, not a signup path.
 - Reuse the existing profile and role-grant write seams.
 - Read only the named sections and grep for interfaces by name. Do not read whole files, unrelated modules, or generated files.
+
+
+
+

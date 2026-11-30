@@ -47,3 +47,7 @@ Acceptance criteria: see #247 body verbatim.
 - `partner.credential_reviewed` carries actor + partner + timestamp; emitted by the operator review handler (separate ticket) but the constant and payload builder are defined here.
 - Register the new partner events in `docs/architecture/internal-modules.md` §4.2 table (rows for `partner.registered`, `partner.verification_started`, `partner.activated`, `partner.rejected`, `partner.credential_reviewed`, `credential.invalidated`) and ensure `test_bus_event_catalog.py` covers them.
 - `_GATED_DOMAINS` in `scripts/check_event_names.py` gets `"partner"` added to the tuple.
+
+
+
+

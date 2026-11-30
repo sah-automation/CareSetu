@@ -45,3 +45,7 @@ Acceptance criteria (from ticket user stories + testing decisions):
 - The ticket's user story 5 asks for AI_MODEL/AI_BASE_URL as committed blueprint values, but its Further Notes say only the toggles (AI_PROVIDER, DEMO_MODE) need the render.yaml edit. The operator confirmed all provider values are set in the Render dashboard with `.env.example` names, so render.yaml declares the model/base-url/keys as `sync: false` (dashboard-only) - a blueprint `value:` would overwrite the working dashboard config on the next sync.
 - The pre-existing integration latency test `test_p95_latency_under_50ms` fails on this dev machine on a clean base (p95 ~156ms vs 50ms gate) - unrelated to this ticket, do not chase it.
 - PR #413 (in-process dispatcher) is already merged to origin/main; this ticket builds on that deployed state. After the render.yaml push the Render service must re-sync blueprint env vars to apply the toggle flip.
+
+
+
+

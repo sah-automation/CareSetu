@@ -44,3 +44,7 @@ Restyle the models block as a responsive grid grouping the four selects (primary
 - Preserve every existing `data-testid` verbatim; the filtering tests are the guard.
 - No new primitives: selects keep the section's established control styling.
 - Link the brief from ticket #931 and apply `ready-for-agent` once done.
+
+
+
+

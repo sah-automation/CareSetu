@@ -125,3 +125,7 @@ npx vitest run src/components/auth/otp/PatientAuthWizard.test.tsx  # expect 33 t
 - **Do not touch the backends.** No migration, no API contract, no session transport. `npm run test:unit:backend` and `npm run migration-check` are unaffected by all three tickets; running them is optional, not required.
 - **`#560` is the parent cut** (16 tickets). #561 is the frontier ticket; #562 and #563 both list it as `blocked-by`, and it lists them as `blocking`. Finish this one before either of those opens.
 - **Nothing here needs an ADR, a PRD section, or a standards read.** The three tickets in this batch are test-harness repairs with no architecture, domain-vocabulary, or contract surface. `docs/standards/coding-standards.md` is the only standard that touches you, and only for its tests clause.
+
+
+
+

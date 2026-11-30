@@ -34,3 +34,7 @@ The retry/backoff/call-error loop is written once. One shared post-with-backoff 
 - Blocked by #404 (which deletes the `_post_json` loop in the ext class); after it there is one loop left to extract
 - Keep the named split: network/timeout + 429/5xx retryable, 4xx non-retryable, malformed/non-JSON payload non-retryable, exhausted -> `Ext002CallError(retries_exhausted=True)`
 - `UPLOAD_RETRY_BASE_MS`/`uploadBackoffDelayMs` on the frontend are unrelated - those belong to #407
+
+
+
+

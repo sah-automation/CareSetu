@@ -1,6 +1,6 @@
-ï»¿# Brief - T6b PHASE-8 review-close: facade split (contract) - point wiring/tests at the two facades, delete wrapper
+# Brief - T6b PHASE-8 review-close: facade split (contract) - point wiring/tests at the two facades, delete wrapper
 
-**Ticket:** #434 Â· **Parent:** #426 Â· **Refreshed:** 2026-09-15
+**Ticket:** #434 · **Parent:** #426 · **Refreshed:** 2026-09-15
 **Reading surface:** ~7.5K tokens (budget 10K) - within budget (both facade classes already loaded from T6a context)
 
 ## Scope
@@ -33,7 +33,7 @@ Acceptance criteria (verbatim from ticket):
 
 Confirmed green on this tree (HEAD `a472db1`, 2026-09-15): `npm run test:unit:backend` (2076 passed), `npm run migration-check` (single head, no cross-schema FK), `npm run lint` (all hooks passed), `npm run typecheck:backend` (no issues).
 
-## Done-verify (acceptance criteria â†’ commands)
+## Done-verify (acceptance criteria ? commands)
 
 - `npm run test:unit:backend` - full suite green with the migrated facade constructions
 - `npm run lint`
@@ -46,5 +46,9 @@ Confirmed green on this tree (HEAD `a472db1`, 2026-09-15): `npm run test:unit:ba
 - Partition rule from T6a: consult/outbox/lifecycle/req023/handshake tests -> `CaseConsoleFacade`; rx/revision/approve/reject/get-approved tests -> `PrescriptionFacade`; where a test exercises both machines (lifecycle integration), construct whichever facade owns the operation under test or both.
 - Constructor seams must match T6a exactly; if a test needs both the intake dependency and health dependency, the concrete facade constructor must expose them (tie-out with #432's closing comments).
 - No behavioural edits - a migration that changes a test's assertions is a flag that the split drifted; report it rather than "fixing" the test.
-- `docs/architecture/internal-modules.md` Â§3.6/Â§4.1/Â§4.2 wording on the facade split is brought to delivered reality later by #436 (T8b); do not edit docs in this ticket.
+- `docs/architecture/internal-modules.md` §3.6/§4.1/§4.2 wording on the facade split is brought to delivered reality later by #436 (T8b); do not edit docs in this ticket.
 - After deletion, confirm the module-boundary checker (in lint) still passes and no new imports across module boundaries were introduced.
+
+
+
+

@@ -35,3 +35,7 @@ A final review pass over the combined implementation of the nine patient-home re
 - The review fixes ride on top of the nine tickets; do not rewrite the tickets' commits.
 - Key integration seams to double-check: the shared composed `page.test.tsx` seam, the light AppShell widening confined to the patient density, the dictionaries parity (en/hi + arity), and that the e2e specs no longer pin the old "Welcome, Patient" literal.
 - The parent issue #498 must remain OPEN (do not close or modify it beyond this chain driving it).
+
+
+
+

@@ -33,3 +33,7 @@ Partner login registers **no new event name** in the internal-modules §4.2 regi
 - The UI blueprint §4.2 staff-login page, §4.3 registration wizard (which gains a phone-confirmation step), and gap G3 are corrected to the phone-OTP model; `CONTEXT.md` gains the vocabulary.
 - Existing partners registered through the earlier no-OTP wizard keep their identities and verify their phone on their next login; no data migration.
 - Session transport is unchanged: partner sessions use the same access-token-with-refresh model, cookie transport, and frontend save path as ADR-0005/ADR-0007.
+
+
+
+

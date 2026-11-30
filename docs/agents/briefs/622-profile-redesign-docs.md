@@ -79,3 +79,7 @@ Acceptance criteria:
   3. **Narrow item 2** to the five entries actually being changed - the specialty, directory-entry, verified and service-area entries in the two glossary sections, skipping the onboarding and doctor-console sections wholesale (-1.2K). Grep the term headings first, then read only the entries you will edit.
   4. **Replace item 8's section 4.1 half with a grep** (-1.7K). Read section 5 whole (it is the traceability matrix you must extend) and grep section 4.1 for the `MOD-002` and `MOD-012` rows rather than reading all 6K tokens of the sync matrix.
      Running drops 1 through 4 lands the read-list at roughly 10.9K, and dropping item 11's comparison section as well (the recommendation and the guardrails are what you need, not the head-to-head table) brings it to about 9.7K, inside budget. Do not drop item 6: if you skip the `MOD-002` storage bullet you will miss the new table, which is one of the eight criteria.
+
+
+
+

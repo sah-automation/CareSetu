@@ -40,3 +40,7 @@ Today the wizard persists the session only _after_ submitting credentials, so th
 - The wizard also carries an unreachable `notice` render block and header comments positioned as PHASE-2.6 placeholder language. Out of scope here - do not touch them in this ticket.
 - Backend already mints a partner-scoped JWT on `POST /v1/auth/partner/session` and requires a valid partner JWT on `POST /v1/partner/credentials` (RBAC). No backend change needed for this ticket.
 - ADR-0005 (dual JWT storage) and ADR-0007 (split-origin) govern how the JWT is transported to the backend; the `request()` wrapper reads the JWT from localStorage via `authedFetch`. The reorder makes that JWT available at credentials time.
+
+
+
+

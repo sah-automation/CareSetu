@@ -47,3 +47,7 @@ Add an additive migration and models for minute-granular security signals, daily
 - Signal subject keys use the existing pseudonymous hashing scheme.
 - No cross-schema foreign keys.
 - Read only the named sections and grep for interfaces by name. Do not read whole files, unrelated modules, or generated files.
+
+
+
+

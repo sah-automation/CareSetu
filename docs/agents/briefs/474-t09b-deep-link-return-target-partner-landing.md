@@ -1,4 +1,4 @@
-﻿# Brief - 474 F014-T09b Frontend: deep-link return target for the partner landing
+# Brief - 474 F014-T09b Frontend: deep-link return target for the partner landing
 
 **Ticket:** #474 - **Parent:** #469 - **Refreshed:** 2026-09-18
 **Reading surface:** ~7K tokens (budget 10K) - within budget
@@ -41,3 +41,7 @@ Acceptance criteria (verbatim from ticket):
 - `postLoginTarget` sanitizes the target, then checks territory; partner state is checked BEFORE the return target - keep that order, it is the AC's guarantee.
 - Direct-hit tests build a `NextRequest` directly (see `proxy.test.ts`); the proxy is `src/proxy.ts` (there is no `middleware.ts`).
 - The already-signed-in `/staff/login` routing effect already passes `returnTarget`; the fresh-login path gains it here on top of T09a's `partnerState`.
+
+
+
+

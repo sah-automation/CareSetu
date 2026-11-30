@@ -40,3 +40,7 @@ For this ticket: `npm run lint`, `npm run typecheck`, `npm run test:unit:fronten
 - Breakpoints are binding: <720px single-line + dropdown; <=374px horizontal scroll.
 - Chip typography rules come from PLAN.md review outcomes, not taste.
 - Timeline data arrives from real API; for unit tests mock at the fetch/facade-client seam per existing patterns.
+
+
+
+

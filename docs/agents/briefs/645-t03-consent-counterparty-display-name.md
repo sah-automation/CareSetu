@@ -58,3 +58,7 @@ The frontend unit suite has one **pre-existing** failure unrelated to this work:
 - **The warning line is an audit surface.** It names the counterparty **type** and nothing else. Adding the id, or the patient id, turns an observability signal into a leak - this is an explicit acceptance criterion, and a reviewer will look for the exact log call.
 - **This is not where the resolution rules live.** Do not put the AI check or the doctor-type parse here. Consent receives a callable that already answers; putting the rules in the module is exactly the cross-module coupling the spec forbids. #649 binds them at the composition root.
 - **The `counterparty_id` field stays on both models.** The receipt cites lineage id plus version, and the id remains on the wire for that precision. The display name is added beside it, never in place of it.
+
+
+
+

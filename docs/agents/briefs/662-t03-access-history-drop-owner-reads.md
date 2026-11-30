@@ -57,3 +57,7 @@ Acceptance criteria:
 - Purge migration is the primary cleanup; the read filter is belt-and-suspenders. Deployment order: migration ships with the code; rollback of code alone still hides self rows (harmless).
 - Owner reads also stop emitting `record.accessed`/`record.denied` outbox envelopes - no event names change, no registry change (consequence recorded in spec).
 - Integration baseline (2026-10-08): 264 tests, 263 passed, 1 pre-existing failure - `tests/integration/test_consent_check_gate.py::test_p95_latency_under_50ms` (p95 latency budget, environment-sensitive). Do not blame this change for it; the suite takes ~23 minutes locally (native PostgreSQL required).
+
+
+
+

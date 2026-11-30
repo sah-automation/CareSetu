@@ -105,3 +105,7 @@ npx vitest run src/lib/i18n/dictionaries.test.ts src/app/design-tokens.test.ts -
 - **No em-dashes anywhere** in code, comments, commit messages, or your report. The `no-em-dash gate` pre-commit hook enforces it in the repo and this repo's own prose follows the rule. Use simple dashes.
 - **Report the regression test's name in your closing comment.** It is the one artefact of this set that is purely protective, and naming it is the cheapest insurance the set can buy.
 - **This brief is the contract.** Read it and the four briefs it points at, not the world.
+
+
+
+

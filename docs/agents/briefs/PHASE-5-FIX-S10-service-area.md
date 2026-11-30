@@ -43,3 +43,7 @@ Acceptance criteria (from #263):
 - "Daltonganj" appears only in comments (models.py:8,47,71; routes.py:66) - it is the documented launch default; seed it and make omission resolve to it.
 - Keep `register` public signature compatible (additive optional default behavior); existing duplicate-phone/accepted-criterion-6 logic at facade.py:142 must be preserved.
 - The 422 mapping pattern (like the `INVALID_QUEUE_SORT` handler at routes.py:415-422) is how a new `UnknownServiceAreaError`-style domain exception should surface - add the exception type + handler.
+
+
+
+

@@ -49,3 +49,7 @@ Put every new feature behind a configuration gate that is disabled by default, a
 - `OBSERVABILITY_ENABLED` is already declared but not read at runtime. If a new gate makes it meaningful, wire it deliberately and update the comment that says it is reserved; if not, leave it alone rather than quietly repurposing it.
 - Every new gate needs both a default value and an example-environment entry. A gate documented only in the settings object is a gate nobody can turn on.
 - **Refreshed 2026-10-22 (#757).** The gate set grew by one: the per-minute HTTP counter is now behind `HTTP_COUNTER_ENABLED` (#727), because a counter that counts every request in every deployment is not a gate the operator can decline. The off path installs no middleware, counts nothing and registers no fold job; the on path is unchanged. `HTTP_COUNTER_ENABLED` is in the CI gate matrix and in the posture report beside the others. The error capture's module default also moved to off, so `ERROR_CAPTURE_ENABLED` now decides it rather than the other way round - the same posture, declared in one place.
+
+
+
+

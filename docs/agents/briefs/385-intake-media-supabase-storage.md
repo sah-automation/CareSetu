@@ -88,3 +88,7 @@ Intake media (voice clips) currently live on the **ephemeral local filesystem** 
 - **Crypto payload stays identical:** nonce(12) + AESGCM ciphertext; `save` must POST exactly that ciphertext and `read` must decrypt it. No plaintext audio may ever appear in a request body (asserted by test case 1).
 - **ADR-0013 safety net:** this is the storage leg of "capture is saved before any AI runs" - the store swap must not introduce any path where a save is acked without durable upload (retry ladder unchanged on the remote backend).
 - **Render wiring note:** `render.yaml` secret entries use `sync: false` like `DATABASE_URL`; `INTAKE_MEDIA_BACKEND` is a plain `value:` entry. `.env.example` quick-switch table must document both backends (the intake-media block currently documents only the local root/key).
+
+
+
+

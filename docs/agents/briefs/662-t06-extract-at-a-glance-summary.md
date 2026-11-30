@@ -44,3 +44,7 @@ Acceptance criteria:
 - Preserve `record-rail`, `record-rail-summary`, and the footnote testid exactly.
 - Placement: follow the shared-component precedent under `apps/frontend/src/components/patient/` (the HealthSnapshotCard import shows the accepted direction).
 - Ticket #669 is blocked on this one (same page file); ticket #667 (timeline spacing) touches a different region and is independent.
+
+
+
+

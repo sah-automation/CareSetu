@@ -45,3 +45,7 @@ Acceptance criteria (from ticket):
 - Replay safety: one event per credential, not per pass - key the pass on the close-out marker so a re-run emits nothing.
 - Sweep must not disturb the revoke path or the permanent-rejection `purge_expired_credentials` cleanup.
 - Blocked by #315 - starts once the revoke + scheduler scaffold lands.
+
+
+
+

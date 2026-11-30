@@ -1,6 +1,6 @@
-﻿# Brief - 368 T04 Server-side audio duration validation
+# Brief - 368 T04 Server-side audio duration validation
 
-**Ticket:** #368 Â· **Parent:** #364 Â· **Refreshed:** 2026-09-09
+**Ticket:** #368 · **Parent:** #364 · **Refreshed:** 2026-09-09
 **Reading surface:** ~4K tokens (budget 10K) - within budget
 
 ## Scope
@@ -46,3 +46,7 @@ Acceptance criteria (from ticket):
 - Only validates voice mode (media_ref present); text mode is untouched.
 - Frontend already has MIN_RECORD_MS/MAX_RECORD_MS constants in `voice.ts`; keep backend constants in sync but enforce independently - do not import frontend values.
 - Raise `IntakeValidationError` with a message naming the actual and allowed duration so clients get a clear 422.
+
+
+
+

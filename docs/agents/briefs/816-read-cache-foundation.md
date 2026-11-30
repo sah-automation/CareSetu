@@ -1,7 +1,7 @@
-# Brief — 816 Read-cache foundation: namespaces, TTL cap, PHI gate, metrics
+# Brief - 816 Read-cache foundation: namespaces, TTL cap, PHI gate, metrics
 
 **Ticket:** #816 · **Parent:** #811 · **Refreshed:** 2026-11-01
-**Reading surface:** ~4K tokens (budget 10K) — within budget
+**Reading surface:** ~4K tokens (budget 10K) - within budget
 
 ## Scope
 
@@ -21,12 +21,12 @@ Acceptance criteria (verbatim):
 
 ## Read-list (in order)
 
-1. `app/redis.py` from #812 — shared client accessor (~0.2K).
-2. `modules/partner/directory_cache.py` — namespace, serialization, miss-on-error, metrics prior art (~0.9K).
-3. `observability/otel.py` — `record_cache_hit` and `record_cache_miss` (~0.3K).
-4. `app/config.py` — `Settings` fields, `__post_init__`, env helpers (~1K).
-5. `tests/unit/test_directory_cache.py` — fake-Redis pattern (~0.6K).
-6. `tests/unit/test_observability_settings.py` — settings-test pattern (~0.6K).
+1. `app/redis.py` from #812 - shared client accessor (~0.2K).
+2. `modules/partner/directory_cache.py` - namespace, serialization, miss-on-error, metrics prior art (~0.9K).
+3. `observability/otel.py` - `record_cache_hit` and `record_cache_miss` (~0.3K).
+4. `app/config.py` - `Settings` fields, `__post_init__`, env helpers (~1K).
+5. `tests/unit/test_directory_cache.py` - fake-Redis pattern (~0.6K).
+6. `tests/unit/test_observability_settings.py` - settings-test pattern (~0.6K).
 
 ## Do NOT read
 
@@ -34,13 +34,13 @@ Acceptance criteria (verbatim):
 
 ## Baseline verify (must pass before the first edit)
 
-- `npm run test:unit:backend` — green after #812.
-- `npm run typecheck:backend` — green after #812.
+- `npm run test:unit:backend` - green after #812.
+- `npm run typecheck:backend` - green after #812.
 - Full `npm run typecheck` has a pre-existing frontend declaration failure unrelated to ARCH-P1.
 
 ## Done-verify (acceptance criteria → commands)
 
-- `npm run test:unit:backend` — helper unit tests and settings tests.
+- `npm run test:unit:backend` - helper unit tests and settings tests.
 - `npm run typecheck:backend`.
 
 ## Handoff notes

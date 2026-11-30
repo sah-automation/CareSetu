@@ -244,3 +244,7 @@ The census (`#571` brief item 9) - every assertion is `toHaveTextContent` or `ge
 - **The registration wizard's duplicate `tracking-[0.5em]` is explicitly out of scope** - different surface, different ticket, not in this chain. Fix this ticket's occurrence; leave `:772` and post it as a finding.
 - **No em-dashes anywhere** (lint-gated by the `no-em-dash gate` pre-commit hook) - use simple dashes. The repo's own comments follow this.
 - **This brief is the contract.** Read it, not the world. Grep for line numbers; do not read `shared.tsx`, do not read the 1218-line staff suite, and do not read the patient wizard.
+
+
+
+

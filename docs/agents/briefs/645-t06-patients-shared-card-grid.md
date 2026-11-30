@@ -64,3 +64,7 @@ The doctor patients list moves onto it: a card grid per bucket with Current and 
 - **A patient with no open case already has worded copy** in the dictionary. Reuse that string; do not invent a second one.
 - **The avatar is decorative and always `aria-hidden`.** The accessible name belongs on the card's link. Putting the patient's name in the avatar's attributes would double-announce and would violate the primitive's documented contract.
 - **Photos stay off these cards.** `has_photo` is on the row type and unused. Streaming one photo per row is one request per row; the avatar's initials branch is the intended rendering, and that is a deliberate performance decision, not an oversight.
+
+
+
+

@@ -9,7 +9,7 @@ Update vitest component/page suites and the e2e spec for the single-save section
 
 - Component test coverage: single save button present, no per-row save buttons, save-all calls writeSetting for each changed field, aggregate saved status, field-level inline error on failure, empty value blocked before API call, API refusal message displayed, read-only rows control-free.
 - Page test: single save button assertions mirroring component behavior.
-- E2E: admin happy path — switch provider/model, click single Save, assert Saved, reload, assert "Database override" source badge and band values; keep serial mode and 6-minute timeout.
+- E2E: admin happy path - switch provider/model, click single Save, assert Saved, reload, assert "Database override" source badge and band values; keep serial mode and 6-minute timeout.
 
 Acceptance criteria (verbatim from ticket):
 

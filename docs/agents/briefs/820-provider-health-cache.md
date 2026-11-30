@@ -1,7 +1,7 @@
-# Brief — 820 Provider-health cache
+# Brief - 820 Provider-health cache
 
 **Ticket:** #820 · **Parent:** #811 · **Refreshed:** 2026-11-01
-**Reading surface:** ~3K tokens (budget 10K) — within budget
+**Reading surface:** ~3K tokens (budget 10K) - within budget
 
 ## Scope
 
@@ -18,10 +18,10 @@ Acceptance criteria (verbatim):
 
 ## Read-list (in order)
 
-1. `app/cache.py` from #816 — namespace, get/set/invalidate, metrics (~0.8K).
-2. `modules/observability/facade.py` — `query_quality`, `get_quality`, and the provider-health query (~0.9K).
-3. `modules/observability/adapters/routes.py` — the `/v1/operator/observability/quality` route (~0.3K).
-4. `tests/unit/test_directory_cache.py` — fake-Redis pattern (~0.5K).
+1. `app/cache.py` from #816 - namespace, get/set/invalidate, metrics (~0.8K).
+2. `modules/observability/facade.py` - `query_quality`, `get_quality`, and the provider-health query (~0.9K).
+3. `modules/observability/adapters/routes.py` - the `/v1/operator/observability/quality` route (~0.3K).
+4. `tests/unit/test_directory_cache.py` - fake-Redis pattern (~0.5K).
 
 ## Do NOT read
 
@@ -29,14 +29,14 @@ Acceptance criteria (verbatim):
 
 ## Baseline verify (must pass before the first edit)
 
-- `npm run test:unit:backend` — green after #816.
-- `npm run typecheck:backend` — green after #816.
+- `npm run test:unit:backend` - green after #816.
+- `npm run typecheck:backend` - green after #816.
 - Full `npm run typecheck` has a pre-existing frontend declaration failure unrelated to ARCH-P1.
 
 ## Done-verify (acceptance criteria → commands)
 
-- `npm run test:unit:backend` — hit, miss, window keying, TTL pass-through, malformed payload.
-- `npm run test:integration` — if an existing quality-read integration fixture applies.
+- `npm run test:unit:backend` - hit, miss, window keying, TTL pass-through, malformed payload.
+- `npm run test:integration` - if an existing quality-read integration fixture applies.
 - `npm run typecheck:backend`.
 
 ## Handoff notes

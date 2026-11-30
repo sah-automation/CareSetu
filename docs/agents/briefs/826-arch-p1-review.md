@@ -1,7 +1,7 @@
-# Brief — 826 ARCH-P1 combined review and fix
+# Brief - 826 ARCH-P1 combined review and fix
 
 **Ticket:** #826 · **Parent:** #811 · **Refreshed:** 2026-11-01
-**Reading surface:** ~7K tokens (budget 10K) — within budget
+**Reading surface:** ~7K tokens (budget 10K) - within budget
 
 ## Scope
 
@@ -19,10 +19,10 @@ Acceptance criteria (verbatim):
 
 ## Read-list (in order)
 
-1. Issue #811 — the parent spec, decisions, and acceptance criteria (~5K; the review's primary contract).
+1. Issue #811 - the parent spec, decisions, and acceptance criteria (~5K; the review's primary contract).
 2. The combined ARCH-P1 diff from the base commit/branch (~1K at a summary level; open only the files a finding names).
 3. `docs/standards/coding-standards.md`, `api-standards.md`, `error-handling-observability.md`, `security-phii-standards.md`, `third-party-integration-standards.md`, `ai-engineering-standards.md` (~1K total for the sections a finding touches).
-4. Briefs for #812-#825 — the per-ticket contracts (~0.5K at a skim).
+4. Briefs for #812-#825 - the per-ticket contracts (~0.5K at a skim).
 
 ## Do NOT read
 
@@ -31,14 +31,14 @@ Acceptance criteria (verbatim):
 ## Baseline verify (must pass before the first edit)
 
 - All ARCH-P1 tickets #812-#825 complete.
-- `npm run test:unit:backend` — green.
-- `npm run typecheck:backend` — green.
+- `npm run test:unit:backend` - green.
+- `npm run typecheck:backend` - green.
 - Full `npm run typecheck` has a pre-existing frontend declaration failure (missing `lucide-react` and `tailwind-merge` declarations) that predates ARCH-P1. Record it, do not fix it here unless a finding names it.
 
 ## Done-verify (acceptance criteria → commands)
 
 - `npm run test:unit:backend`.
-- `npm run test:integration` — skips only when native PostgreSQL is unreachable.
+- `npm run test:integration` - skips only when native PostgreSQL is unreachable.
 - `npm run typecheck:backend`; full `npm run typecheck` with the pre-existing frontend failure noted.
 - `npm run lint`.
 

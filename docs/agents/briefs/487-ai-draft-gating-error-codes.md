@@ -1,6 +1,6 @@
-﻿# Brief - 487 AI draft gating + distinct backend error codes
+# Brief - 487 AI draft gating + distinct backend error codes
 
-**Ticket:** #487 · **Parent:** #479 · **Refreshed:** 2026-09-19
+**Ticket:** #487 � **Parent:** #479 � **Refreshed:** 2026-09-19
 **Reading surface:** ~5K tokens (budget 10K) - within budget
 
 ## Scope
@@ -33,7 +33,7 @@ AC:
 - `npm run test:unit:backend`
 - Known pre-existing (unrelated): `test_app_shell` demo/OTP tests + `test_contract_check` fail under the local `DEFAULT_APP_ENVIRONMENT="dev"` override in `apps/backend/app/config.py`; frontend homepage parity fails on one Daltonganj string.
 
-## Done-verify (acceptance criteria → commands)
+## Done-verify (acceptance criteria ? commands)
 
 - `npm run test:unit:backend` - new gating + distinct-code tests, existing lifecycle still green
 - `npm run typecheck`
@@ -43,3 +43,7 @@ AC:
 - Blocker #480 (dual grants) must be merged - the `prescriptions`-scope read can only pass once the grant exists.
 - Real-provider drafting is out of scope; the OpenAI-compatible `draft_rx` stub stays as-is.
 - The frontend message mapping is ticket #490 - this ticket only makes the codes exist at the backend boundary.
+
+
+
+

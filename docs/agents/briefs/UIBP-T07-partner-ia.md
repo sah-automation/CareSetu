@@ -34,3 +34,7 @@ Resolution must produce: shared-vs-separate verdict with rationale, per-role nav
 - Partner personas run small shops on phones - queue-and-action screens, minimal typing.
 - Wrong-upload protection (`FEAT-011`) means the lab upload flow has an order-ID + patient confirmation binding step - design that screen deliberately.
 - Out-of-stock and delivery failure are patient-choice moments (`FEAT-013`) - partner screens present options; the choice UI lives in the patient IA ticket.
+
+
+
+

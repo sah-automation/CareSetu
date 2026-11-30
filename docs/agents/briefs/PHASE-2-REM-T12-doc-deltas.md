@@ -44,3 +44,7 @@ Acceptance criteria:
 - T7 #87 - access-denial boundary: authenticated 403 -> `patient.auth_failed` (reason `access_denied`) in the iam outbox in its own transaction; anonymous 401 stays log-only, documented as a boundary. ADR-0004 decision 6 and internal-modules §4.2 are the targets.
 - The three doc files under review are ADR-0004, internal-modules.md, and implementation-roadmap.md (the ticket's "review the three doc files" plus the release-readiness line) - confirm placement of the four scope-creep justifications (dev/otp read-back route, check_event_names gate, reserved partner/operator scopes, backend-only refresh seam) in the doc that best matches their nature: contract decisions belong in ADR-0004, module/interface shape in internal-modules.md, phase choices in the roadmap.
 - No em-dashes anywhere (repo rule) - the `npm run lint` gate enforces this; check all four recorded justifications and any copied verbatim strings.
+
+
+
+

@@ -67,3 +67,7 @@ The frontend unit suite has one **pre-existing** failure unrelated to this work:
 - **The patients-list stub for the health facade takes no `scope` parameter.** If you pass a cases marker, update that stub's signature too, or every existing test in that file fails on an unexpected keyword argument. This is the one place where adding the marker ripples.
 - **No schema.** If implementation pressure ever pushes toward a stored case-to-patient denormalisation, that is the signal the spec names: stop and write a fresh ADR rather than proceed.
 - **No pagination, no sorting, no filtering.** Creation-ascending over the full derived list, and no new keyword arguments on the facade method.
+
+
+
+

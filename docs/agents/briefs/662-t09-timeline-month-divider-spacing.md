@@ -43,3 +43,7 @@ Acceptance criteria:
 - Root cause (spec): `first:` on the heading suppressed margin for every group because each heading is the first child of its own group section. Moving both classes to the wrapper makes `first:` scope to sibling groups correctly.
 - Do not restyle anything else - story 39 pins label, count badge, and hairline as unchanged.
 - Touches only the timeline group rendering region of the record page; independent of the rail/extraction tickets working elsewhere in the same file (different regions).
+
+
+
+

@@ -43,3 +43,7 @@ Recorded green on 2026-08-22:
 - Keep behaviour identical: login page's signed-in redirect target stays `/patient` for now; ticket 07 (route groups) owns any redirect changes.
 - Choose-role page's inline `/v1/me` fetch should become `useAuth()` consumption; keep its rendered output byte-stable so its existing suite passes untouched.
 - Public pages render before hydration completes on first paint - preserve whatever SSR-safe default the provider exposes (`isLoading`) so there is no auth-state flash regression.
+
+
+
+

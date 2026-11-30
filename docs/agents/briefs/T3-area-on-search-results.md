@@ -47,3 +47,7 @@ Acceptance criteria (from #325):
 - The facade comment "never invents an area string" guard on `DirectoryEntry` is retired as part of this change - the projection now carries area.
 - `area` must be string|null - never a required string, and the verified-safe route test must prove no artifacts/emails/phones/identity fields leak on the search response (extend the provider-profile disallowed-fields pattern to the search route).
 - Ticket #327 (frontend) waits on this; once area ships, the frontend shape guard tolerates the extra field, so landing this first will not break the client.
+
+
+
+

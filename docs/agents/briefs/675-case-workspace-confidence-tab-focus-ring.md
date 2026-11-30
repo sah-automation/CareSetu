@@ -48,3 +48,7 @@ Two small case-workspace fixes. In the Pre-summary tab, the Confidence row moves
 - **Keep the confidence test id** and the verify chip's position in the value cell; the low-confidence warning must stay visible (user stories 28-29).
 - **The underline indicator is untouched** - it is the selected state, not the focus state.
 - **No em-dashes anywhere** (lint-gated) - use simple dashes.
+
+
+
+

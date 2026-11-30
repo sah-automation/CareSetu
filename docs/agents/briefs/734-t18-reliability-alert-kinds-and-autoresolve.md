@@ -48,3 +48,7 @@ Name every actionable condition. Add the new alert kinds - cost outlier, high er
 - "User-facing symptom" for the latency breach means the observable request latency against the documented objective. Do not alert on an internal function's duration - that pages on something no user experiences.
 - #754 formalises the SLOs these alerts measure against. If the objective you alert on is not yet documented, note the threshold's derivation in the code and keep it consistent with what #754 writes.
 - Dead-letter and backlog alerts already exist in some form; read before adding - "new kind" may mean "new threshold on an existing kind" for some of these six.
+
+
+
+

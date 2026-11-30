@@ -1,6 +1,6 @@
-﻿# Brief - T9 PHASE-8 review-close: combined two-axis review of the whole fix + bug fixes
+# Brief - T9 PHASE-8 review-close: combined two-axis review of the whole fix + bug fixes
 
-**Ticket:** #437 · **Parent:** #426 · **Refreshed:** 2026-09-15
+**Ticket:** #437 � **Parent:** #426 � **Refreshed:** 2026-09-15
 **Reading surface:** ~6.0K tokens (budget 10K) - within budget (builds on the ten prior briefs' loaded context)
 
 ## Scope
@@ -30,7 +30,7 @@ Acceptance criteria (verbatim from ticket):
 
 Full harness on the pre-review tree (all ten tickets merged): `npm run test:unit:backend`, `npm run lint`, `npm run typecheck`, `npm run migration-check`, `npm run scan` - all must be green before the review starts (each ticket's own briefs confirm their gates on the shared base).
 
-## Done-verify (acceptance criteria → commands)
+## Done-verify (acceptance criteria ? commands)
 
 - `npm run test:unit:backend`
 - `npm run lint`
@@ -46,3 +46,7 @@ Full harness on the pre-review tree (all ten tickets merged): `npm run test:unit
 - Pay special attention to cross-ticket seams where a single slice passes alone but the combined behaviour must hold: the T2-born `doctor_id`-unset case claimable in T4's handshake, the T1 boolean declaration consumed by T5's route + the machine, T3's close route wrapped by T5's idempotency, and the T6a/T6b split staying behaviour-identical under the T4 ownership guard.
 - Docstring-only changes from T8a may touch files that T9's review also reads - coordinate so T9's own fix commits do not regress the T8a FEAT-tagging gate (or re-tag as needed).
 - Any fix landed here must itself stay within the #426 spec's declared scope (no new seams, cap stays two AI drafts, forced-review stays record-only). If a true contract gap needs a spec change, escalate back to #426 rather than silently expanding scope.
+
+
+
+

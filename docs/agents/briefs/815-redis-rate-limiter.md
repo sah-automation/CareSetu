@@ -1,7 +1,7 @@
-# Brief — 815 Redis-backed rate limiter with local fallback
+# Brief - 815 Redis-backed rate limiter with local fallback
 
 **Ticket:** #815 · **Parent:** #811 · **Refreshed:** 2026-11-01
-**Reading surface:** ~4K tokens (budget 10K) — within budget
+**Reading surface:** ~4K tokens (budget 10K) - within budget
 
 ## Scope
 
@@ -20,11 +20,11 @@ Acceptance criteria (verbatim):
 
 ## Read-list (in order)
 
-1. `app/gateway/rate_limit.py` — `RateLimitMiddleware`, `_surface_for`, `_limits_for`, bucket storage, 429 path, `Retry-After` (~1.2K).
-2. `app/main.py` — where the limiter middleware is installed (~0.3K).
-3. `app/redis.py` from #812 — the shared client accessor (~0.2K).
-4. `tests/unit/test_gateway.py` — rate-limit sections, per-IP isolation, surface tests (~1.2K).
-5. `app/config.py` — `Settings` fields and `__post_init__` (~0.6K).
+1. `app/gateway/rate_limit.py` - `RateLimitMiddleware`, `_surface_for`, `_limits_for`, bucket storage, 429 path, `Retry-After` (~1.2K).
+2. `app/main.py` - where the limiter middleware is installed (~0.3K).
+3. `app/redis.py` from #812 - the shared client accessor (~0.2K).
+4. `tests/unit/test_gateway.py` - rate-limit sections, per-IP isolation, surface tests (~1.2K).
+5. `app/config.py` - `Settings` fields and `__post_init__` (~0.6K).
 
 ## Do NOT read
 
@@ -32,13 +32,13 @@ Acceptance criteria (verbatim):
 
 ## Baseline verify (must pass before the first edit)
 
-- `npm run test:unit:backend` — green after #812.
-- `npm run typecheck:backend` — green after #812.
+- `npm run test:unit:backend` - green after #812.
+- `npm run typecheck:backend` - green after #812.
 - Full `npm run typecheck` has a pre-existing frontend declaration failure unrelated to ARCH-P1.
 
 ## Done-verify (acceptance criteria → commands)
 
-- `npm run test:unit:backend` — memory backend unchanged, Redis 429/header, independent buckets, Redis-error fallback, factory selection, missing-URL rejection.
+- `npm run test:unit:backend` - memory backend unchanged, Redis 429/header, independent buckets, Redis-error fallback, factory selection, missing-URL rejection.
 - `npm run typecheck:backend`.
 
 ## Handoff notes

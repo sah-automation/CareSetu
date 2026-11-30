@@ -43,3 +43,7 @@ Acceptance criteria (verbatim):
 - `ci.yml` already exposes `workflow_call:` (used by deploy.yml's gate) - nightly.yml calls the same gate; nothing in ci.yml or deploy.yml job behavior may change, only invocation.
 - The live jobs (A2/B2/D) live in deploy.yml after deploy-render; nightly.yml must invoke the equivalent job steps without the migrate/seed/deploy steps (the live stack is already deployed) - reuse the same scripts (`live_smoke.py`, `security_posture.py`, the A2 k6 scenario) and the `LIVE_BACKEND_URL` / `LIVE_FRONTEND_URL` variables.
 - Set a cron schedule + a concurrency group so runs don't stack; keep the whole run within the plan's runtime upper bound.
+
+
+
+

@@ -64,3 +64,7 @@ Also note the integration suite is slow (~6 min). Budget for it; do not put it i
 - **Assertion 3 is already green and must stay green.** It is the guard for the landed series fix, not a bug reproduction. If it is red, something regressed.
 - **Throwaway patient per run** is what makes the script safe to re-run. Do not reuse an identity across runs - leftover grants from a prior run would mask the first-save behaviour you are trying to observe.
 - **Keep it out of CI.** A live-loop script that needs a real Supabase project and a running service belongs in the operator's hands, not in the unit or integration gate.
+
+
+
+

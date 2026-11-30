@@ -47,3 +47,7 @@ Extract the doctor-side read-only health-background block currently inline on th
 - **Pure prefactor.** The patient-detail page must behave identically after this ticket; the only change there is import and wiring. Existing patient-detail assertions pass unchanged.
 - **Labels travel in, not from a new namespace.** The component takes its labels as props so #682 can feed it the same strings; do not fork a new dictionary block.
 - **No em-dashes anywhere** (lint-gated) - use simple dashes.
+
+
+
+

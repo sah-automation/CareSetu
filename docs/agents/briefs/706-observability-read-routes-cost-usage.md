@@ -50,3 +50,7 @@ Blocked by #692 child B4a (usage aggregates) and B5a (rollup/percentiles).
 - Owner rule: the operator scope is the only accepted role (`NFR-SEC-003`, api-standards §6); anonymous is refused 401, non-operator 403, both through `error_response` (no token/PHI echo).
 - `cost/trend` must validate `days` with a bounded `Query` (default 30) and reject out-of-range/negative values at the edge (422 with the standard `details` list).
 - Register the new router + facade in `app/main.py` next to the existing module wiring; no frontend or session/CORS changes (ADR-0007 hard gate does not apply to this backend-only read surface, but keep it so).
+
+
+
+

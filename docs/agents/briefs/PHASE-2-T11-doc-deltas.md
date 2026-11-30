@@ -38,3 +38,7 @@ Acceptance criteria:
 
 - The event registry §4.2 in internal-modules.md is the single source of truth - update it in the same pass as the MOD-001 spec.
 - The `_Avoid_` note for legacy snake_case event names matters: the PRD's legacy telemetry names are superseded by the dot-notation registry.
+
+
+
+

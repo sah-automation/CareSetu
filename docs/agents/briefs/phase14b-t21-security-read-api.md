@@ -47,3 +47,7 @@ Add operator read endpoints for the security summary, auth and lockout trends, c
 - Read-only.
 - Never expose raw CSP reports or subject keys.
 - Read only the named sections and grep for interfaces by name. Do not read whole files, unrelated modules, or generated files.
+
+
+
+

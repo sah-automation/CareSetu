@@ -1,6 +1,6 @@
-﻿# Brief - 367 T03 Implement transcript usability detection (critical pipeline fix)
+# Brief - 367 T03 Implement transcript usability detection (critical pipeline fix)
 
-**Ticket:** #367 Â· **Parent:** #364 Â· **Refreshed:** 2026-09-09
+**Ticket:** #367 · **Parent:** #364 · **Refreshed:** 2026-09-09
 **Reading surface:** ~7K tokens (budget 10K) - within budget
 
 ## Scope
@@ -48,3 +48,7 @@ Acceptance criteria (from ticket):
 - The `RECORD_UNUSABLE` transition itself is already defined in the state machine (was implemented during Phase 7) - this ticket wires it to be reachable. Reuse `transition(current, RECORD_UNUSABLE)` rather than bypassing it.
 - At cap, the state machine already yields `READY_FOR_REVIEW` with `forced_text=True`; the pipeline must mirror exactly what the state machine returns.
 - Partial must NOT trigger the ladder - it logs a warning and continues to structuring.
+
+
+
+

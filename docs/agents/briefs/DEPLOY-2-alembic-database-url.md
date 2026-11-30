@@ -39,3 +39,7 @@ Acceptance criteria (verbatim):
 - The override belongs in the ONLINE path (`run_async_migrations`), which is what `alembic upgrade head` uses; `run_migrations_offline` reads `config.get_main_option("sqlalchemy.url")` and is only used by `alembic heads`/SQL generation - leave it (or mirror the same override, but it is not required by the plan).
 - The `section` dict passed to `async_engine_from_config` is read via the `prefix="sqlalchemy."` key, so set `section["sqlalchemy.url"]`.
 - Do not edit `alembic.ini` - local dev keeps its localhost default.
+
+
+
+

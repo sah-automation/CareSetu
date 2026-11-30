@@ -50,3 +50,7 @@ Acceptance criteria:
 - `Usage` requires `cost_inr` + `tier`; NIM is the zero-cost fallback candidate, but record real tokens and a zero/estimated INR honestly.
 - Confidence is provider-self-reported in `structure` (`structuring_confidence` key); a missing confidence is treated as flagged - do not invent one.
 - Throwaway PHASE-0 code: keep the adapter under `phase0/harness/providers/`, no production wiring.
+
+
+
+

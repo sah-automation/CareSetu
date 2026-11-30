@@ -48,3 +48,7 @@ Wire the existing Langfuse singleton explicitly at app and worker boot (rather t
 - Enrichment is best-effort: wrap it so a Langfuse/network error never raises into the AI call path. Absent keys must leave `@observe`'s current behaviour untouched.
 - Pseudonymous ids only - `intake_id` / `ai_job_id`, never phone, name, or transcript. The A7 gate test (`test_check_ai_tracing.py`) is the closest prior art for a "gate stays green" assertion.
 - Wiring the singleton explicitly at boot must remain a no-op when both Langfuse keys are blank (the `Settings.__post_init__` already refuses a partial key pair).
+
+
+
+

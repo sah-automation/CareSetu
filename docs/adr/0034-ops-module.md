@@ -89,3 +89,7 @@ Effective settings reads are cached in-process with a configurable TTL (default 
 - Feature flags are typed (runtime vs restart-required), so the operator knows which changes require a deploy.
 - Notification routing is configurable per alert kind without code changes.
 - All configuration writes are audited and versioned, meeting `KPI-006` and `NFR-D01`.
+
+
+
+

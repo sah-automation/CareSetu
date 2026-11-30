@@ -47,3 +47,7 @@ Answer "is adoption growing?" - daily, weekly and monthly active users with a st
 - Requests per active user divides throughput by an active-user count. Decide and state whether the denominator is the window's active users or the day's, and keep it consistent with the throughput window.
 - The "no login event" criterion is a constraint, not an omission to fix. If you find yourself wanting one, the answer is a qualifying clinical action in the ledger, which is what already exists.
 - A window wider than fourteen days must return real numbers. That is the whole reason this read exists.
+
+
+
+

@@ -115,3 +115,7 @@ Line numbers are **current-tree hints**, not contracts - grep the interface name
 - **No new read, no new endpoint, no new user-facing string** in the menu work. The branch bodies - including the doctor badge that already reads `shellRole` and the patient/staff badges that already read the session role - are correct as they stand and must keep exactly that split: session role for role-switch rows, the staff badge, and the patient badge; shell role for the surface and the doctor badge.
 - **This brief's ancestor is `567-shell-supplies-doctor-role.md`.** #567 threaded `shellRole` but only made **doctor-ness** read it; the patient-vs-staff half of the same decision was left on the session role, which is precisely the residue this ticket removes. Keep the `shellRole` prop name stable - sibling tickets in the batch read it.
 - **This ticket is a fix, not a redesign.** A14 is a real constraint, not boilerplate: the styling, spacing, widths, bilingual copy, and photo resolution are other tickets' work and must be byte-identical afterwards.
+
+
+
+

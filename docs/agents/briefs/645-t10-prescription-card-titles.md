@@ -56,3 +56,7 @@ No blockers. This ticket can start immediately.
 - **The medicine-line joiner stays for the subtitle only.** #656 moves the entry detail page off it. Until that lands the joiner has two callers; you are not removing it in this ticket.
 - **The no-items lean form is a separate branch** with its own title path and its own Rx reference line. It already works; keep it working.
 - **A record-type title is a dictionary string, not a literal.** The prescription badge label already exists in the record namespace and is the right string for the title. Reuse it rather than adding a near-duplicate - that is how the two surfaces drift.
+
+
+
+

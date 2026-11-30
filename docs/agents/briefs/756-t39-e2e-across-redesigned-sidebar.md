@@ -43,3 +43,7 @@ Prove the whole thing end to end: an operator signs in and reaches every new des
 - Two viewports is the criterion, not a nicety: the desktop rail and the phone bar are two different navigation surfaces, and a destination reachable on one but not the other is exactly the bug this ticket exists to catch.
 - The collapsed rail's flyout is the awkward path (hover opens a positioned flyout, then you must click through it). Expect this to be the test that needs a retry or an explicit wait; a flaky test here is better than no coverage.
 - "Renders panels, not an empty shell" needs a test id from the lens pages. If the pages do not expose one, add it there rather than asserting on visible text.
+
+
+
+

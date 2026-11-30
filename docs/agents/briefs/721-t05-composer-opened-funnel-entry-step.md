@@ -46,3 +46,7 @@ The intake-started event fires in the same transaction as intake capture, so a p
 - The endpoint carries no clinical content - no audio reference, no transcript, no free text. It records that a person arrived.
 - Session key: decide whether the client holds a stable session identity today. If it does not, define the key here as the platform trace context's session scope rather than inventing client state - and say which you chose in the payload docstring.
 - Downstream, #739 registers this as the funnel's first step and #740 counts it. If you pick a step name, keep it stable; the funnel vocabulary is a registry keyed on that name.
+
+
+
+

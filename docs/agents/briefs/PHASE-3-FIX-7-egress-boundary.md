@@ -1,6 +1,6 @@
-﻿# Brief - FIX-7 Refactor HealthFacade egress log write across module boundary
+# Brief - FIX-7 Refactor HealthFacade egress log write across module boundary
 
-**Ticket:** #227 · **Parent:** #209 · **Refreshed:** 2026-08-25
+**Ticket:** #227 � **Parent:** #209 � **Refreshed:** 2026-08-25
 **Reading surface:** ~5K tokens (budget 10K) - within budget
 
 **Blocked by:** #221 (consent_egress_log migration must exist)
@@ -38,7 +38,7 @@ Health module no longer writes directly into consent schema. Egress write routed
 - `npm run test:unit:backend` - verify current state
 - `grep -n "write_egress_log" apps/backend/modules/health/facade.py` - confirm cross-module call exists
 
-## Done-verify (acceptance criteria → commands)
+## Done-verify (acceptance criteria ? commands)
 
 - `npm run test:unit:backend` passes
 - `npm run test:integration` passes (if DB available)
@@ -51,3 +51,7 @@ Health module no longer writes directly into consent schema. Egress write routed
 - Options: (a) move egress write to a post-commit hook, (b) use the event bus, (c) document as justified exception for transactional consistency
 - The key constraint: both the access history write and egress write must be in the same transaction for consistency
 - Consider: accept this as a justified exception and document with an inline ADR comment, since the alternative (two-phase commit) adds significant complexity
+
+
+
+

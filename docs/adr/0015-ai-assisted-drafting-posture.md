@@ -34,3 +34,7 @@ All clinical-authority and regulatory tightening lands at the approval gate buil
 - **Low-confidence forced review is record-and-surface only (review-close #428/#430):** `pre_summary.low_confidence` sets the `forced_review` flag on the matching care case for audit visibility; it never gates the consult handshake - a finalized pre-summary already implies doctor review, so the handshake keeps its single gate. Enforcing a review-clear step before the handshake waits for a Phase-7 workflow decision.
 - `NFR-001` observe-and-warn budget metering is untouched (PS-10, ADR-0013).
 - If the compliance stakeholder later mandates a stricter posture, the change is a gate-tightening change, and the cap + sources already give every attempt a traceable audit trail.
+
+
+
+

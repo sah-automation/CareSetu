@@ -86,3 +86,7 @@ The full gate set, re-run after any fix: unit backend, unit frontend, integratio
 - **Every finding gets fixed or explicitly justified** - not "acknowledged". A finding left open with no rationale is a failure of this ticket.
 - **Do not batch all fixes into one commit.** Each fix re-runs the relevant gate. A review that fixes fifteen things and runs the suite once is a review that cannot tell which fix broke what.
 - **The known frontend failure is not yours.** Note it, exclude it, and do not let it become an excuse to skip the bilingual or test-id sweep.
+
+
+
+

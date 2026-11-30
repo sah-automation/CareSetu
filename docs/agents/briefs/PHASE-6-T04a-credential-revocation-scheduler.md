@@ -48,3 +48,7 @@ Acceptance criteria (from ticket):
 - No new partner lifecycle status: recovery = resubmit credentials through the Phase 5 verification-round flow.
 - The deindex write into `partner_directory_index` is greenfield - no facade method touches the table today beyond the #307 backfill.
 - Blocked by #307 (credential close-out fields + `directory_index`) - starts once #307 closes.
+
+
+
+

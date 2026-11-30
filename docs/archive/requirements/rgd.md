@@ -113,3 +113,7 @@
   - **Patients** - validate channel model (REQ-003 web-first, REQ-035 WhatsApp-notify), language (REQ-006), and consent UX (REQ-021).
   - **Compliance / regulatory** - validate pure-facilitator posture (REQ-005) and DPDP baseline (NFR-002).
 - **[Schema flag]** - per-item `Updated` versions were not tracked in the source register; `Updated` values here reflect supersession timing from Section 9. Confirm during audit.
+
+
+
+

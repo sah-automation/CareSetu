@@ -45,3 +45,7 @@ Acceptance criteria:
 - Consent is fail-closed: missing or revoked grant means no LLM egress and raw doctor review, with no PHI sent. Egress carries only intake context (text/transcript, language, age range, sex).
 - Degradation is durable: capture survives, ai_job.failed published, intake goes to doctor-reviews-raw-transcript.
 - low_confidence -> pre_summary.low_confidence published and structurally forced into doctor review (per ADR-0001).
+
+
+
+

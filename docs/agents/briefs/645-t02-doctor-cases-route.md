@@ -52,3 +52,7 @@ The frontend unit suite has one **pre-existing** failure unrelated to this work:
 - **The doctor identity, not the subject id, is what the facade wants.** `_require_doctor` returns `partner.partner_id`, which is what the consent reverse lookup and the attribution ledger both key on. The JWT subject id is a different number and passing it would silently produce an empty list rather than an error.
 - **The response model pins the contract.** Declaring `response_model` on the route is what makes the served OpenAPI schema include the new DTOs - which is exactly what #650 exports. Get the decorator right or the slice export fails loudly.
 - **Rate limiting.** The gateway stack applies automatically; the profile-photo path allowlist is the only per-path rate-limit entry in this module and this path is not on it. Nothing to add.
+
+
+
+

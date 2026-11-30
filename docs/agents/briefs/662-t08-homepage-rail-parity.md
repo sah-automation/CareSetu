@@ -51,3 +51,7 @@ Acceptance criteria:
 - Order is part of the contract: At a glance -> health snapshot -> Who accessed, on both surfaces; assert it in tests.
 - Grid/aside: keep `patient-home-rail` testid, add the sections inside it; small screens stack the aside after the main cards (current health-snapshot behavior preserved).
 - Sticky class-contract precedent already exists in the homepage health-snapshot tests (`lg:sticky` assertion) - follow it for the spacing contract.
+
+
+
+

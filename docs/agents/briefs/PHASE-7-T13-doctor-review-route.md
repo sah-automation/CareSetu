@@ -41,3 +41,7 @@ Acceptance criteria:
 
 - Doctor access today is `require_partner` + `partner_type == "doctor"` (health routes), since there is no separate doctor RBAC scope yet - follow that convention for the doctor-scope dependency.
 - Route-boundary test stubs the facade on app state (pattern: `tests/unit/test_partner_register_route.py`). No doctor UI in this phase.
+
+
+
+

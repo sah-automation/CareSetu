@@ -47,3 +47,7 @@ Currently `session_facade.py` raises `OperatorMfaError` for three distinct cases
 - The route handler `_operator_mfa_failed` passes `str(exc)` as the user-facing message (line 422). The new handler should use a hardcoded safe message, not the raw exception text.
 - Handler registration order matters: the new handler must be registered before the catch-all `IamError` handler (line 490). Starlette picks the most specific match, but registering earlier is defensive.
 - The `SESSION_MFA_REQUIRED` code is still needed for the MFA-not-enrolled case (lines 214-218 and 235-239 of `session_facade.py`). Do not remove it.
+
+
+
+

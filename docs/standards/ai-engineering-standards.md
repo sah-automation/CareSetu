@@ -80,3 +80,7 @@ An abstract **AI gateway port** sits behind `MOD-005`. All LLM calls go through 
 - Verify with the repo's test/lint commands before declaring done (run the harness; don't assume).
 - Reference files as `path:line` so review is fast.
 - Surface open decisions (`CFL/GAP/AMB` ids) instead of silently resolving them; reopen an ADR if a change contradicts it (see `docs/agents/domain.md`).
+
+
+
+

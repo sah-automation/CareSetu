@@ -64,3 +64,7 @@ This ADR records D1-D6; the async event registry (`internal-modules.md` §4.2) g
 - Old pre-enrichment entries degrade gracefully to the lean form; nothing renders as a lie (REQ-033).
 - No schema or migration: the record entry `payload` is untyped JSONB and the event payload growth is purely additive.
 - Phase 10 (`order.delivered`, MOD-008) fills a key that is already reserved and render-if-present - no contract churn when fulfilment lands.
+
+
+
+

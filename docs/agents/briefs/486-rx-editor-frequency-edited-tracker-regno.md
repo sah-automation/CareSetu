@@ -1,6 +1,6 @@
-﻿# Brief - 486 Rx editor frequency + edited-items tracker + reg-no attribution
+# Brief - 486 Rx editor frequency + edited-items tracker + reg-no attribution
 
-**Ticket:** #486 · **Parent:** #479 · **Refreshed:** 2026-09-19
+**Ticket:** #486 � **Parent:** #479 � **Refreshed:** 2026-09-19
 **Reading surface:** ~5.5K tokens (budget 10K) - within budget
 
 ## Scope
@@ -37,7 +37,7 @@ AC:
 - `npm run migration-check`
 - Known pre-existing (unrelated): `test_app_shell` demo/OTP + `test_contract_check` fail under the local `DEFAULT_APP_ENVIRONMENT="dev"` override in `apps/backend/app/config.py`; frontend homepage parity fails on one Daltonganj string.
 
-## Done-verify (acceptance criteria → commands)
+## Done-verify (acceptance criteria ? commands)
 
 - `npm run test:unit:backend` - frequency round-trip, edited-count, attribution payload
 - `npm run test:unit:frontend` - editor frequency input, approval tracker, issued reg-no render, parity
@@ -49,3 +49,7 @@ AC:
 - `edited_yn` semantics are unchanged - the UI only displays what the audit already derives.
 - Frequency is nullable: manual authoring and AI drafts may leave it blank; only persisted, never required.
 - The reg number comes from the doctor/partner profile attribution already on the prescribed record (`attributed_doctor`) - surface it via the existing partner credential/profile read; no new schema per the ticket.
+
+
+
+

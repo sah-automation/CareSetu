@@ -57,3 +57,7 @@ Acceptance criteria (verbatim):
 - **Span-attribute allow-list is a hard PHI gate.** Wrap/extend the span processor so only allow-listed keys (pseudonymous ids, route, status, model/provider, latency, token counts - never phone/OTP/token/free text/raw payload) can attach; a careless caller's non-allow-listed key is dropped before export. Document the allow-list in the module.
 - **Off path is byte-for-byte unchanged:** with `OTEL_ENABLED` false, no instrumentor, no exporter, no global tracer provider mutation, and boot/tests behave exactly as today.
 - **No em-dashes anywhere** (lint-gated) - use simple dashes.
+
+
+
+

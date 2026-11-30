@@ -38,3 +38,7 @@ For this ticket: `npm run lint`, `npm run typecheck`, `npm run test:unit:fronten
 - Trail renders only when disclosures exist - omit silently rather than an empty-state block.
 - Lineage citation format is human-reference: `C-YYYY-NNN` + version (`v1/v2/...`) as cited by egress rows.
 - No interpretation layer on lab values: table of filed values exactly as filed.
+
+
+
+

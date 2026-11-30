@@ -52,3 +52,7 @@ The schema stores pseudonymous ids and aggregate counters only - never transcrip
 - Aggregates depend on event completeness: any field the decision surfaces need but no event carries must be raised as a narrow read-only exception on this decision rather than silently read across a schema.
 - The nightly rollup (`plan-phase14-observability.md` §8) recomputes percentile-based aggregates from `observability_ai_usage_daily`; the vendor data model stays API-first and independent of it.
 - The `D2` tickets (#713, #715, #716) record the `MOD-013` spec and its §4.1/§4.2/§5 matrix rows; this ADR is the decision they cite.
+
+
+
+

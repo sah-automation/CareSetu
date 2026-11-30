@@ -1,7 +1,7 @@
-# Brief — 825 ADR-0036 and ARCH-P1 env/deploy documentation
+# Brief - 825 ADR-0036 and ARCH-P1 env/deploy documentation
 
 **Ticket:** #825 · **Parent:** #811 · **Refreshed:** 2026-11-01
-**Reading surface:** ~5K tokens (budget 10K) — within budget
+**Reading surface:** ~5K tokens (budget 10K) - within budget
 
 ## Scope
 
@@ -22,10 +22,10 @@ Acceptance criteria (verbatim):
 2. `docs/plans/improvements/cap-policy-analysis.md` (~0.8K).
 3. `docs/plans/improvements/scale-ready-architecture.md` (~0.5K).
 4. `docs/plans/improvements/latency-improvement-plan.md` (~0.4K).
-5. `docs/adr/0035-csp-report-only.md` — ADR format (~0.4K).
-6. `.env.example` — grouping and comment style (~1K).
-7. `render.yaml` — start command and comments (~0.4K).
-8. `app/config.py` — the new settings added by #812-#824 (~0.8K).
+5. `docs/adr/0035-csp-report-only.md` - ADR format (~0.4K).
+6. `.env.example` - grouping and comment style (~1K).
+7. `render.yaml` - start command and comments (~0.4K).
+8. `app/config.py` - the new settings added by #812-#824 (~0.8K).
 
 ## Do NOT read
 
@@ -33,7 +33,7 @@ Acceptance criteria (verbatim):
 
 ## Baseline verify (must pass before the first edit)
 
-- `npm run lint` — green after #812-#824.
+- `npm run lint` - green after #812-#824.
 - All ARCH-P1 tickets #812-#824 complete.
 
 ## Done-verify (acceptance criteria → commands)

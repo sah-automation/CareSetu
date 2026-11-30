@@ -40,3 +40,7 @@ A patient can jump into Find Care scoped to what they need directly from the hom
 - The live `DirectoryBrowser` uses URL query params as the single filter source; the home search only needs to route to the scoped URL (`/patient/find?type=...`), never to run its own search.
 - The pills are display-driven scope state shared with the rail from #503 - shape it so the next ticket can read the active scope.
 - Keep the 48px touch target and separate the Search button from the input on the grid; the input must never stretch the page (min-width:0), verified against a long query.
+
+
+
+

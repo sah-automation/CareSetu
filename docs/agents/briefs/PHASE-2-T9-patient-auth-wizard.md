@@ -56,3 +56,7 @@ The backend exposes `issue_session(phone)` only through the facade; there is no 
 - Invalid phone → HTTP 422 with envelope `PHONE_INVALID` (from `InvalidPhoneError`); malformed body → 422 `VALIDATION_ERROR`. The PWA must surface these as the `badPhone` string.
 - `POST /v1/auth/session` returns `IssueSessionResult` (`jwt`, `jti`, `scope`, `identity_id`, `expires_in_seconds`, `refresh_token`); the PWA stores `jwt` + `refresh_token` and lands on the protected patient view.
 - Reuse the prototype's EN/HI string tables and `normalizePhone` exactly - they are the behavioural contract.
+
+
+
+

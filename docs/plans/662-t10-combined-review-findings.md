@@ -85,3 +85,7 @@ No scope creep found: no consent-granting/widening UI, no `full_record` grant, n
 | `npm run test:e2e`           | operator-run                                                        |
 
 `docs/plans/662-t10-combined-review-findings.md` is the report satisfying the "all findings fixed or explicitly dispositioned" acceptance criterion.
+
+
+
+

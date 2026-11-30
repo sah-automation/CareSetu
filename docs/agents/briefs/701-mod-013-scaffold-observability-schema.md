@@ -53,3 +53,7 @@ Scaffold the new **MOD-013 Observability** module and its private `observability
   1. `check_module_boundaries` requires the `observability_` table prefix, but the plan/issue name the aggregates `obs_ai_usage_daily`, `obs_alert_events`, etc. Either rename to `observability_*` or register a documented exception (the `care` facade split is the precedent for a sanctioned deviation).
   2. The shared harness (`bus.handler_harness.run_handler` -> `bus.ledger.record_consumed_event` -> `consumed_events_table(schema)`) hardcodes the ledger table name `consumed_events`; the plan/issue call it `obs_consumed_events`. Using the plan name means B4a cannot use the shared harness it is required to use. Recommend the standard `observability.consumed_events` unless a deliberate exception is recorded.
 - Do not add cross-schema foreign keys - `npm run migration-check` scans for them and the module isolation rule forbids them.
+
+
+
+

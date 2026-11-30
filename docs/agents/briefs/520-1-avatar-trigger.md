@@ -50,3 +50,7 @@ Acceptance criteria:
 - Prior conventions: `docs/agents/briefs/PHASE-2-6-T08-account-menu-conventions.md` (origin of phone + role badge + switch-role + logout cluster).
 - The avatar is a shared primitive: ticket 525 (More account card) and 526 (dropdown identity header) consume it. Design it as one component used by all three, not inline markup.
 - Devi from em-dashes and non-ascii punctuation in any copy you add (git hook `no-em-dash gate` fails otherwise).
+
+
+
+

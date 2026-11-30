@@ -50,3 +50,7 @@ Acceptance criteria:
 - Keep log out behavior identical to the existing client-side path - do not add revocation API calls.
 - Hidden trigger means the avatar used by the card must not rely on the top-right button being present.
 - Avoid em-dashes and non-ascii punctuation in copy (git hook `no-em-dash gate`).
+
+
+
+

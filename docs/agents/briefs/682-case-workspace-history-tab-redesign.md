@@ -55,3 +55,7 @@ Approved scope decision: the shared record-entry renderer is adopted inside `Con
 - **Best-effort degradation is load-bearing.** A failed projection read still answers `undefined` and falls back to `ConsentedHistory`'s own fail-closed consented read; a denied health background is a calm lock, never a page error.
 - **Null health background is not-shared, not empty.** A null/denied background renders the not-shared card; a set-but-empty background renders the quiet "none recorded" chips.
 - **No em-dashes anywhere** (lint-gated) - use simple dashes.
+
+
+
+
