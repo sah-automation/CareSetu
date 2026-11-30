@@ -43,7 +43,3 @@ Acceptance criteria (verbatim):
 - The auth wizard uses CSS Modules exclusively (`otpShared.module.css`); Tailwind must not interfere. The `@tailwind base` reset is the main risk - test that the wizard still renders correctly after adding it.
 - Keep Tailwind as a dev dependency (build-time only, zero runtime cost).
 - Design tokens from `otpShared.module.css`: `--accent: #0e7490` (primary teal), `--success: #10b981`, `--danger: #b91c1c`, `--radius-sm/md/lg`, `--shadow-sm/md`. Map these into `theme.extend.colors` and `theme.extend.borderRadius`/`theme.extend.boxShadow`.
-
-
-
-

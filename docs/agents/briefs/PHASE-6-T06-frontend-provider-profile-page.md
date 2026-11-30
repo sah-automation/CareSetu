@@ -45,7 +45,3 @@ Acceptance criteria (from ticket):
 - The verified badge derives from the API's `verified` field (which the backend computes from `[Active]` + credential dates). The page must never invent its own verification.
 - When the API 404s (not-active/no-index), render the not-found/clear-error state per blueprint.
 - `provider` is the display word legal in this route's copy; `partner` remains the domain word everywhere in data. Keep UI copy consistent with the public, patient-facing voice.
-
-
-
-

@@ -1,6 +1,6 @@
 # Brief - 495 PHASE-8.1 T10c: issuing doctor name attribution on issued rx e-prescription
 
-**Ticket:** #495 · **Parent:** #486 · **Refreshed:** 2026-09-19
+**Ticket:** #495 ï¿½ **Parent:** #486 ï¿½ **Refreshed:** 2026-09-19
 **Reading surface:** ~2.5K tokens (budget 10K) - within budget
 
 ## Scope
@@ -46,7 +46,3 @@ AC:
 - Reg-no is out of scope by decision (no scalar reg-no exists - only encrypted `medical_registration` artifact docs and `practice_name`); do not invent a number, do not add schema.
 - Keep the projection additive (an issuer block beside `attributed_doctor`) so unaffected consumers keep compiling.
 - Degrade to the existing "Attributed to you" copy when the issuer name is unavailable.
-
-
-
-

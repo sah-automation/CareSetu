@@ -1,6 +1,6 @@
 # Brief - 449 FE: patient pick-a-doctor step
 
-**Ticket:** #449 · **Parent:** #438 · **Refreshed:** 2026-09-16
+**Ticket:** #449 ï¿½ **Parent:** #438 ï¿½ **Refreshed:** 2026-09-16
 **Reading surface:** ~3.5K tokens (budget 10K) - within budget
 
 ## Scope
@@ -42,7 +42,3 @@ AC:
 - Blockers #443 (pick write + consent) and #444 (fee) must be merged; the pick is the consent moment - Allow performs one action.
 - Fee card copy: if fee is null show fee-not-set and still allow picking (user story 10).
 - Copy must be bilingual in the same pass - no English-only strings merge.
-
-
-
-

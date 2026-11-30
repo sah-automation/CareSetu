@@ -109,7 +109,3 @@ npx vitest run src/components/dashboard/AccountMenu.test.tsx src/components/dash
 - **The stale-session degrade must survive.** `identityLine` (`:68-73`) and `accountIdentity` (`BottomTabs.tsx:173`) are the single source of the `Subject #id` fallback. Do not fork them for the doctor branch.
 - **This brief is the chain's foundation.** When #569 and #570 are implemented, their read-lists point here, not back at `AccountMenu.tsx` and `AppShell.tsx` from scratch. Keep the names you introduce stable.
 - **No em-dashes anywhere** (lint-gated by the `no-em-dash gate` pre-commit hook) - use simple dashes.
-
-
-
-

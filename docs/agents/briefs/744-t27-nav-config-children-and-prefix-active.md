@@ -47,7 +47,3 @@ Let the nav configuration express groups: an optional children list on a nav ite
 - Extend the existing contract tests; do not write a parallel suite. The uniqueness, label-resolution and group invariants are one test module.
 - Bilingual parity is enforced by a recursive test that compares key presence and shape across locales. Adding a nested label without both locales fails the build - that is the gate working, not an obstacle.
 - Downstream, #745 renders the disclosure and #746 the mobile sheet. Both read the `children` field you add here; their shape is now a contract.
-
-
-
-

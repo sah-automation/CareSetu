@@ -26,7 +26,3 @@
 - The 0.70 threshold and 0.20 floor are pinned constants in the `MOD-005` design; changing them is a new decision, not a config tweak.
 - Because the spike returned NO-GO for voice-first transcription, the text-first intake path with voice as an upload-for-doctor artifact is the launch baseline; the gate semantics above are the fallback when voice is re-attempted.
 - Spike numbers are recorded, not re-measured: transcription bar FAIL (median/p90 WER 0.181/0.429 vs. the 0.20/0.35 bar on 12/43 clips; bar targets per `phase0/README.md` §Evaluation harness), per-intake INR 0.0243 for gemini (gemini-2.5-flash), AMB-006 calibration **unverified** in the recorded run (no calibration section - never a vacuous pass).
-
-
-
-

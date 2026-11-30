@@ -50,7 +50,3 @@ Also create `care_models.py` as the DTO leaf module with typed Pydantic result v
 - Enum types should be created as PostgreSQL ENUMs in the `care` schema (e.g., `care.case_stage`, `care.rx_status`).
 - The `care_outbox` table shape must match `bus.outbox_ddl.outbox_table` output exactly.
 - Cross-identity columns (patient_id, doctor_id) are plain `BigInteger` with NO FK constraint (ADR-0003 module isolation).
-
-
-
-

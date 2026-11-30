@@ -48,7 +48,3 @@ Acceptance criteria (from #324):
 - The cap applies after distance ordering on the RETURNED items, including the `fell_back` (wider-area) result set. Do not change `_conditions()`, the peri-urban clamp, or the fallback trigger.
 - The homepage featured-doctor map calls `search_directory({partnerType: "doctor"})`; the 50-cap therefore also bounds the homepage list - acceptable and intended (bounded-featured note in the ticket).
 - Seed >50 partners in the integration case with the same helper the existing suite uses - do not hand-roll a second seeding path.
-
-
-
-

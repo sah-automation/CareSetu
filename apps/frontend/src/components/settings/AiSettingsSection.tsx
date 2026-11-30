@@ -398,7 +398,7 @@ export function AiSettingsSection({ t, isAdmin }: AiSectionProps) {
   );
   const providerRequiresKey = Boolean(
     selectedProviderEntry?.api_key_env &&
-      String(selectedProviderEntry.api_key_env).trim() !== "",
+    String(selectedProviderEntry.api_key_env).trim() !== "",
   );
   // #930: the masked status text stands alone whenever a key exists; only
   // the missing state shows the password input.

@@ -47,7 +47,3 @@ A patient picking their doctor is invisible on the event bus, so no module may e
 - The doctor identifier here is a doctor, not a directory partner entry of arbitrary type; if the reference is genuinely a partner reference, say so in the payload docstring rather than pretending.
 - Register the event in §4.2 in this ticket, not in the docs-reconciliation ticket (#755). §4.2 is the source of truth and an unregistered event name is an invented event name.
 - Downstream, #724 writes this event's edge into the observability schema and #725 fills the doctor key on the daily aggregate. Their payload expectations must match yours exactly - change the payload and you re-open both.
-
-
-
-

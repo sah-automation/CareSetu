@@ -62,7 +62,3 @@ AC:
 - **The mount-once emission stays in the container, not the renderer.** The public page fires `emitPartnerSelected` with `source: "provider_profile"` exactly once on mount, keyed on `partnerId`, and never re-fires on retry or re-render. The doctor's live preview must not emit a patient pick. Keep the emission semantics byte-identical and out of the presentational component.
 - **Stickiness and collapsibility are the shell's layout, not the renderer's.** The renderer takes the projection and renders the bands; the sticky-on-desktop / collapsible-on-mobile host is #615's shell (or the preview wrapper you add there). Do not bake a layout host into the presentational component.
 - **Relevant ADRs.** **ADR-0011** (credential expiry, lazy-on-read plus daily sweep) is the standing rule the renderer must not weaken: visibility derives on every read, the tick is never stored, and a false tick can never render. **ADR-0012** (one directory entry per partner) is why the projection is a single object rather than a list. **ADR-0020** (private profile-media bucket) is why any photo in the projection is a private key streamed by the backend; if the renderer ever shows a photo it goes through the existing byte-reader seam (`useProfilePhotoSource`), never a URL. **ADR-0003** (db-per-module isolation) bounds what the client may assume about the fields, not this component's structure.
-
-
-
-

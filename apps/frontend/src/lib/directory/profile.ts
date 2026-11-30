@@ -106,8 +106,7 @@ export function declaredText(value: string | null | undefined): string | null {
  * when the API 404s (partner not `[Active]`, no index entry, or an invalid
  * credential). The page renders the two distinctly. */
 export type ProviderProfileResult =
-  | { status: "found"; profile: ProviderProfile }
-  | { status: "not-found" };
+  { status: "found"; profile: ProviderProfile } | { status: "not-found" };
 
 function isProviderCredential(value: unknown): value is ProviderCredential {
   if (typeof value !== "object" || value === null) return false;

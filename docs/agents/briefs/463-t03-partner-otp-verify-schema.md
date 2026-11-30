@@ -1,6 +1,6 @@
 # Brief - 463 F014-T03 Backend: partner OTP verify + phone-verified schema (POST /v1/auth/partner/verify)
 
-**Ticket:** #463 · **Parent:** #460 · **Refreshed:** 2026-09-17
+**Ticket:** #463 ï¿½ **Parent:** #460 ï¿½ **Refreshed:** 2026-09-17
 **Reading surface:** ~8K tokens (budget 10K) - within budget
 
 ## Scope
@@ -44,11 +44,7 @@ Acceptance criteria (verbatim from ticket):
 
 - The new column goes on `iam_identities` (nullable, no backfill); the model in `schema/models.py` must match the migration. The head is `fa5860abdb97` - the new migration's `down_revision` points at the current head revision hash; keep the chain linear.
 - Consume a challenge exactly once via the `FOR UPDATE` identity row lock already used by `_lock_identity_row`; write the phone-verified marker in the same transaction as the consume.
-- Do NOT flip identity lifecycle status to `Active`, do NOT call `_grant_patient_role`, do NOT build a `patient.verified` envelope. The event registry (§4.2 of internal-modules) has no `partner.verified` either - partner phone verification is silent by design.
+- Do NOT flip identity lifecycle status to `Active`, do NOT call `_grant_patient_role`, do NOT build a `patient.verified` envelope. The event registry (ï¿½4.2 of internal-modules) has no `partner.verified` either - partner phone verification is silent by design.
 - For the route-seam "no patient role / no patient event" assertions: the unit route tests stub the iam facade, so assert the stub shows no role-grant/event calls on the partner path (the real ledger proof is #470 integration). Keep the stub honest - the partner verify must not route through the patient verify side effects.
 - Wrong/expired/spent/locked + current lockout counter semantics come from `domain/verify.py` + ADR-0004 (lockout counts SMS-cost failures only - refusals like locked/suspended are no-counter).
 - ADR-0007 hard gate: this ticket touches auth routes but no cookie/session transport; still, do not alter `issue_partner_session` transport here - the mint tightening is #464.
-
-
-
-

@@ -46,7 +46,3 @@
 ## 7. Breach & Incident Response
 
 - A breach-notification path is required by the DPDP baseline (open `GAP-013`) - when decided, it triggers from `MOD-011` tamper/egress anomalies. Until then, any suspected PHI leak is a `critical` incident: freeze, rotate keys, audit-query the leak window.
-
-
-
-

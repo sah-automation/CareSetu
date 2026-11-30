@@ -51,7 +51,3 @@
 - The E2E mirrors `doctor-workspace.spec.ts`: serial mode, own browser context per test, bootstrap operator login (TOTP), and seeded data; add an observability seed so the tab renders populated rows and a resolvable deep-link.
 - The CI gate must build the observability vendor gates **both on and off** - the env-gated no-op path is the thing that rots, so exercise it rather than only the configured path.
 - Reviewer note: `/code-review` runs both axes in parallel and reports them side by side; sibling briefs are the spec axis's reference for each Batch-1 ticket's acceptance criteria.
-
-
-
-

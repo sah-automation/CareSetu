@@ -1,6 +1,6 @@
 # Brief - 493 PHASE-8.1 T10a: rx frequency field end-to-end (MOD-006)
 
-**Ticket:** #493 · **Parent:** #486 · **Refreshed:** 2026-09-19
+**Ticket:** #493 ï¿½ **Parent:** #486 ï¿½ **Refreshed:** 2026-09-19
 **Reading surface:** ~4.5K tokens (budget 10K) - within budget
 
 ## Scope
@@ -51,7 +51,3 @@ AC:
 - `_derive_edited_yn` MUST include `frequency` on both the snapshot baseline construction and the issued-items construction, so an item edited only in frequency still reads as edited (this is the guarantee #494 consumes).
 - `RxDraftItem` uses `model_dump(mode="json")` into the snapshot - adding optional `frequency` there flows it into `draft_snapshot` automatically.
 - No AI-prompt change is required for the mock; the mock just gains the optional field.
-
-
-
-

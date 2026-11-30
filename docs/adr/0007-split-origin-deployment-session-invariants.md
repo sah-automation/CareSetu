@@ -55,7 +55,3 @@ All three were invisible locally because localhost ports share cookies. The rule
 - New work on auth/session/CORS/middleware starts from this file: `CONTEXT.md`'s build-session protocol and the API standard route here before edits.
 - If the topology ever consolidates to a same-origin VM, revisit rules 3-5 (the hint cookie becomes redundant but harmless) and rule 10 (origins collapse to one); rules 8-9 remain correct either way.
 - Incident archaeology lives here so it is not rediscovered in production: #119, #142, #159, #208; cookie mechanics in the `ADR-0005` amendment.
-
-
-
-

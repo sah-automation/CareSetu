@@ -46,7 +46,3 @@ Acceptance criteria:
 - Status values are the canonical `Unverified`/`Active`/`Suspended` strings (CONTEXT glossary, FEAT-001).
 - No business events are registered in this ticket; the outbox table is empty contract only.
 - Migrations are async Alembic revisions - copy the harness style from the nearest Phase 1 revision.
-
-
-
-

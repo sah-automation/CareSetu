@@ -32,7 +32,3 @@ Patient identity on CareSetu rests on phone-OTP verification (`GAP-001` baseline
 - Every challenge state change is auditable through the outbox events consumed by `MOD-011` (Phase 4).
 - The lockout is temporary and automatic; the patient retries after 15 minutes without operator help, and the UI tells them how many attempts remain.
 - The contract is the reference behaviour for the EXT-001 mock in CI and for the frontend auth wizard's `useOtpFlow`.
-
-
-
-

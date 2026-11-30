@@ -46,6 +46,3 @@ Acceptance criteria (verbatim):
 - Never gate IAM, health, CSRF, or the inline patient profile routes.
 - The four reserved flags have no matching HTTP router today; accept and validate them, and document that they have no runtime effect.
 - Flags affect HTTP routes only. Outbox handlers, worker jobs, and module facades keep running.
-
-
-

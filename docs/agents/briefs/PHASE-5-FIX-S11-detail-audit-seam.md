@@ -43,7 +43,3 @@ Acceptance criteria (from #264):
 - Overlap with #261 (S7) is real: S7 = "detail view includes the audit chain", S11 = the audit row/document-hash shaping of that view. If both land, pick ONE to add the field to the view and the other to only expose the seam. Coordinate with the #261 author (blocking edge likely exists).
 - If #261 already added the field, make this ticket narrow to "document hash chain surfaced + empty-chain behavior" per S11 wording, and update acceptance criteria accordingly.
 - Keep the view backward compatible (additive field) for console + tests.
-
-
-
-

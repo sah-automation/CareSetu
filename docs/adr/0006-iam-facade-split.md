@@ -40,7 +40,3 @@ The `IamFacade` class in `modules/iam/facade.py` has grown to 1,159 lines with 7
 - Adding a new method to one concern (e.g., a new OTP operation) only touches one sub-facade.
 - The `domain/shared.py` module is internal (not part of the public facade surface) and carries the shared SQL helpers that both identity and OTP operations need.
 - The `OtpSender` port in the coordinator already shields sub-facades from the SMS adapter, partially achieving the dependency inversion from Candidate 3 of the architecture review. Full SMS protocol inversion (moving `SmsAdapter` to `domain/ports.py`) is deferred.
-
-
-
-

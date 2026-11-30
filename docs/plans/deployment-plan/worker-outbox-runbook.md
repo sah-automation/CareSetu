@@ -253,7 +253,3 @@ Semantic backing was re-verified on **2026-09-12** via `npm run test:unit:backen
 - Ledger-first one-transaction handler boundary: `apps/backend/bus/handler_harness.py` (`run_handler`).
 - Single subscriber for `intake.captured`: `apps/backend/modules/intake/adapters/__init__.py` (`register_handlers`).
 - Fixed pipeline that transcribes-or-degrades: `apps/backend/modules/intake/adapters/pipeline.py` (`_run_structuring_pipeline`, ticket #393).
-
-
-
-

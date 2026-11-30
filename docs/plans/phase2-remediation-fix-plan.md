@@ -78,7 +78,3 @@ Verification per fix (repo harness, per `AGENTS.md`): `npm run test:unit:backend
 - Breaker state resets on restart (documented, same posture as idempotency/rate-limit).
 - The repo-wide event gate could surface pre-existing snake_case tokens - the only known one (a local variable at test_iam_registration.py:168) is renamed.
 - Idempotency on `/session` inherits the store's documented in-process, non-locking semantics.
-
-
-
-

@@ -46,7 +46,3 @@ For this ticket: `npm run lint`, `npm run typecheck`, `npm run test:unit:backend
 - Audit events ride the module's own outbox in the SAME transaction as the audited change; MOD-011 consumption arrives Phase 4 - emission coverage is the KPI here (100% of consent actions).
 - Unique key on `(patient, counterparty_type, counterparty_id, record_scope)` carries status + version - it IS the lineage identity.
 - Counterparty identity in Phase 3 is whatever the caller passes (typed enum for counterparty type); directory resolution comes with later phases.
-
-
-
-

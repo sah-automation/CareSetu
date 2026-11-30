@@ -38,7 +38,3 @@ A health snapshot card in the sticky right rail showing the patient's last logge
 
 - Honesty is the spec: the rail must never render fabricated numbers. Pick the newest `metric` and newest `lab_report` from the record timeline when they exist; otherwise render the Soon teaser keyed to the future phase.
 - The rail is the sticky aside from the shell; this ticket fills it. Keep the desktop >=1024px sticky behavior intact.
-
-
-
-

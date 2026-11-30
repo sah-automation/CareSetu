@@ -48,6 +48,3 @@ Acceptance criteria (verbatim):
 - Empty URL means no client (`None`), not a disabled cache flag.
 - An unreachable Redis must log a non-fatal warning and leave both caches on SQL fallback, exactly as today.
 - Rate limiting will reuse this client in #815; do not create a second client.
-
-
-

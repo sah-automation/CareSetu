@@ -1,6 +1,6 @@
 # Brief - 472 F014-T12 Final review: combined partner-login implementation (/code-review)
 
-**Ticket:** #472 · **Parent:** #460 · **Refreshed:** 2026-09-17
+**Ticket:** #472 ï¿½ **Parent:** #460 ï¿½ **Refreshed:** 2026-09-17
 **Reading surface:** ~5K tokens fresh (budget 10K) - within budget (builds on the eleven prior briefs' loaded context)
 
 ## Scope
@@ -43,7 +43,3 @@ Full harness on the pre-review tree (all eleven tickets merged): `npm run test:u
 - Pay special attention to cross-ticket seams where each slice passes alone but the combined behavior must hold: the OTP machine shared by #462/#463, the phone-verified marker read by #464 and written by #463, the same router/facade files touched by #462-466 in sequence, the confirm-before-mint order enforced by #464 on the #468 wizard, and the state-driven landing of #469 feeding off #465's renewal + #466's gates.
 - Watch spec-drift hotspots flagged during briefing: consultation-fee `[Active]` rule (was doctor-only before #466), the `partnerState`/suspended landing edge (#469), and the no`partner.verified` rule (any event added by #462/463 is a Spec violation).
 - Any true contract gap (not just a bug) needs a spec change back at #460, not a silent scope expansion - the AC's "explicitly documented" escape hatch is for findings, not for moving the feature goalposts.
-
-
-
-

@@ -46,7 +46,3 @@ Record the patient-to-doctor edge that the care-attributed event carries, so the
 - The edge may arrive _after_ the AI job rows that reference the same intake. That is expected, not an error - the rollup is what reconciles them, in #725. Do not try to make this write order-dependent.
 - "Exactly one doctor" must be enforced by the schema, not only by the producer: a re-pick would otherwise write two edges and make attribution ambiguous. Decide the conflict rule and state it in the payload docstring.
 - Reuse #723's pseudonymous-key helper verbatim. Two hashing conventions in one schema is how attribution silently stops reconciling.
-
-
-
-

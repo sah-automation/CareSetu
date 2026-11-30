@@ -73,7 +73,3 @@ Acceptance criteria (from ticket):
 - `@observe` decorators must survive on `transcribe()`, `structure()`, `draft_rx()` (Langfuse tracing gate, AI engineering standards A7) - the helper itself needs no `@observe`.
 - Frontend change is type-alignment-only in `api.ts`; do not alter the re-record/polling UI flow.
 - The `structured_fields` construction currently lives in the pipeline adapter; after T01 lands it lives in `pipeline.py`.
-
-
-
-

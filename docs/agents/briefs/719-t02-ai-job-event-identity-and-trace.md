@@ -48,7 +48,3 @@ AI job events today carry an intake reference and a job reference and nothing el
 - The doctor field is deliberately nullable and stays null on these two legs. It exists because the drafting leg is the one that has a doctor; do not go looking for a doctor on the transcription path.
 - #722 (meter the drafting leg) reuses these widened payloads. Do not widen them further here - a second widening in a sibling ticket is how a wire shape forks.
 - Blocker #718 lands the shared integration fixture this ticket's round trips may use.
-
-
-
-

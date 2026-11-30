@@ -41,7 +41,3 @@ Acceptance criteria:
 - Routes land under `src/app/` with route-group folders; T9b (#34) measures their initial-route payload against the 1.5 MB `NFR-003` gate, so keep pages dependency-free and small.
 - E2E/Playwright arrives in a later ticket; the smoke test is vitest component-rendering against jsdom (per coding-standards §6).
 - Baselines verified green on 2026-08-11.
-
-
-
-

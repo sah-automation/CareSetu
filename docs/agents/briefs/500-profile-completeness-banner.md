@@ -39,7 +39,3 @@ A patient whose profile is missing any of name/age/gender sees a slim, one-line,
 - One-line, dismissible, never a blocking gate: it sits under the greeting strip and is a _separate_ element from the (removed) nudge cards.
 - Dismissal persistence should mirror the existing nudge-dismissal key scheme (`isNudgeDismissed`/`dismissNudge`), namespaced for the profile banner.
 - If `basicsComplete` returns true, the banner element must not render at all (assert on the testid absent, not hidden).
-
-
-
-

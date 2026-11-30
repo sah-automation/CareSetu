@@ -62,7 +62,3 @@ Not needed here: `npm run test:integration` (no backend change), `npm run test:e
 - **Relevant ADRs.** None directly. The two ADRs this parent work writes are reserved as **0021** (a profile save moves the public directory position) and **0022** (the practice position is a PIN centroid, not a geocode), and are owned by **#622**. The two design decisions that constrain this ticket are not ADRs but recorded precedent: the single-palette-source rule from the token gate's history and the lazy-per-feature adoption rule from the component-library research note.
 - **There is no `role="switch"` anywhere in the repo today.** Notification toggles on the doctor profile are bare native checkboxes, and the five copy-pasted chip groups use `aria-pressed` plus a local `chipClass` factory each. Those five are the eventual consumers of the toggle group, and consolidating them is **#605**'s job, not this ticket's. Do not refactor them here.
 - **Out of scope, do not drift into:** i18n strings for the primitives (shadcn adds no translations and the string layer stays app-owned; the section tickets own their own dictionary keys in both locales), any page-weight measurement, and any change to the adopted five.
-
-
-
-

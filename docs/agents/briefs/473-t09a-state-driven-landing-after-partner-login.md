@@ -43,7 +43,3 @@ Acceptance criteria (verbatim from ticket):
 - The operator branch of the staff login form and the registration wizard (`ProviderRegisterWizard` hardcodes `partnerState: "pending"`) are out of scope unless the AC forces it; the fresh-login partner path is the login form's partner OTP flow.
 - Suspended is NOT a `partnerState` today; the spec's suspended cut-off is a contact-support-only surface. If the status read reports suspended, land on the contact-support surface, not half-working pages - flag back to #460 if it needs a new route.
 - Do not break the waiting screen's poll (that + session renewal #465 seats a partner under verification).
-
-
-
-

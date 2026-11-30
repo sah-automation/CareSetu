@@ -42,7 +42,3 @@ Recorded green on 2026-08-22:
 - Additive only: no field renames, no removals - older frontend builds keep working.
 - The principal already carries subject_id (= identity id), so the phone lookup needs no new auth plumbing.
 - Mirror the field as optional-tolerant on the frontend read path if the client interface types it strictly - decide per the existing interface style.
-
-
-
-

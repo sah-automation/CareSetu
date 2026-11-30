@@ -46,7 +46,3 @@ Turn human judgement into data: an annotation queue fed by doctor review outcome
 - PHI-free is a hard constraint, and review outcomes are exactly where clinical content would leak in. Take the outcome _classification_ and the trace identifier, not the doctor's free-text rationale.
 - One queue ships. Resist adding assignment, review UI, dataset versioning or agreement measurement - all explicitly deferred.
 - The trace identifier is what makes an annotation joinable to a technical score later. Do not substitute a synthetic identifier for it.
-
-
-
-

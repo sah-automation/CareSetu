@@ -68,7 +68,7 @@ A good test asserts external behavior through the public operation contracts and
 
 - **Primary seam - `CareFacade` boundary, faked engine** (convention: `tests/unit/test_intake_facade_capture.py`, `test_partner_facade_register.py`): faked `AsyncEngine`/`AsyncConnection` with compiled-insert assertions. Covers: mark-complete gate (finalized vs not), one-action handshake + milestone, close-without-prescription terminal, drafting cap enforcement (3rd draft blocked, manual still open), approval requiring verification declaration, revision-freeze (issued items == approved revision), `edited_yn` on edit vs no-edit, reject with required reason, outbox event writes in the same transaction, consent-gated history read through `check_consent`, doctor attribution.
 - **Hard-gate prior art:** `tests/unit/test_intake_low_confidence.py` and `tests/unit/test_consent_check_gate.py` are the template for the REQ-023 hard test: zero prescriptions issued without approval + verification declaration; a declaration-less or stale-revision approval is rejected.
-- **Secondary seam - pure machines** (convention: `test_intake_state_machine.py`, `test_presummary_state_machine.py`): full statusÃ-action matrix + illegal-transition raises for both `care/domain/` case and rx machines (cap, freeze-on-approve, reject branch, close terminal), no DB.
+- **Secondary seam - pure machines** (convention: `test_intake_state_machine.py`, `test_presummary_state_machine.py`): full statusï¿½-action matrix + illegal-transition raises for both `care/domain/` case and rx machines (cap, freeze-on-approve, reject branch, close terminal), no DB.
 - **Tertiary seam - route boundary** (convention: `test_patient_intake_routes.py`): `create_app` + stub `CareFacade` on `app.state` + test client; only the doctor-RBAC skin - `require_partner`, doctor type check, 401/403 envelopes.
 - **Repo gates kept green:** `test_module_layout.py`, `check_event_names.py`, `check_module_boundaries.py`, `npm run migration-check`, `npm run scan`, `npm run lint`, `npm run typecheck`.
 
@@ -106,4 +106,3 @@ A good test asserts external behavior through the public operation contracts and
 **Critical path:** T00|T01 -> T02|T03 -> T04|T05 -> T06 -> T08 (T07 joins after facade halves; T00 gates T02-T05 naming).
 
 **Re-cut notes (2026-09-14):** T00 added (glossary naming authority); `get_finalized_pre_summary` moved into T04 and `request_rx_draft` into T05 (both were in T08, which left T04/T05 unable to complete end-to-end); T02 event-constant scope corrected; T08 now carries PRD/internal-modules/roadmap doc-delta work.
-

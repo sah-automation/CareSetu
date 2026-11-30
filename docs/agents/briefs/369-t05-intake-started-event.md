@@ -46,7 +46,3 @@ Acceptance criteria (from ticket):
 - The handler is telemetry-only: log + count, and MUST NOT touch domain tables or emit outbox rows of its own.
 - Emitted in the same outbox transaction as intake.captured - one transactional write covers both events.
 - Register the new event in the §4.2 registry (producer MOD-005) as required by the cross-reference rule - do not invent an unregistered name.
-
-
-
-

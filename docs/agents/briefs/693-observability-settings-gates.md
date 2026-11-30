@@ -52,7 +52,3 @@ Acceptance criteria (verbatim):
 - **Defaults must keep dev/test/CI inert:** `LOG_FORMAT="console"`, `OTEL_ENABLED=false`, `METRICS_ENABLED=false`, `OBSERVABILITY_ENABLED=false`, `SENTRY_DSN=""`; the presence of a gate alone must never change boot or test behaviour.
 - **`.env.example`/`render.yaml` are documentation only here:** no secret values, comma-separated `OTEL_EXPORTER_OTLP_HEADERS` documented as a secret placeholder. `render.yaml` values that are `sync: false` stay dashboard-managed.
 - **No em-dashes anywhere** (lint-gated) - use simple dashes.
-
-
-
-

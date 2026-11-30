@@ -76,7 +76,3 @@ AC:
 - **Only the provider profile widens, not the search response.** `DirectoryEntry` and the directory search response stay as they are; #612 owns the search read path and the question of whether its specialty projection widens. Do not widen both in one change - the visibility gate is shared, and two simultaneous widenings make a leak or drift report ambiguous.
 - **No migration, no event, no module link.** This is a response-widening inside the owning module. Do not register a new event name (the analytics events for this surface already exist and are unchanged), do not add a cross-module call, and do not add a foreign key.
 - Relevant ADRs: **ADR-0011** (credential expiry, lazy-on-read plus daily sweep) is the standing justification for deriving visibility on every read and for the "tick gone = card gone" invariant that AC 2 and AC 4 protect - widening the payload must not weaken it. **ADR-0012** (directory entry unit per partner) is why the profile resolves through exactly one directory-entry row and why that row is the join anchor. **ADR-0003** (db-per-module isolation) is why the service-area vocabulary table carries no foreign key from the profile, which is what lets the area projection change without a schema change. **ADR-0020** (private profile-media bucket) is the standing reason no artifact ref or media path appears in this response: photo bytes live in a private prefix and only a ref lives in SQL, and a ref is exactly the kind of thing AC 3 forbids widening into. **ADR-0006** (iam facade split) is not in scope.
-
-
-
-

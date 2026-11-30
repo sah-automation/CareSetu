@@ -1,6 +1,6 @@
 # T9 (#437) - PHASE-8 review-close: combined two-axis review findings + implementation plan
 
-**Branch:** `feat/phase-8-care-eprescription` · **Ticket:** #437 (parent #426) · **Date:** 2026-09-15
+**Branch:** `feat/phase-8-care-eprescription` ï¿½ **Ticket:** #437 (parent #426) ï¿½ **Date:** 2026-09-15
 **Status:** Plan written in a full session; implementation reserved for a fresh session (context budget exhausted).
 
 ---
@@ -30,13 +30,13 @@ Run on the pre-review tree (all ten tickets merged, HEAD `8adbeec`):
    `care/adapters/routes.py:317` ? `care/rx_facade.py._create_ai_draft` ?
    `intake/facade.py:894` (`gateway.draft_rx`, =30 s EXT-002 call). The care
    facade holds its DB transaction open across the external call. Violates
-   `third-party-integration-standards §1` and `ai-engineering-standards A1`.
+   `third-party-integration-standards ï¿½1` and `ai-engineering-standards A1`.
    **PRE-EXISTING** (predates review-close: `request_rx_draft` is T05 #421
    intake work; the list route is T06 #422). Not in #426 declared scope.
    ? ESCALATE to #426, do not fix in T9 (brief: "no new seams", scope guard).
 2. **Hard - list endpoint has no pagination.**
    `GET /v1/care/cases` (`care/adapters/routes.py:224`) returns a bare
-   `list[CaseDetailView]`; api-standards §4 requires `{items, next_cursor, total}`.
+   `list[CaseDetailView]`; api-standards ï¿½4 requires `{items, next_cursor, total}`.
    **PRE-EXISTING** (route born in T06 #422). Not in #426 scope.
    ? ESCALATE to #426, do not fix in T9.
 3. **Judgement - duplicated block in `rx_facade`.** The load-prescription +
@@ -77,7 +77,7 @@ Run on the pre-review tree (all ten tickets merged, HEAD `8adbeec`):
   same hardening axis). NO new seam, machine unchanged, cap unchanged.
 - **F2 (wording artifact - no code change) - close-reason 400 vs 422.** #426
   testing decision says "close-reason 400"; the route returns FastAPI `422`
-  (`test_care_routes.py:425` asserts 422). api-standards §3 mandates `422` for
+  (`test_care_routes.py:425` asserts 422). api-standards ï¿½3 mandates `422` for
   validation errors - the platform convention (brief #429 wording: "missing
   reason is a 400/validation failure" = loose). ? Keep 422; NOTE ONLY.
 - **F3 (seam consequence - consistent, no fix) - PreSummary-stage doctor input
@@ -226,7 +226,3 @@ npm run scan
 - `care/adapters/routes.py:224` pagination (escalate, out of scope)
 - Prescription/case machines, drafting cap, forced-review posture, UI/frontend,
   docs/archive, intake/pipeline semantics.
-
-
-
-

@@ -57,7 +57,3 @@ Total: ~2.4K tokens
 - This is a verification-only ticket. No code changes expected.
 - If any test fails, diagnose and fix - but the fix should be minimal (import path, type mismatch, etc.).
 - The integration tests require a running PostgreSQL. If unreachable, they skip cleanly - that is expected.
-
-
-
-

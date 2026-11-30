@@ -64,7 +64,3 @@ This ticket is thin by design. It asserts what the component suites cannot: that
 - **The medicine block assertion should check labels, not just presence.** "The labelled medicine block renders" means a `Dose` / `Frequency` / `Duration` label is visible - not merely that some text appeared where medicines go. That is the regression #656 prevents.
 - **Navigation assertions need a settle.** A grid that renders and a card link that navigates are two different waits. Follow the existing specs' waiting convention rather than inventing one.
 - **You are the last real-app check before #661.** If something renders only under a mocked transport, this is where it surfaces.
-
-
-
-

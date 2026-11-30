@@ -48,6 +48,3 @@ Baseline note (2026-11-02): the suite fails early on `test_consent_check_gate.py
 - For a malformed payload, seed an incompatible value into the care namespace and assert a miss, not a typed failure.
 - Count SQL with the shared listener. Do not assert private cache keys.
 - Restore the shared Redis client and clean tables in teardown. Skip cleanly without native Postgres.
-
-
-

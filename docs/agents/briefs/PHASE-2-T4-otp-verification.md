@@ -46,7 +46,3 @@ Acceptance criteria:
 - Role grant for the patient lands here on verification (identity Active), feeding the scope claim later.
 - The 5-attempt budget is per challenge, reset on issuance; wrong guesses never kill the code until budget 0.
 - Prototype reference behavior: `otpState.ts` `submitOtp` (MOCK_OTP contract, attempts-left, `expiredOrUsed`).
-
-
-
-

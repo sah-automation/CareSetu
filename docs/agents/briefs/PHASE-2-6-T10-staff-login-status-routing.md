@@ -39,7 +39,3 @@ Recorded green on 2026-08-22: lint, typecheck, frontend units 72 tests.
 - Submits must fail honestly: name Phase 5 in the feedback; no fake success states anywhere.
 - The conditional MFA slot renders only when enrollment is indicated by local state (which nothing sets this phase) - build the slot, prove it stays hidden.
 - Multi-role picker is scoped to staff roles only; patient sessions never see it.
-
-
-
-

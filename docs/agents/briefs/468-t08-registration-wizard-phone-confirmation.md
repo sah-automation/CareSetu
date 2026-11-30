@@ -1,6 +1,6 @@
 # Brief - 468 F014-T08 Frontend: registration wizard phone-confirmation step
 
-**Ticket:** #468 · **Parent:** #460 · **Refreshed:** 2026-09-17
+**Ticket:** #468 ï¿½ **Parent:** #460 ï¿½ **Refreshed:** 2026-09-17
 **Reading surface:** ~9.5K tokens (budget 10K) - within budget
 
 ## Scope
@@ -45,7 +45,3 @@ Acceptance criteria (verbatim from ticket):
 - After the integration of #469, landing is state-driven; for THIS ticket the confirmed-landing target stays the waiting screen exactly as today (`postLoginTarget` with `partnerState: "pending"`).
 - Refusal copy goes into `en` + `hi` and must pass the parity test; reuse the patient wizard's refusal copy verbatim where semantics match (cooldown/locked/suspended/wrong code).
 - Do not touch the four-step wizard's existing validation or upload slots; the confirmation step slots in after review/submit, before mint.
-
-
-
-

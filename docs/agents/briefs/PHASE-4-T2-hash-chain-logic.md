@@ -35,7 +35,3 @@ For this ticket: `npm run test:unit:backend`.
 - `verify_chain(rows)`: iterate in timestamp order, recompute each hash, assert `row.hash == computed`. First row's `prev_hash` must equal `GENESIS_HASH`. Return bool.
 - Tests: 3-event chain verifies, tampered actor_id breaks chain at that row, single-row chain (genesis -> first event) verifies.
 - Place the logic in `modules/audit/domain/chain.py` or similar within the audit module.
-
-
-
-

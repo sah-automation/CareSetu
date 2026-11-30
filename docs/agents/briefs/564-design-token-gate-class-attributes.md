@@ -167,7 +167,3 @@ The suite is **red on the untouched tree at brief time** - do not assume a green
 - **A third failing file is not in scope**: one suite times out at 5s under full-suite load. Pre-existing, unrelated, and flaky - and its identity moves between runs, so name whatever is red by file and test rather than expecting a particular one. Mention it if it survives the blockers.
 - **No em-dashes anywhere** (lint-gated by the `no-em-dash gate` pre-commit hook) - use simple dashes. Comments in the repo follow this too.
 - **This brief is the contract.** Read it, not the world. Grep for line numbers; do not read the components.
-
-
-
-

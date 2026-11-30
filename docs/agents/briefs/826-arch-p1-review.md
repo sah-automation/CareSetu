@@ -49,6 +49,3 @@ Acceptance criteria (verbatim):
 - Do not close or modify the parent issue #811.
 - Every finding is either fixed or recorded as out of scope with a reason.
 - This ticket fixes defects only; it does not add features or widen the spec.
-
-
-

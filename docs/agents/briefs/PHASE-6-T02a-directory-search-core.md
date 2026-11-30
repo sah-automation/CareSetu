@@ -51,7 +51,3 @@ Acceptance criteria (from ticket):
 - The `partner_directory_index` table, its `is_active` column, and the `ix_partner_directory_index_type_active` index already exist (from #307) - query it directly; no schema work here.
 - Tests assert external behavior only (which partners appear, fallback labeling, order), not internals.
 - Blocked by #307 (directory schema) - starts once #307 closes.
-
-
-
-

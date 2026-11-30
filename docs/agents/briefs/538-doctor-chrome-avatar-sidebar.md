@@ -44,7 +44,3 @@ AC:
 - The open-cases count already exists as the AppShell Cases pill (fed by `listOpenCases`, silent-degrade) - reuse the same feed for the collapsed flyout count.
 - Mobile bottom tabs (BottomTabs config) are off-limits in this ticket; the shared chrome changes must not alter the role dashboard render asserted in `channels.test.tsx`.
 - No em-dashes anywhere (lint-gated); use simple dashes.
-
-
-
-

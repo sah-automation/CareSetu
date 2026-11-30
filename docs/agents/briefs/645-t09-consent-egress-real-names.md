@@ -66,7 +66,3 @@ The AI intake row is visibly the AI in both tables. The control that actually pr
 - **The consent version and the lineage reference stay on the card.** The name is an addition. The receipt cites lineage plus version for audit, and a patient who now sees a name still needs the machine-checkable reference behind it.
 - **"Role in words" is a separate string from the name.** "Dr A Kumar" plus "Doctor" reads better than a concatenated "Dr A Kumar (Doctor)", and in Hindi a paren reads worse. Two fields, both bilingual.
 - **The AI row must be unmistakably the AI on both tables**, not merely not-a-doctor. A patient needs to know a machine read their intake.
-
-
-
-

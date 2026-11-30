@@ -45,6 +45,3 @@ Acceptance criteria:
 - If a focused test cannot inspect the emitted response, export a pure header-builder or import the config and match the sources. Assert both presence on the five routes and absence on a protected route such as `/patient`.
 - Next may add its own `Cache-Control` for dynamic pages. Verify the final behavior and, if the framework overrides the config header, use the additive Vercel header rule for the same exact paths while preserving CSP. Do not weaken security headers to make caching work.
 - Do not add a cache policy to any dynamic or authenticated route.
-
-
-

@@ -1,6 +1,6 @@
 # Brief - 478 PHASE-8.1 fix: make born-assigned care cases discoverable to the assigned doctor
 
-**Ticket:** #478 · **Parent:** #477 · **Refreshed:** 2026-09-19
+**Ticket:** #478 ï¿½ **Parent:** #477 ï¿½ **Refreshed:** 2026-09-19
 **Reading surface:** ~10K tokens (budget 10K) - at budget
 
 ## Scope
@@ -29,8 +29,8 @@ Acceptance criteria (from ticket #478):
 9. `apps/backend/app/main.py` (~304-312) - confirms both care facades already receive `intake_facade` (no `create_app` change) (~0.1K)
 10. `tests/unit/test_care_facade_consult.py` - facade-with-fakes helpers (`_FakeResult`, `_connection`, `_engine`, `_intake_facade`, `_care_facade`) + the two list tests + get_case tests to extend (~1.5K slices)
 11. `tests/unit/test_care_facade_rx.py` - `test_get_working_prescription_rejects_unclaimed_born_case` / `test_get_approved_prescription_rejects_unclaimed_born_case` (~0.6K slices)
-12. `docs/architecture/internal-modules.md` §3.6 (`MOD-006`) - module spec + module isolation rule (facade seam is the legal cross-module sync route) (~0.9K)
-13. `docs/standards/security-phii-standards.md` §2 - data-minimization / assigned-scoping posture the new read must mirror (~0.4K)
+12. `docs/architecture/internal-modules.md` ï¿½3.6 (`MOD-006`) - module spec + module isolation rule (facade seam is the legal cross-module sync route) (~0.9K)
+13. `docs/standards/security-phii-standards.md` ï¿½2 - data-minimization / assigned-scoping posture the new read must mirror (~0.4K)
 
 ## Do NOT read
 
@@ -44,7 +44,7 @@ Acceptance criteria (from ticket #478):
 
 - Target slice (must be green): `node scripts/py.cjs -m pytest -c apps/backend/pyproject.toml tests/unit/test_care_facade_consult.py tests/unit/test_care_facade_rx.py tests/unit/test_care_routes.py -q`
 - NOTE: `npm run test:unit:backend` is NOT green on the current tree (verified 2026-09-19). 4 pre-existing failures, all unrelated to this slice:
-  - 3 (test_app_shell x2, test_seed_demo) stem from the known uncommitted `DEFAULT_APP_ENVIRONMENT -> "dev"` flip in `apps/backend/app/config.py` (plan §9 open item)
+  - 3 (test_app_shell x2, test_seed_demo) stem from the known uncommitted `DEFAULT_APP_ENVIRONMENT -> "dev"` flip in `apps/backend/app/config.py` (plan ï¿½9 open item)
   - 1 (test_contract_check::test_real_api_ts_passes_against_real_openapi: expects 7 auth endpoints, sees 9) from auth-surface drift already on the tree
 
 ## Done-verify (acceptance criteria -> commands)
@@ -63,9 +63,5 @@ Acceptance criteria (from ticket #478):
 - `list_doctor_cases` merge: two queries (claimed = `doctor_id == doctor`, unclaimed = `doctor_id IS NULL`, both `stage != Closed`), collect the unclaimed rows' `pre_summary_id`s, call the intake seam once, keep only rows resolving to this doctor, merge, order by `created_at` asc. Do NOT add a cross-schema JOIN - the merge happens in the facade (module isolation rule).
 - Tests use the facade-with-fakes seam (`_FakeResult`/`_connection`/`_engine`/`_intake_facade`/`_care_facade`) - the intake facade behind `_intake_facade` is a REAL `IntakeFacade` over a mocked engine, so the new seam's SQL is exercised through that mock connection (feed it the prepared result rows).
 - Wire one resolver everywhere (get_case, list_doctor_cases, rx reads); a non-assigned doctor is refused on every path.
-- Baseline failures above are pre-existing tree state (see plan §9 open items) - do not "fix" them in this ticket.
+- Baseline failures above are pre-existing tree state (see plan ï¿½9 open items) - do not "fix" them in this ticket.
 - Commit: single `fix(phase-8.1): make born-assigned care cases discoverable to the assigned doctor`, referencing `Closes #477`.
-
-
-
-

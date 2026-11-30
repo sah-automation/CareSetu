@@ -34,7 +34,3 @@ A successful transcribe call writes an `ai_jobs` row (`task_type` `transcribe`) 
 - Blocked by #398 and #399; the job-row cost/duration fields come from those slices
 - The `intake_ai_jobs.task_type` CHECK already admits `'transcribe'` - no schema change
 - The disclosure/event must land in the SAME transaction as the ledger dedupe (the consumer harness runs handler + ledger write transactionally); the structure leg (:426-444) is the exact shape to replicate
-
-
-
-

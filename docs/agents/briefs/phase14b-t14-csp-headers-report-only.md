@@ -46,7 +46,3 @@ None - can start immediately.
 - Do not break inline styles or scripts the framework currently needs.
 - The collector is a separate ticket.
 - Read only the named sections and grep for interfaces by name. Do not read whole files, unrelated modules, or generated files.
-
-
-
-

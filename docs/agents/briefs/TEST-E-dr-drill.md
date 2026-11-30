@@ -47,7 +47,3 @@ Acceptance criteria (verbatim):
 - Supabase free pauses after 7 days idle - connection/restore failure must produce a loud, explicit message (e.g. "Supabase database unreachable - paused?"), never a pass with zero rows checked.
 - `openssl` params must match `deploy/cron/backup.sh` exactly (`-aes-256-cbc -pbkdf2 -iter 200000`) or the decrypt in the drill will fail.
 - Restore target is a throwaway Postgres service container in the job (same pattern as `backup-smoke`), never the live DB.
-
-
-
-

@@ -49,7 +49,3 @@ Blocked by #692 child B4b (business/alerts) and B5a (health/percentiles).
 - `deeplinks` is env-gated (plan §4 gates): read the vendor URLs from the A5 Settings; when a vendor is unconfigured, return an empty/absent link. The route must never fail because a vendor is absent (mirror the Redis/Langfuse no-op pattern).
 - Reuse the gateway guard + envelope exactly (`require_operator`, `error_response`); do not add a module-level RBAC error handler.
 - Keep the alert feed PHI-free (`obs_alert_events.payload`), matching `error-handling-observability.md` §5.
-
-
-
-

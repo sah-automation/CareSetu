@@ -45,7 +45,3 @@ Acceptance criteria:
 - The alembic env.py is currently the stock sync template - the async conversion is this ticket's core.
 - Stack is locked: async SQLAlchemy 2.0 + asyncpg, no paid dependencies (`NFR-001`).
 - Repo conventions: no em-dashes (use simple dashes); markdown runs through prettier/pre-commit.
-
-
-
-

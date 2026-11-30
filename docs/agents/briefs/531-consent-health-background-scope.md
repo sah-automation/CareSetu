@@ -51,7 +51,3 @@ AC:
 - Existing rows must survive: the migration is additive (extend the `IN (...)` list), never a rewrite of stored values; `full_record` subsumption keeps old grants valid.
 - No glossary/ADR work here: #530 owns the `health_background` vocabulary and the batch ADRs; run only after its terms are registered so the scope name is settled.
 - No em-dashes anywhere (lint-gated); use simple dashes.
-
-
-
-

@@ -44,7 +44,3 @@ Add an operator read API for the active dataset, run progress, judge scores, agr
 - Read-only.
 - State synthetic-only in the response.
 - Read only the named sections and grep for interfaces by name. Do not read whole files, unrelated modules, or generated files.
-
-
-
-

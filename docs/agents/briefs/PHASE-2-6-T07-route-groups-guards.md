@@ -38,7 +38,3 @@ Recorded green on 2026-08-22: lint, typecheck, frontend units 72 tests. E2E requ
 - Return-url preservation must survive the patient OTP wizard flow end-to-end - assert it in the updated auth-loop spec.
 - Staff login does not exist until ticket 10; the middleware's staff-group entry target should already point at `/staff/login` (404 until then is acceptable only if CI stays green - coordinate: land this before ticket 10 starts).
 - Public carve-outs needed soon: `/staff/register` becomes public in ticket 11 - leave the matcher table easy to extend.
-
-
-
-

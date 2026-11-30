@@ -47,7 +47,3 @@ Acceptance criteria:
 - The idempotency store mirrors `RateLimitMiddleware`'s in-process discipline: monotonic-clock TTL per key, bounded dict with prune-then-evict under a key spray (see `_MAX_TRACKED_BUCKETS`).
 - Process restart degrades to at-most-once - an accepted, documented trade-off for this phase; call it out in the store module docstring.
 - No-key requests must behave exactly as today (pass-through to the facade, no store write).
-
-
-
-

@@ -41,7 +41,3 @@ Acceptance criteria (verbatim from ticket):
 - `postLoginTarget` sanitizes the target, then checks territory; partner state is checked BEFORE the return target - keep that order, it is the AC's guarantee.
 - Direct-hit tests build a `NextRequest` directly (see `proxy.test.ts`); the proxy is `src/proxy.ts` (there is no `middleware.ts`).
 - The already-signed-in `/staff/login` routing effect already passes `returnTarget`; the fresh-login path gains it here on top of T09a's `partnerState`.
-
-
-
-

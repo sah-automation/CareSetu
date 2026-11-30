@@ -48,6 +48,3 @@ Acceptance criteria:
 - On success, persist the rotated access and refresh tokens in every location the current code writes.
 - Do not log tokens, phone numbers, patient identifiers, or response bodies.
 - Tests must use fake timers so the delays are deterministic. Keep the existing tests' intent, updating only the retry count and timing expectations.
-
-
-

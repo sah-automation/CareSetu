@@ -42,7 +42,3 @@ AC:
 - Mobile behavior (the workspace's tab/navigation on phones) is preserved.
 - Coordinate the chip treatment with #545/#547 so the doctor console reads as one design language.
 - No em-dashes anywhere (lint-gated); use simple dashes.
-
-
-
-

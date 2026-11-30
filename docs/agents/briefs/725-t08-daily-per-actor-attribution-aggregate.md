@@ -48,7 +48,3 @@ Derive a daily per-actor aggregate from the per-job spend rows, recomputed rathe
 - The run ledger is the existing idempotency key for "this date has been rolled". A recompute-in-full must still be reachable - decide how a rerun-for-a-date is expressed and keep it consistent with the existing backfill path.
 - The per-unit metrics criterion is a _negative_ requirement: they must not appear as columns. This is the ticket where that is easiest to violate by reflex.
 - Downstream: #731 and #732 read this table, #733 computes the cost outlier from it, #738 shows it. Column names decided here are a contract for all four.
-
-
-
-

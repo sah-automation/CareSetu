@@ -44,7 +44,3 @@ For a brand-new doctor with no open cases and an empty review queue, the dashboa
 - **Absence is the interesting case.** The checklist appears only for a doctor with no open cases and an empty review queue; a doctor with either must not see it. Assert both directions.
 - **Steps mirror the profile-completeness hints.** Reuse the same "done" notions the profile-status card uses (verified, fee, about, clinic name) so the two surfaces agree on what "complete" means, but keep the links pointing at where the doctor completes each step.
 - **No em-dashes anywhere** (lint-gated) - use simple dashes.
-
-
-
-

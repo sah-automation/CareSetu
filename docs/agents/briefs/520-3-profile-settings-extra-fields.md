@@ -45,7 +45,3 @@ Acceptance criteria:
 - #522 must be merged first: its page, save plumbing, and test patterns are the base this slice extends.
 - The page's save path is gated on complete basics by the shared gate - this ticket only slots new fields into the existing draft/save flow.
 - Avoid em-dashes and non-ascii punctuation in copy (git hook `no-em-dash gate`).
-
-
-
-

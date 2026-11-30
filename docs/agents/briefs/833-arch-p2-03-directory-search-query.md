@@ -48,6 +48,3 @@ Acceptance criteria:
 - Keep the local loading skeleton, error banner, retry button, empty state, and fallback banner. `retryNonce` can become a `refetch` call or be removed if the query's retry covers the same affordance.
 - The doctor, lab, and chemist preset routes and the patient find route all use the same component. Do not fork the query logic per route.
 - Concurrent reads of the same key must dedupe through the shared client.
-
-
-

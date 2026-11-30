@@ -46,7 +46,3 @@ Acceptance criteria (from #342):
 - Keep the route-level pre-check unchanged - it is the fast path for the common case; the in-transaction re-check is the atomic safety net.
 - Follow the existing mocking patterns: `test_iam_session.py` uses real facades with a NullPool unreachable engine; `test_iam_session_route.py` stubs facades into `app.state`.
 - Parent for all review-fix briefs is #339. Concept drawn from review finding F4.
-
-
-
-

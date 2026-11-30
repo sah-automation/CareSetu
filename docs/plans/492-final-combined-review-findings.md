@@ -76,7 +76,3 @@ The single backend failure (`test_contract_check.py::test_real_api_ts_passes_aga
 | `npm run migration-check`    | single head `ca8d2419f2b6`, no cross-schema FK |
 
 No regressions introduced: the only behavioral deltas are the two bug fixes above; all other changed lines are fake-connection result slots (the added doctor-input query) and fixture field defaults.
-
-
-
-

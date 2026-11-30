@@ -47,7 +47,3 @@ Prettify the pricing block without rebuilding it: the raw textarea stays the edi
 - The USD preview math and validation rules must not change by a single line of logic.
 - Helper chips reuse the badge idiom, not new components.
 - Link the brief from ticket #932 and apply `ready-for-agent` once done.
-
-
-
-

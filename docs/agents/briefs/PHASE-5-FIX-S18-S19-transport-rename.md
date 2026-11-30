@@ -44,7 +44,3 @@ Acceptance criteria (from #270):
 - S19's rename: `mock_backoff_delay` is used by the REAL provider channel retry loops (`whatsapp.py:110`, `sms.py:110`), so "mock" is a misnomer. Pick a neutral name (`backoff_delay` or `exponential_backoff_delay`) and update both providers + tests. Keep the same signature/logic (`base_seconds`, `jitter_fraction`, 1-based attempt) to avoid behavior change.
 - S18's fix: give `CircuitBreaker` a public accessor (e.g. `integration_name` property) and have `CircuitBreakerChannel.send` call it instead of `self._breaker._integration`. Note the channel constructs the message at 180/187; if the breaker has NO `_integration` attribute, that's a latent bug the accessor also surfaces - fix it consistently.
 - This touches `transport.py` which #258 (S4) also edits (it centralizes the provider pipeline there). Coordinate: if #258 hasn't landed, the rename/accessor changes are small and orthogonal - but both tickets must not conflict on the same lines. Prefer landing the rename + accessor FIRST (it's tiny), then #258's dedup, OR have #258 do the rename as part of its dedup. Cross-ticket note in the commit.
-
-
-
-

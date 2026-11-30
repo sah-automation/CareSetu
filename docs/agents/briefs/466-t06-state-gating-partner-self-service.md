@@ -1,6 +1,6 @@
 # Brief - 466 F014-T06 Backend: state-based gating on partner self-service (MOD-002)
 
-**Ticket:** #466 · **Parent:** #460 · **Refreshed:** 2026-09-17
+**Ticket:** #466 ï¿½ **Parent:** #460 ï¿½ **Refreshed:** 2026-09-17
 **Reading surface:** ~8K tokens (budget 10K) - within budget
 
 ## Scope
@@ -52,7 +52,3 @@ Acceptance criteria (verbatim from ticket):
 - Credential submission currently has no suspension gate; add the refusal without disturbing the Step-1 prefilter, the re-submission round logic, or the `MAX_RE_SUBMISSIONS` throttle.
 - Read the module-isolation rule: the partner route reaches iam only through the `partner_role_status`/`resolve_partner` facade seams; the lint gate enforces no cross-schema SQL/imports.
 - The reachable paths must NOT regress the existing `PARTNER_NOT_REJECTED` (rejection-reason/appeal) or `APPEAL_ALREADY_USED` safeguards - the AC keeps those unchanged.
-
-
-
-

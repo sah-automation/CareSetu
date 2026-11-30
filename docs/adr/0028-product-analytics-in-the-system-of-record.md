@@ -84,7 +84,3 @@ Actor keys are pseudonymous, and no clinical content rides the ledger. This is t
 - The product event ledger grows with real usage, in the one database the platform already operates. It is PHI-free, but it is patient-shaped data, so it stays inside the `observability` schema and behind the operator-only reads.
 - The retention cohort figures are only as good as the per-actor daily aggregate's completeness. A missing event silently lowers a cohort, which is why the step registry is the single list every effect is driven from.
 - The vendor comparison stays honest: if CareSetu ever needs a funnel builder, session replay or experimentation, that is a new decision with a new cost line, and it would have to amend `NFR-001` and the no-paid-observability constraint first - exactly like `ADR-0031`.
-
-
-
-

@@ -43,7 +43,3 @@ Acceptance criteria (from #259):
 - The consumer unit tests patch `modules.<mod>.adapters._delivery_engine` - after the move they must patch the shared location. Plan this so no external API (console/frontend) is touched.
 - Do NOT register any duplicate payload model in the shared harness - model registration stays in each consumer's `register_handlers` (module isolation).
 - Related #258 (S4) edits the same notify adapters + transport.py - coordinate read/edit to avoid conflicts, or do the transport-level dedup after this harness move lands.
-
-
-
-

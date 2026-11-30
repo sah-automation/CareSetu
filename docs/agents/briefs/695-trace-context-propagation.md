@@ -55,7 +55,3 @@ Acceptance criteria (verbatim):
 - **W3C format.** A valid `traceparent` is `00-<32 hex trace-id>-<16 hex parent-id>-<01>`; the existing `resolve_trace_id` output is a 32-hex value suitable as the trace-id segment. Validate/guard it like the existing `_is_safe_trace_id` helper so a malformed id never enters the seam.
 - **Single-head gate.** New migration revision links to the current head (`v8_18`-era); `npm run migration-check` must stay green (linear history, no cross-schema FK).
 - **No em-dashes anywhere** (lint-gated) - use simple dashes.
-
-
-
-

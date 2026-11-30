@@ -176,7 +176,3 @@ Criterion by criterion. **Write the regression test first and see it fail agains
 - **No em-dashes anywhere** in code, comments, or the commit message - the `no-em-dash gate` pre-commit hook enforces it and the codebase follows the rule in its own prose. Use simple dashes.
 - **Leave #566 and #537 exactly as they are.** #577 supersedes two of #566's unchecked acceptance criteria _by reference, not by amendment_, and removes the duration #537 specified. Do not close or edit either issue.
 - **This brief is the contract.** Read it, not the world. Do not read the component's stylesheet, the wizard, the dictionary, or the 1917-line suite whole.
-
-
-
-

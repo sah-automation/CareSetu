@@ -53,7 +53,3 @@ Extend the OpenTelemetry work to the async path and to metrics: instrument the o
 - Cache counters must be pure side-effects next to the existing `try/except` blocks - zero behaviour change, fail-silent on counter errors, and no-op on the `client is None` path.
 - Dispatcher/worker spans must be children of the propagated request context (A2), which is the whole point of the async-path tracing; a detached root span is a miss.
 - A3a is not yet in the tree - if `observability/` no longer exposes the expected setup/meter interface, re-grep the symbol and refresh this brief rather than widening the read-list.
-
-
-
-

@@ -45,7 +45,3 @@ Acceptance criteria:
 - Follow the existing re-export pattern: `from modules.iam.domain.exceptions import InvalidAccessTokenError as InvalidAccessTokenError` in `facade.py`
 - The boundary checker (`scripts/check_module_boundaries.py`) does not scan `app/`, so this leak is not caught by CI - the grep in done-verify is the manual check
 - ADR-0003 and coding-standards section 2 define the isolation rule: `facade.py` is the sole legal cross-module import target
-
-
-
-

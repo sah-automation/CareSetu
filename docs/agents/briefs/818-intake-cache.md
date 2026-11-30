@@ -46,6 +46,3 @@ Acceptance criteria (verbatim):
 - Cover the patient intake detail and patient pre-summary reads only. The doctor review queue is explicitly out of scope.
 - Invalidate on submission, status changes, pre-summary creation, patient edits, and doctor review finalisation.
 - Do not log transcripts, pre-summary text, or patient identifiers.
-
-
-

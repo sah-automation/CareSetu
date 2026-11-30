@@ -1,6 +1,6 @@
 # Brief - 443 BE: patient pick-a-doctor + consent write
 
-**Ticket:** #443 · **Parent:** #438 · **Refreshed:** 2026-09-16
+**Ticket:** #443 ï¿½ **Parent:** #438 ï¿½ **Refreshed:** 2026-09-16
 **Reading surface:** ~2.8K tokens (budget 10K) - within budget
 
 ## Scope
@@ -39,7 +39,3 @@ AC:
 
 - This is the assignment seam blockers #447/#448 depend on; keep the assignment write idempotent/replay-safe per the app-shell idempotency contract if a client may retry.
 - Consent is recorded in the same transaction as the pick - check the existing grant lineage/version mechanics (`grant_consent`) rather than inventing a parallel consent path.
-
-
-
-

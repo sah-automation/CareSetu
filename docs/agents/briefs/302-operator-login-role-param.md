@@ -49,7 +49,3 @@ Today the form switches to operator (phone + TOTP) mode the moment any character
 - The `role` prop replaces the phone-presence heuristic in BOTH the form's render branch and `validateStaffLogin` - keep them consistent or mode rendering and validation will disagree.
 - The page already wraps `useSearchParams` in a `Suspense` boundary, so reading `role` there is safe.
 - On the operator redirect (#303) this param will be supplied by the proxy as `/staff/login?role=operator`; the `return` param must be preserved and forwarded as today.
-
-
-
-

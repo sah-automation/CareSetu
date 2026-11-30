@@ -53,7 +53,3 @@ Acceptance criteria (from #275):
 - Apply masking at BOTH the raise site (so the exception itself is clean) and, defensively, where the message is surfaced, so no future caller of these exceptions can leak a full number. Follow security-phii-standards: the distinguishing cause (identity id) is sufficient server-side.
 - The identity id is the safer thing to surface in the envelope message than a phone - consider including `identity_id` instead of the raw phone.
 - Parent for all Phase-5 review-fix briefs is #243. Finding drawn from the code-review S1.
-
-
-
-

@@ -1,6 +1,6 @@
 # Brief - FIX-9 Deduplicate cache invalidation methods in ConsentFacade
 
-**Ticket:** #229 · **Parent:** #209 · **Refreshed:** 2026-08-25
+**Ticket:** #229 ï¿½ **Parent:** #209 ï¿½ **Refreshed:** 2026-08-25
 **Reading surface:** ~2K tokens (budget 10K) - within budget
 
 ## Scope
@@ -45,7 +45,3 @@
 - They both call `invalidate_cached_decision(patient_id, counterparty_type, counterparty_id, record_scope)`
 - The callers are in the grant and revoke methods - find them with grep
 - Rename to `_invalidate_cache` and update both call sites
-
-
-
-

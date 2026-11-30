@@ -48,7 +48,3 @@ Acceptance criteria (from ticket):
 - Practice geo coordinates are already NOT NULL on `partner_profiles` - the directory index can read them directly; no backfill of geo needed.
 - The directory index is a read-side cache of `[Active]` partners; the `is_active` flag is derived from partner status (de-index on activation loss). ADR-0012 confirms one entry per partner_id.
 - Test infrastructure: integration tests use live Postgres + `alembic upgrade head` then `downgrade base`; keep migrations reversible.
-
-
-
-

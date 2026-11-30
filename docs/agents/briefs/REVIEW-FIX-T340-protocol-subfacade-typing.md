@@ -56,7 +56,3 @@ Acceptance criteria (from #340):
 - The coordinator (`facade.py`) already passes module-level references that satisfy these protocols implicitly via duck typing; no code change expected there.
 - Define both protocols in `shared.py` next to where the dependencies are imported in `facade.py`, so the coordinator stays unchanged.
 - Parent for all review-fix briefs is #339. Concept drawn from review finding F1/F2.
-
-
-
-

@@ -46,7 +46,3 @@ Acceptance criteria:
 - Do not re-score from raw transcripts; the table aggregates `phase0/runs/*.json`. If a provider has no run yet, that cell is explicit "no data", not a guess.
 - Per-intake cost restates the per-call ceilings: Gemini may be 1 call/intake (multimodal finding), Whisper/NIM 2 calls - keep the table's cost column per-intake per the spec.
 - Throwaway PHASE-0 code: emit the table as part of the harness tooling, no production wiring.
-
-
-
-

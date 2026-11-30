@@ -47,6 +47,3 @@ Acceptance criteria:
 - Keep `handleRefresh` as a query refetch. Keep the local error banner and retry callback.
 - Status rows and pre-summary links must come from query data. Do not fetch the same data again in a render body.
 - Do not migrate the pre-summary page or the composer here. Ticket #842 wires their mutations.
-
-
-

@@ -41,7 +41,3 @@ For this ticket: `npm run lint`, `npm run typecheck`, `npm run test:unit:backend
 - No cross-schema imports/SQL/FKs ever; only legal seams are facade calls + outbox events (boundary checker enforces).
 - The access-history ledger records EVERY read attempt here (owner reads included) - it feeds FEAT-003 trust view in Phase 4.
 - Worker composition root mirrors `register_handlers` against `MODULE_SCHEMAS` order at import time - keep the mirror exact when health gains real handlers.
-
-
-
-

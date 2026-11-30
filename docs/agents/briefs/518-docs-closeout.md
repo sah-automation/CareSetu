@@ -42,7 +42,3 @@ Acceptance criteria (from the ticket):
 - The `prescription.issued` registry note belongs with the other payload-note blockquotes directly under the event table; document `items` (array of `{name, dose, frequency, duration}`, nullable except `name`), `attributed_doctor_name` (`str | None`), and note `chemist_name` is reserved for Phase 10 `order.delivered` (MOD-008), render-if-present.
 - PROTO-3.1's three open review questions are to be resolved **against the live implementation** (that is what the spec's D6 calls for): two-zone desktop vs single column, the snapshot tile set/counts (must be payload-derived), and lab flag phrasing / settlement label. Record the resolutions the shipped implementation embodies; where the code is decisive, cite it; do not leave the questions unaddressed in the finalize.
 - This ticket must contain zero code, schema, or migration edits - the ADR and registry note are prose; `prototype/PLAN.md` is a gitignored disposable artifact (never committed) yet still updated per AGENTS.md prototype rules.
-
-
-
-

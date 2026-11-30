@@ -87,7 +87,3 @@ Review the whole Batch 2 change set on both axes, Standards and Spec, using the 
 - Use the code-review skill, not ad hoc review.
 - Fix findings before declaring done.
 - Read only the named sections and grep for interfaces by name. Do not read whole files, unrelated modules, or generated files.
-
-
-
-

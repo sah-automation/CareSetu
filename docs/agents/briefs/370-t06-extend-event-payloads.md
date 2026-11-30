@@ -47,7 +47,3 @@ Acceptance criteria (from ticket):
 - The `reason` on intake.retry_requested is descriptive (e.g. "unusable_audio") alongside the existing record_attempt - keep record_attempt.
 - duration_s is optional (`float | None`) - voice reports it, text mode is None.
 - Register the extended payload shapes in the §4.2 registry per the cross-reference rule.
-
-
-
-

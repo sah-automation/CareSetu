@@ -40,7 +40,3 @@ Replace the Phase 4 `Soon` placeholder on `/patient/record` (the `placeholder-ac
 - The `scope` field shows what record area was accessed (e.g., `"consultations"`, `"prescriptions"`, `"full_record"`).
 - Keep the existing `data-testid="placeholder-access"` removal -- replace the entire placeholder block with the real data section.
 - The page already has a loading/error pattern -- follow it for the access history fetch. You can run both fetches (record + access history) in parallel with `Promise.all`.
-
-
-
-

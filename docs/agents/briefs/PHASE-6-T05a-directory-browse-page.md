@@ -48,7 +48,3 @@ Acceptance criteria (from ticket):
 - Only `[Active]` partners with valid credentials render; the verified badge on the card must match the backend tick (card is not shown when the tick is false).
 - i18n landing note (2026-09-05): the `directory.*` dictionary block (EN + HI) landed with this ticket because the bilingual browse surface is load-bearing (REQ-006 parity test fails otherwise). T05b's i18n item then reduces to any preset-variant copy still missing + homepage featured wiring - check `heading.{doctor,lab,chemist}`, `distanceKm`, `resultsCount` are already present.
 - Blocked by #313 (search core) - the endpoint contract is `GET /v1/directory/search` from blueprint gap G2.
-
-
-
-

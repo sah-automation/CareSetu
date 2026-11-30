@@ -1,6 +1,6 @@
 # Brief - 480 Consent-at-pick dual grants
 
-**Ticket:** #480 · **Parent:** #479 · **Refreshed:** 2026-09-19
+**Ticket:** #480 ï¿½ **Parent:** #479 ï¿½ **Refreshed:** 2026-09-19
 **Reading surface:** ~4.5K tokens (budget 10K) - within budget
 
 ## Scope
@@ -42,7 +42,3 @@ AC:
 
 - pick-doctor already counts toward rate limiting; the second grant is in the same single write, so no new rate-limit surface (#479 D-B).
 - The `prescriptions` scope is what the AI-draft consent-gated read (ticket #487) needs to pass - this lands before/with it.
-
-
-
-

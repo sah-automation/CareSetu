@@ -1,6 +1,6 @@
 # Brief - 465 F014-T05 Backend: partner session renewal in every pre-activation state (refresh fix)
 
-**Ticket:** #465 · **Parent:** #460 · **Refreshed:** 2026-09-17
+**Ticket:** #465 ï¿½ **Parent:** #460 ï¿½ **Refreshed:** 2026-09-17
 **Reading surface:** ~6.5K tokens (budget 10K) - within budget
 
 ## Scope
@@ -44,7 +44,3 @@ Acceptance criteria (verbatim from ticket):
 - iam never reads partner schema: the partner-profile re-check rides the same `verify_partner_exists` callback the mint uses, executed on iam's lock-held connection.
 - No schema change, no new events (migration-check not affected, but run it anyway as part of the gate).
 - Sequence hard after #464 in the same files; coordinate branches so the router/facade slices do not overlap when both tickets' tests run.
-
-
-
-

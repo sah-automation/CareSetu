@@ -63,7 +63,3 @@ Confirmed green on the untouched tree at brief time: together with the photo-car
 - **Degrade, never break.** A network blip must land on the initial, not on a broken image. Do not surface a failure notice on a chrome avatar.
 - **A ref change must invalidate.** The context's `syncPhotoRef` is the only thing that moves the ref; the cache key follows it, so a replace or clear is automatically a new key. Verify there is no path that leaves a stale object URL alive.
 - **ADR-0020 D2 still holds** - resolved source in hand, still streamed through the backend, still never publicly addressable.
-
-
-
-

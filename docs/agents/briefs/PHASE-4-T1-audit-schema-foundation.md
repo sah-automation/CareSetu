@@ -42,7 +42,3 @@ For this ticket: `npm run test:unit:backend`, `npm run migration-check`.
 - `health.record_access_history` columns: `id UUID PK`, `record_id UUID NOT NULL`, `actor_id UUID NOT NULL`, `actor_type TEXT`, `scope TEXT`, `accessed_at TIMESTAMPTZ`, `denied BOOLEAN DEFAULT FALSE`, `denial_reason TEXT`.
 - The trigger function catches UPDATE/DELETE as defense in depth (REVOKE is the primary guard). Trigger inserts into `tamper_attempts` with the operation details.
 - No cross-schema imports/SQL/FKs ever; only legal seams are facade calls + outbox events.
-
-
-
-

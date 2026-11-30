@@ -48,7 +48,3 @@ Acceptance criteria:
 - The success path must stay byte-for-byte: do NOT book a transcribe job on success; happy voice intake still ends with one `structure` job.
 - Pre-call structural skip (voice with no media ref / empty object key) stays a logged skip with no ai_job row.
 - The media store price of this ticket: `read` + `_decrypt` in the pipeline, mirroring how `get_intake_media` classifies missing/tampered/storage-outage failures.
-
-
-
-

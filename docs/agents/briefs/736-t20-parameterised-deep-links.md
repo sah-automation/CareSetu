@@ -50,7 +50,3 @@ Turn three bare base URLs into links that land on the answer: a Grafana dashboar
 - Absent vendor means absent from the _response_, not a null field the client must interpret. Decide once and apply it to every vendor; the existing all-absent case already answers successfully.
 - #748 creates the Grafana dashboards this ticket links to. Agree on the dashboard identifier scheme now (a stable slug the provisioning file also uses) or the links will point at nothing.
 - The trace identifier in a link must be the platform's stored one. Reconstructing a trace id client-side produces links that land on an empty trace.
-
-
-
-

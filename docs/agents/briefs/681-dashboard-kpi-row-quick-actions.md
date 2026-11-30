@@ -47,7 +47,3 @@ A row of workload KPI tiles and a quick-actions row on the dashboard. Tiles: ope
 - **Counts must agree with their sections.** Open cases come from the enriched feed (#676), awaiting-review from the review queue, fee from the shared profile read (#678). Do not introduce a separate count source that can disagree.
 - **Each tile is a link** to the page it summarises (user story 7).
 - **No em-dashes anywhere** in code/comments, but the em-dash glyph is the intended degraded value for the patients tile - follow the spec and existing dash conventions in copy; keep the rest free of em-dashes (lint-gated).
-
-
-
-

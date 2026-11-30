@@ -51,7 +51,3 @@ The dashboard opens with a personal, time-based greeting using the doctor's own 
 - **Honorific stripping is deliberate.** `practice_name` is the doctor's own name; strip "Dr."/"Dr" and similar honorifics for the first-name form. While the profile is still loading, render a name-free greeting - never a blank line or a skeleton heading.
 - **Completeness hints are additive guidance**, not errors: unverified, no fee, no about text, no clinic name each get a hint and the card links to `/doctor/profile`.
 - **No em-dashes anywhere** (lint-gated) - use simple dashes.
-
-
-
-

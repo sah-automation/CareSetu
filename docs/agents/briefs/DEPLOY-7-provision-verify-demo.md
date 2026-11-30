@@ -41,7 +41,3 @@ Acceptance criteria (verbatim):
 - Render's start command ALSO runs migrations on every boot (belt-and-suspenders on top of the workflow's migrate step) - a fresh DB is migrated by the first push.
 - The worker/outbox dispatcher and MinIO/Gemini/backup-cron are deliberately NOT deployed (plan §2.3) - do not add them.
 - Confirmation of success = the §6.3 demo flow, not just green CI.
-
-
-
-

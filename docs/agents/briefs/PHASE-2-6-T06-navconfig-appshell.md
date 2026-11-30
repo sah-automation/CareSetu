@@ -41,7 +41,3 @@ Recorded green on 2026-08-22: lint, typecheck, frontend units 8 files / 72 tests
 - The current sidebar is NOT an intentional icon rail - it is a full sidebar collapsing to a 64px strip via `matchMedia("(max-width: 1023px)")`, and manual expand still works over phone viewports. Retire all of it; responsiveness must be pure CSS.
 - Collapse preference persists per role (localStorage key namespaced by role) - spec decision 6.
 - Bottom-tab count cap = 5 including Start Visit accent center slot.
-
-
-
-

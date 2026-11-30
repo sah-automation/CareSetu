@@ -142,7 +142,3 @@ Criterion by criterion:
 - **Do not touch `doneScreen.module.css` or the countdown constant.** #579 is in the partner file in parallel, and #581 deletes the timer for both flows.
 - **No em-dashes anywhere** in code, comments, or the commit message - the `no-em-dash gate` pre-commit hook enforces it and the codebase follows the rule in its own prose. Use simple dashes.
 - **This brief is the contract.** Read it, not the world. Do not read the partner form, the shared atoms, the stylesheet, or the 924-line suite whole.
-
-
-
-

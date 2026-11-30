@@ -48,7 +48,3 @@ Acceptance criteria (from ticket):
 - The `RECORD_UNUSABLE` transition itself is already defined in the state machine (was implemented during Phase 7) - this ticket wires it to be reachable. Reuse `transition(current, RECORD_UNUSABLE)` rather than bypassing it.
 - At cap, the state machine already yields `READY_FOR_REVIEW` with `forced_text=True`; the pipeline must mirror exactly what the state machine returns.
 - Partial must NOT trigger the ladder - it logs a warning and continues to structuring.
-
-
-
-

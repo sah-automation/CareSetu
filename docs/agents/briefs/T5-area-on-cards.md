@@ -47,7 +47,3 @@ Acceptance criteria (from #327):
 - Update the STALE comments that encode the old guard: `search.ts` DirectoryEntry says "area is not part of the search projection ... never invented here" and `DirectoryCard.tsx` says "never an area string the search projection does not carry" - both must be rewritten to match the new projection.
 - Card meta joins only non-null values (same `filter(Boolean).join(" · ")` language as `DoctorCard`); on a null `area` the card renders no area copy at all.
 - Keep the defensive `if (!entry.verified) return null` in `DirectoryCard` - only the featured mapping's dead `.filter` is dropped.
-
-
-
-

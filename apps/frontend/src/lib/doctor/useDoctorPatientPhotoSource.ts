@@ -32,9 +32,9 @@ async function resolve(
   try {
     return await read(patientId);
   } catch (error) {
-    if (
-      !(error instanceof ApiError && EXPECTED_FALLBACK_CODES.has(error.code))
-    ) {
+    if (!(
+      error instanceof ApiError && EXPECTED_FALLBACK_CODES.has(error.code)
+    )) {
       console.warn(
         "[doctor-patient-photo] gated read failed; using initials",
         error instanceof ApiError ? { trace_id: error.traceId } : undefined,

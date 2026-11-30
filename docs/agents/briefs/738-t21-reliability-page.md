@@ -49,7 +49,3 @@ Give the operator a Reliability lens page: the degraded-provider board, the live
 - "Recent activity", not "concurrency", in the panel title and in any copy that describes it. The link out to the tracing backend's gauge is the honest completion of that panel.
 - Deep links per panel come from #736's widened response. An unconfigured vendor renders as absent - the existing behaviour, which this page must not regress into a visible placeholder.
 - Use the shared stub-fetch helper #737 created. If you find yourself redeclaring `stubFetch` or `jsonResponse` locally, that helper did not land properly.
-
-
-
-

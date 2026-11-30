@@ -33,7 +33,3 @@ Resolution must produce: palette (with token names mappable to Tailwind config),
 - Audience: Tier-3/4 city patients with moderate digital literacy plus professional doctors/partners - trustworthy and warm, not corporate-sterile, not consumer-playful.
 - Devanagari rendering is non-negotiable (`REQ-006`) - font picks must be verified for Hindi glyph quality and weight range.
 - Page budget (`NFR-003`) constrains webfont payload - prefer system-font stacks or single-family variable fonts.
-
-
-
-

@@ -39,7 +39,3 @@ For this ticket: `npm run test:unit:backend`.
 - Cross-patient rejection: if `patient_id != current_user.patient_id`, return 403.
 - Empty history returns empty list, not an error.
 - Pydantic models: `AccessHistoryEntry` (actor_id, actor_type, scope, accessed_at, denied, denial_reason), `AccessHistoryView` (entries list).
-
-
-
-

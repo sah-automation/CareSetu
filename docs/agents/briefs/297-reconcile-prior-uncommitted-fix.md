@@ -47,7 +47,3 @@ Revert the hazardous `DEFAULT_APP_ENVIRONMENT` change, split out the orthogonal 
 - The mobile-required change is internally consistent and low-risk, but it's a product-behavior change, not a bug fix. Recommend committing it separately before or after the 409 fix.
 - The wizard ordering edit must be discarded entirely - #298 will apply the correct sequence with `issuePartnerSession`.
 - Commit only this ticket's files; leave the backend/frontend changes for #298.
-
-
-
-

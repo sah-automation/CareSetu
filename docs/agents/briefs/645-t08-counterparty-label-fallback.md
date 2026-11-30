@@ -54,7 +54,3 @@ The AI intake pseudo-counterparty is the trap. It is recorded under the doctor c
 - **The initials helper stays as it is.** It already takes whatever label string it is handed. Do not fork it and do not give it a second source of truth - the spec's point is that the chain produces one label and everything downstream reads that.
 - **Two more consumers exist and are deliberately untouched.** The patient profile consent panel and the action-required card both call these helpers. They will benefit from the chain for free - that is a consequence, not a change to make in this ticket.
 - **Bilingual parity is enforced, not requested.** The dictionary is typed as a record over both languages, so adding a key to English and forgetting Hindi is a compile error. The runtime parity test is the belt to that braces.
-
-
-
-

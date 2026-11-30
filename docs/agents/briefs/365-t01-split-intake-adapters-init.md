@@ -46,7 +46,3 @@ Acceptance criteria (from ticket):
 - Pure extraction - do not fix behavioral bugs or refactor logic while moving it; that belongs to their own tickets.
 - T03 (#367), T05 (#369), T06 (#370) all block on this ticket and will edit the extracted `pipeline.py` / thin `__init__.py`, so keep the split names and placement predictable: pipeline functions in `pipeline.py`, handler registration + constants in `__init__.py`.
 - Keep `register_handlers`, `_on_intake_captured`, `_on_intake_retry_requested` and the pipeline constants (`MOCK_AI_MODEL`, `DEFAULT_EGRESS_*`, `AI_EGRESS_*`) where the pipeline imports don't create a cycle.
-
-
-
-

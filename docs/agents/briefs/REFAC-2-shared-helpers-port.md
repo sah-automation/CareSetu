@@ -59,7 +59,3 @@ Total: ~5.3K tokens
 - The `OtpSender` port is `Callable[[str, str], Awaitable[None]]` - takes `(phone_e164, otp)` and returns nothing. The coordinator wires `self.delivery_queue.enqueue` behind this port. The `SmsDeliveryQueue` and `SmsSendRequest`/`SmsTemplateParams` stay as imports in `facade.py` - they are coordinator-internal.
 - `_emit_delivery_failed` stays on the coordinator as a method. It writes to the outbox, which the coordinator owns.
 - After this ticket, `facade.py` still contains all the identity and OTP logic. Only the shared helpers and the port are extracted. The actual sub-facade extraction happens in REFAC-3 and REFAC-4.
-
-
-
-

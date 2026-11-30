@@ -44,7 +44,3 @@ The three observability round-trip integration tests each carry their own module
 - If a named interface no longer resolves, re-grep by name (`migrated_schema`, `clean_tables`, `_TRUNCATE`) and refresh this brief rather than guessing.
 - Keep the per-file table-set differences expressible: the three files truncate different tables today. Either widen the shared helper to take a table list, or make the shared fixture truncate the union and let each file narrow it. Do not silently drop a table from any file's cleanup - that turns a green suite into a flaky one.
 - This brief is the shared fixture's first consumer test surface: Batch 3 tickets #723, #726 and #739 all extend it.
-
-
-
-

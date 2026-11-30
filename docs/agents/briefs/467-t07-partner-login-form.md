@@ -1,6 +1,6 @@
 # Brief - 467 F014-T07 Frontend: partner login form (phone + OTP)
 
-**Ticket:** #467 · **Parent:** #460 · **Refreshed:** 2026-09-17
+**Ticket:** #467 ï¿½ **Parent:** #460 ï¿½ **Refreshed:** 2026-09-17
 **Reading surface:** ~9K tokens (budget 10K) - within budget
 
 ## Scope
@@ -45,7 +45,3 @@ Acceptance criteria (verbatim from ticket):
 - Save path is the existing one: after a successful partner session, `saveSession(session, phone)` writes both tokens + the `caresetu_authed=1` hint cookie (SameSite=Lax, 30-day, Secure on https - ADR-0005 amendment), then `postLoginTarget({ surface: "staff", roles: ["partner"], partnerState })` routes by state (#469 drives state).
 - The dictionary block for the patient wizard is named `auth` (not `patientAuth`); the staff block is `staffAuth`. New copy goes in both `en` and `hi`; the parity test walks both trees and fails on any divergence.
 - Do NOT remove or rename the existing `staffAuth.login.phase5Notice` in a way that breaks other consumers until the replacement copy is live; the AC removes the notice from the partner UI, which may leave the key unused but present (check `tsc`/vitest for dangling references).
-
-
-
-

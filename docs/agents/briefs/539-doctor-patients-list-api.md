@@ -50,7 +50,3 @@ AC:
 - Access-log every list read; the discipline to copy is `_log_access` style from the health consented read (row + outbox envelope), adapted to the doctor console seam.
 - Past = patients with closed cases only AND no live grant; a patient with both an open case and a grant is Current.
 - No em-dashes anywhere (lint-gated); use simple dashes.
-
-
-
-

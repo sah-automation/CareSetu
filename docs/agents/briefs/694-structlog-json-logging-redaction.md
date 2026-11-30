@@ -53,7 +53,3 @@ Acceptance criteria (verbatim):
 - **Boot must never raise.** Wrap configuration in a try/except that logs a warning and falls back to the stdlib default - a logging failure must not take the app or worker down (mirror the Redis no-op discipline).
 - **Downstream:** A2 (#695) relies on this to make the propagated worker trace id observable; A4 (#696) reuses this redaction surface in the Sentry scrubber.
 - **No em-dashes anywhere** (lint-gated) - use simple dashes.
-
-
-
-

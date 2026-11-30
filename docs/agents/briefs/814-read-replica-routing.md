@@ -50,6 +50,3 @@ Acceptance criteria (verbatim):
 - Replica selection is request-scoped. Reset it in a `finally` block so an exception cannot leak a replica choice into the next request on the same task.
 - Round-robin healthy replicas; mark a failed engine unhealthy for the cooldown and skip it. If none is healthy, use the primary. Never retry a failure that happened after a transaction started.
 - `READ_REPLICA_LAG_TOLERANCE_MS` is validated but not enforced; record it for the later replica-health stage.
-
-
-

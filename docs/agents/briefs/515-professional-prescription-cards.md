@@ -45,7 +45,3 @@ Acceptance criteria (from the ticket):
 - Multi-item card: title = first item's `name`, subtitle carries that item's dose line + `issued by <doctor> · <date>`, and a "+N more" indicator when `items.length > 1`; legacy (no `items`) keeps title `t.badge.prescription` and the `Rx #<id> · date` subtitle.
 - Neutral attribution copy (fallback when `attributed_doctor_name` is null) is a new dictionary string, EN + HI.
 - Tests assert rendered external behavior (title/subtitle/badge copy), never helper internals.
-
-
-
-

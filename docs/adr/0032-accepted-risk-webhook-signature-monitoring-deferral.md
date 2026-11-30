@@ -57,7 +57,3 @@ It does not approve building a webhook receiver. It does not claim the deferred 
 - The alert feed will never show a `webhook_signature_failure` alert until an inbound webhook exists.
 - When an inbound webhook is added, the producer uses the reserved event name and the monitoring activates without schema or registry changes.
 - The accepted-risk register (ADR-0031 pattern) now has two entries: the AI tracing vendor free tier (ADR-0031) and this webhook-signature deferral (ADR-0032).
-
-
-
-

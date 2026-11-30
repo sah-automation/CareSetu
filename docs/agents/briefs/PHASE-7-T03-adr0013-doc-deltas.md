@@ -37,7 +37,3 @@ Acceptance criteria:
 
 - Next ADR number is 0013 (latest existing is 0012; note a numbering collision already exists at 0004 with two files - do not start a new collision).
 - No application code changes in this ticket - docs only.
-
-
-
-

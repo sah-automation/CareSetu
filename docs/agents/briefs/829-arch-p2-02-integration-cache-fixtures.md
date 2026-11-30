@@ -46,6 +46,3 @@ Baseline note (2026-11-02): the suite fails early on `test_consent_check_gate.py
 - Install the fake Redis by replacing the shared Redis client accessor. Always restore it in teardown so other tests do not inherit it.
 - Provide a helper that builds a facade with cache enabled and with cache disabled. Use the real Postgres engine and explicit cache settings. Do not add production seams just for tests.
 - Keep the existing directory cache test as a regression check. If it currently defines its own fake Redis, move it to the shared fixture and leave its assertions unchanged.
-
-
-

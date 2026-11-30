@@ -42,7 +42,3 @@ AC:
 - Re-register any seam/event that shipped differently than the groundwork ticket registered - the source of truth is the delivery, not the decision doc.
 - PRD annotation is additive (FEAT rows + delivery notes); do not rewrite requirements.
 - No em-dashes anywhere (lint-gated); use simple dashes.
-
-
-
-

@@ -48,7 +48,3 @@ Add the MOD-014 ops private schema with settings, setting history, feature flags
 - This is the thirteenth private module schema.
 - Do not add settings behavior in this ticket; only the scaffold and registration.
 - Read only the named sections and grep for interfaces by name. Do not read whole files, unrelated modules, or generated files.
-
-
-
-

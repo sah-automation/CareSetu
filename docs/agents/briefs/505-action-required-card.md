@@ -37,7 +37,3 @@ An "Action required" card on the home that is completely absent when nothing is 
 - Honest behavior is the spec: hidden when nothing is pending - assert the element is absent, not merely empty.
 - Today's only source is pending consent requests derived from the existing consent-read flow (status == "requested"); do not invent a new endpoint or stub Rx/booking sources.
 - Reuse the existing grant and decline actions from the consent-log surface rather than duplicating consent logic - wired to the same effects, with post-action reconciliation so the card updates.
-
-
-
-

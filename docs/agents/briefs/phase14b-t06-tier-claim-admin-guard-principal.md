@@ -46,7 +46,3 @@ Carry an optional operator tier claim in operator access tokens, re-derive it on
 - The 15 minute access-token lifetime is the staleness bound.
 - Do not add an admin role to the shared role grant table.
 - Read only the named sections and grep for interfaces by name. Do not read whole files, unrelated modules, or generated files.
-
-
-
-

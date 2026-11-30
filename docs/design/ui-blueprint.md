@@ -689,7 +689,3 @@ W0 first (everything consumes tokens/fonts/dictionaries), then W2 (shell unblock
 ---
 
 _End of blueprint. Sources: resolution comments on issues #179-#188 under map #178; brief `docs/agents/briefs/UIBP-T11-assemble-blueprint.md`._
-
-
-
-

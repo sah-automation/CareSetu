@@ -64,7 +64,3 @@ Confirmed green on the untouched tree at brief time: **27 passed**.
 - **`intake-ai` is inert and will land in the target set.** It never requests the `health_background` scope, so the extra grant is harmless. Tolerating arbitrary ids was chosen over hardcoding a foreign module's identifier into the health module. Flagged, not special-cased, deliberately.
 - **The test must use a non-numeric id.** Numeric fixtures cannot reach the bug - that is exactly the gap that let it ship. A route-level test would only observe the 500; the facade method is the right seam because the bug is in its own logic.
 - **Both halves matter.** Dropping the coercion stops the 500. Passing the discovered id through unchanged is what makes the auto-grant _take effect_ rather than persist an orphan lineage triple no doctor read matches. A fix that only does the first leaves user story 15's underlying mechanism unaddressed for `intake-ai`.
-
-
-
-

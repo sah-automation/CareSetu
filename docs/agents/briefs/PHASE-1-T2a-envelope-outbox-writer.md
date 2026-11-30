@@ -41,7 +41,3 @@ Acceptance criteria:
 - Rows start `pending`; only the dispatcher moves them out (ADR-0002).
 - Do not add any `FEAT-*` event names to the registry in `internal-modules.md` §4.2 - none exist yet.
 - Baselines verified green on 2026-08-10.
-
-
-
-

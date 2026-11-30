@@ -176,11 +176,7 @@ export function profileCompleteness(
 
 /** Patient actions whose gating the matrix answers for. */
 export type PatientAction =
-  | "findCare"
-  | "viewRecord"
-  | "intake"
-  | "booking"
-  | "medicineCheckout";
+  "findCare" | "viewRecord" | "intake" | "booking" | "medicineCheckout";
 
 /**
  * What blocks an action right now: "basics" (name+age+gender), "area", or

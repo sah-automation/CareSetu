@@ -46,7 +46,3 @@ Remove the duplication: once the Observability sub-menu carries the same destina
 - The observability destinations move into the nav configuration, so #744's uniqueness and label-resolution tests must keep passing with a nested set. If a nested href collides with an existing one, the collision is real - fix it, do not relax the test.
 - The Settings page is a shell on purpose. It must not acquire AI configuration, notification configuration, feature flags or user management - those are Batch 2 and the placeholder is where that boundary is enforced.
 - Update the strip's tests to assert its absence and to assert the destinations are reachable from the configuration. Deleting a test because the feature went away loses the regression you are trying to prevent.
-
-
-
-

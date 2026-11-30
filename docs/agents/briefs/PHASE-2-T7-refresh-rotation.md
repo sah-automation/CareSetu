@@ -43,7 +43,3 @@ Acceptance criteria:
 
 - Rotation means the exchanged refresh token is immediately invalid - a reuse attempt is a signal worth an audit event (`patient.auth_failed` per the event list).
 - Sliding lifetime: each refresh pushes the expiry forward up to the ~30-day cap.
-
-
-
-

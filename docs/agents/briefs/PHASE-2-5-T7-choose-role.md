@@ -43,7 +43,3 @@ Acceptance criteria (verbatim):
 - On role selection: store `caresetu.selected_role` in localStorage (matching the key middleware T5 reads), then call `switchRole(role)` from AuthContext, then `router.push("/{role}")`.
 - The page is a client component (`"use client"`) since it uses hooks and navigation.
 - This page is infrastructure-only - only the patient role is currently active. The UI should gracefully handle the single-role case (auto-redirect).
-
-
-
-

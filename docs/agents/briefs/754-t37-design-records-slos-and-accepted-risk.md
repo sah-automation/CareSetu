@@ -44,7 +44,3 @@ Write the three design records this work decided, formalise the service level ob
 - SLOs are derived, not chosen. Every objective traces to an existing non-functional requirement or a target already named in the plan. A new target is a new decision and needs its own discussion.
 - The accepted risk is a risk, not a resolved issue. Write the mitigation and the trigger that would reopen it (moving to a paid tier needs an amendment to the no-paid-observability constraint first).
 - No record may contradict an accepted earlier decision. If one seems to, stop and raise it rather than writing a superseding record silently.
-
-
-
-

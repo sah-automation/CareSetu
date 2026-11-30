@@ -53,7 +53,3 @@ Event constants: add `EVENT_CASE_CONSULT_COMPLETE`, `EVENT_CASE_CLOSED`, `EVENT_
 - The `ConsultComplete` milestone is an audited transition recording (from-state, to-state, timestamp, doctor), NOT a state the case dwells in.
 - Event constants to add, using the `EVENT_` prefix (matching `EVENT_INTAKE_STARTED` etc.): `EVENT_CASE_CONSULT_COMPLETE`, `EVENT_CASE_CLOSED`, `EVENT_PRESCRIPTION_DRAFT_CREATED`, `EVENT_PRESCRIPTION_REVIEWED`, `EVENT_PRESCRIPTION_APPROVED`, `EVENT_PRESCRIPTION_REJECTED`. `EVENT_PRESCRIPTION_ISSUED` already exists - reference it, never redefine.
 - REGULATED_ACT_TYPES: promote the bare `"prescription.approved"` / `"prescription.rejected"` (events.py lines 126-127) to the constants and add `EVENT_PRESCRIPTION_ISSUED`. Do NOT add `case.*`, `prescription.draft_created`, or `prescription.reviewed` - only issuance/rejection are regulated acts (events.py line 117 comment).
-
-
-
-

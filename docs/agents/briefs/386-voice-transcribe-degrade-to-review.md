@@ -52,7 +52,3 @@ Acceptance criteria:
 - Pre-call structural skips (voice with no media ref / empty object key) stay logged skips with no ai_job row.
 - Live verification caveat from the parent: a staging intake already stuck at `Captured` may have its `intake.captured` event dead-lettered after the attempts cap - verify with a freshly submitted voice intake, not the stale row.
 - Docs text stating transcribe is "not supported in this phase" for the `openai_compatible` adapter is handled by ticket #387.
-
-
-
-

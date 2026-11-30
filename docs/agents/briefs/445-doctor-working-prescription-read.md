@@ -1,6 +1,6 @@
 # Brief - 445 BE: doctor working prescription read
 
-**Ticket:** #445 · **Parent:** #438 · **Refreshed:** 2026-09-16
+**Ticket:** #445 ï¿½ **Parent:** #438 ï¿½ **Refreshed:** 2026-09-16
 **Reading surface:** ~2.7K tokens (budget 10K) - within budget
 
 ## Scope
@@ -38,7 +38,3 @@ AC:
 
 - This is the reload seam #452 (frontend workspace drafting) consumes; the payload is the working revision - the same row the revision-save mutation writes, not the draft snapshot.
 - Preserve the existing issued-prescription read exactly; do not merge the two into one endpoint.
-
-
-
-

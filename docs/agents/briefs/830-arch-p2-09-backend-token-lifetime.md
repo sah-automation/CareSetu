@@ -47,6 +47,3 @@ Acceptance criteria:
 - Existing sessions need no migration. Their JWT `exp` claim is already fixed at issue time.
 - Do not change authentication verification, CORS, or cookie safety attributes.
 - A focused test should prove that a non-default env value changes both the JWT lifetime and the cookie max-age.
-
-
-

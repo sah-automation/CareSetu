@@ -45,6 +45,3 @@ Acceptance criteria (verbatim):
 - Refresh by TTL only; the nightly rollup changes on a known cadence and no explicit invalidation is needed.
 - The route must return the same body with and without the cache.
 - Do not add provider credentials, prompts, or patient identifiers to the cached payload or logs.
-
-
-

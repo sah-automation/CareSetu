@@ -42,7 +42,3 @@ Wire the existing 4-step provider registration wizard (`ProviderRegisterWizard.t
 - After both calls succeed, call `saveSession(sessionResult, phone)` to persist the session, then `window.location.href = postLoginTarget({ surface: "staff", roles: [...], partnerState: "pending" })` to route.
 - The error notice pattern: use `{ kind: "envelope", message: envelope.message, traceId: envelope.trace_id }` to display errors. The existing `Notice` type in StaffLoginForm is a good reference.
 - The wizard's `mobile` field is optional in the current form but the backend requires `phone`. Ensure the phone is collected (it may come from Step 1 `mobile` or a new required field).
-
-
-
-

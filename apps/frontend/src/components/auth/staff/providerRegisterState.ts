@@ -74,7 +74,7 @@ export type CouncilOptionId = (typeof COUNCIL_OPTION_IDS)[number];
 /** Resolves a stored council id back to its localized display label. */
 export function councilLabel(id: string, labels: readonly string[]): string {
   const index = COUNCIL_OPTION_IDS.indexOf(id as CouncilOptionId);
-  return index >= 0 ? labels[index] ?? id : id;
+  return index >= 0 ? (labels[index] ?? id) : id;
 }
 
 export interface UploadedFileState {
@@ -161,9 +161,7 @@ export type TextFieldError =
   | "ownerContactInvalid";
 
 export type UploadError =
-  | "uploadRequired"
-  | "uploadWrongType"
-  | "uploadTooLarge";
+  "uploadRequired" | "uploadWrongType" | "uploadTooLarge";
 
 export type DeclarationKey = "truth" | "consent" | "terms";
 

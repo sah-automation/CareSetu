@@ -46,7 +46,3 @@ Acceptance criteria (from #273):
 - Watch for any read that currently happens AFTER the outbox write (the assembly uses audit-facade queries described in the ticket) - those may legitimately stay outside the mutation transaction, but the outbox event for `credential_reviewed` must be in the same transaction as the credential read it describes.
 - The rest of the codebase already does atomic outbox; this method is the outlier. Align to the dominant pattern.
 - Parent for all Phase-5 review-fix briefs is #243. Finding drawn from the code-review P4.
-
-
-
-

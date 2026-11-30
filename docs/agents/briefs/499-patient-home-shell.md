@@ -51,7 +51,3 @@ A returning patient lands on the reworked dashboard composed around the finalize
 - Keep `AppShell`/`Topbar` structural changes confined to the light (patient) branch; the full density shell is out of scope.
 - The meter/nudge components are NOT deleted - they move off the home and remain importable for the profile surface. Only the home stops composing them.
 - The prototype regression rule to preserve: single-column `minmax(0,1fr)`, children `min-width:0`, so intrinsic widths never widen the page at 320px and up.
-
-
-
-

@@ -34,7 +34,3 @@ Resolution must produce: the doctor channel nav map with each area's key screens
 - Persona-002: time-constrained local physician, prefers voice-note/photo input - queue-first, few-tap flows.
 - A `low_confidence` pre-summary is unusable as rx draft input until a timestamped, attributed review is recorded - the UI must make that gate unmissable but not insulting.
 - Consultation happens off-platform (`REQ-004`); the platform only marks the handshake - don't design video/chat.
-
-
-
-

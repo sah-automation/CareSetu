@@ -42,7 +42,3 @@ Acceptance criteria:
 - Parent #75 finding: `issue_session` is the one auth mutation not wrapped - a lost response retry can mint a second session.
 - The change is one line in the route plus tests; no facade/store/config change (the plan is explicit).
 - The wrapper already namespaces keys by request path, so a client key used on `/session` cannot collide with `/register`.
-
-
-
-

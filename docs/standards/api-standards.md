@@ -64,7 +64,3 @@ Production deploys frontend (Vercel) and backend (Render) as different sites whi
 - Every credentialed frontend call sends `credentials: "include"`.
 - The edge guard reads only the first-party `caresetu_authed` presence-hint cookie; the backend's `caresetu_session` cookie is invisible cross-site and must never gate frontend behavior.
 - No ambient-cookie server auth, therefore no CSRF layer by design - changing that requires revisiting `ADR-0005`/`ADR-0007`.
-
-
-
-

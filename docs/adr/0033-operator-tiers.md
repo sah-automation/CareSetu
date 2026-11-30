@@ -66,7 +66,3 @@ A CLI command `python -m scripts.promote_first_admin --phone +91XXXXXXXXXX` exis
 - The `operator_tier` JWT claim is a new field in the operator token; the patient and partner tokens are unchanged.
 - The admin guard is a new RBAC primitive that other phases can compose.
 - The `iam_operator_profiles` table is the source of truth for tier and active state; the JWT claim is a derived snapshot at issuance.
-
-
-
-

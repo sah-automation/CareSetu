@@ -59,7 +59,3 @@ Acceptance criteria (from ticket):
 - The close-out transition must fire one `credential.invalidated` event per invalidated credential, deindex the directory, and best-effort flush the directory cache - identical across all four paths.
 - ADR-0011's lazy read-hide means reads must keep working while an expired credential hasn't been swept; the pure decision must reflect "expired counts as not-valid" even before sweep.
 - `reason` vocabulary comes from `domain/credentials.py`; do not invent new reasons.
-
-
-
-

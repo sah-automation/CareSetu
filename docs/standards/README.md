@@ -22,7 +22,3 @@ docs/standards/*                 → HOW TO SATISFY the above, top-level rules o
 
 - One concern per file; keep each under ~80 lines, prescriptive and checkable.
 - Update the AGENTS.md "Standards" section when adding/removing a standard file.
-
-
-
-

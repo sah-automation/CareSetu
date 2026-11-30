@@ -50,7 +50,3 @@ FastAPI route adapter with doctor RBAC for all MOD-006 endpoints. Each endpoint 
 - Every endpoint gets `doctor_id = partner.id` from the resolved partner and passes it to the facade method.
 - Request bodies use Pydantic models from `care_models.py`. Response envelopes follow the `{ "data": ... }` pattern.
 - `register_handlers(registry)` adds the router to the app's router registry - follow the intake adapter `__init__.py` pattern.
-
-
-
-

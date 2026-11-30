@@ -40,7 +40,3 @@ The recommendations split into two tracks:
 - All ship-now items must remain feature-flagged and disabled by default until explicitly enabled for a launch environment.
 - Respect ADR-0007 (split-origin Vercel+Render) before any CSP / session / middleware change.
 - `security_posture.py` live gate should gain a companion check for the CSP + sanitizer additions.
-
-
-
-

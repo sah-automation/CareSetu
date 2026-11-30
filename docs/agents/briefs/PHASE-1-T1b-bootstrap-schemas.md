@@ -41,7 +41,3 @@ Acceptance criteria:
 - The helper must be importable by tests (Python) and support both outbox and `consumed_events` materialization - #19 (T2a) and #20 (T2b) depend on it.
 - Per-module `*_outbox` tables are deliberately NOT created now; only the template/helper.
 - Baselines verified green on 2026-08-10.
-
-
-
-

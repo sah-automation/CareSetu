@@ -54,7 +54,3 @@ Acceptance criteria:
 - The response contract selects `consent_granted["consultations"]` by name - keep it that way (user story 12).
 - Route registration and pick route contract tests must not change.
 - Ticket #664 (disclosure copy) is independent; sequence either way.
-
-
-
-

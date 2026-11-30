@@ -42,7 +42,3 @@ Acceptance criteria (from the ticket):
 - The record entry payload `status` stays `"issued"` for this consumer; `chemist_name` is a reserved key produced by MOD-008 later, never this handler.
 - The producer-shaped envelope helper in the integration suite mirrors care's field set (incl. `case_id`/`doctor_id`, which the mirror drops on validate) - add the enriched fields to that helper rather than inventing a new shape, and add a legacy (un-enriched) helper for the tolerance case.
 - Registered-handler wiring and the `consumed_events` ledger are untouched - replay no-op must be re-proven, not re-implemented.
-
-
-
-

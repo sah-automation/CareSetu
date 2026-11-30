@@ -16,8 +16,7 @@ import { fetchPartnerMe } from "@/lib/partner/api";
 export const PATIENT_LOGIN_SURFACE = "patient" as const;
 export const STAFF_LOGIN_SURFACE = "staff" as const;
 export type LoginSurface =
-  | typeof PATIENT_LOGIN_SURFACE
-  | typeof STAFF_LOGIN_SURFACE;
+  typeof PATIENT_LOGIN_SURFACE | typeof STAFF_LOGIN_SURFACE;
 
 export const STAFF_LOGIN_ROUTE = "/staff/login";
 

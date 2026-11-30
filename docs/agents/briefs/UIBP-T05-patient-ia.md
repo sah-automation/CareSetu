@@ -36,7 +36,3 @@ Resolution must produce: the patient nav map with each area's key screens at wir
 - Per-action consent is the trust core (`FEAT-002`) - every care action names what record access it needs; design the consent moment once, reuse everywhere.
 - Out-of-stock / delivery-failure choices arrive from partner flows (`FEAT-013`) - reserve a "decisions needed" surface on patient home.
 - WhatsApp is notifications-only at launch; the in-app inbox (`FEAT-019`) is a first-class area.
-
-
-
-

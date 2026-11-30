@@ -49,6 +49,3 @@ Give the section its aligned states and history treatment: skeleton placeholders
 - Error banners use the token palette's danger-soft tones only; the brand saffron tone is never used for errors.
 - Preserve every existing `data-testid` verbatim, including history-table ones.
 - Link the brief from ticket #933 and apply `ready-for-agent` once done.
-
-
-

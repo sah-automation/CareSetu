@@ -1,6 +1,6 @@
 # Brief - FIX-3 Fix Redis cache logging and error handling
 
-**Ticket:** #223 · **Parent:** #209 · **Refreshed:** 2026-08-25
+**Ticket:** #223 ï¿½ **Parent:** #209 ï¿½ **Refreshed:** 2026-08-25
 **Reading surface:** ~2K tokens (budget 10K) - within budget
 
 ## Scope
@@ -44,7 +44,3 @@ Redis connection URL is no longer logged at INFO level, and cache read/write fai
 - Line 147: `with contextlib.suppress(Exception):` - replace with try/except that logs at debug level
 - Line 132: `except Exception: _LOG.debug(...)` - already correct, no change needed
 - The `contextlib` import may become unused after the fix - remove if so
-
-
-
-

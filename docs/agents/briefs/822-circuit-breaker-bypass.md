@@ -47,6 +47,3 @@ Acceptance criteria (verbatim):
 - Disabled means a direct delegation: no failure counting, no open state, no cooldown wait. Enabled keeps today's behaviour exactly.
 - Disabling breakers is fail-open by design. Log a warning at startup when they are disabled.
 - This is a global switch; do not add per-integration flags.
-
-
-

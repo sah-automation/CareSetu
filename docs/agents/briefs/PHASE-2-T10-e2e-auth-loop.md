@@ -57,7 +57,3 @@ These are gaps a fresh implementer would rediscover; the implementation just con
 - Local Postgres is reachable (caresetu:caresetu@localhost:5432/caresetu) but the `iam` schema has NOT been migrated - the backend webServer command running `alembic upgrade head` is what makes the suite self-bootstrapping.
 - Duplicate re-registration e2e: after a successful register+verify, sign out, enter the same number again -> register answers `is_existing=true` -> the notice renders -> verify logs back in against the SAME identity.
 - Exposing the mock OTP over a dev-only route is acceptable because it is gated to mock provider + dev/test environment and OTPs are ephemeral single-use values; it never runs in production.
-
-
-
-

@@ -95,7 +95,3 @@ CareSetu is a modular monolith on a single PostgreSQL instance, deployed split-o
 ## Monitoring
 
 - Cache hit and miss counters per cache namespace, Redis health, read-replica selection and unhealthy-cooldown events, outbox backlog, rate-limit fallback events, and circuit-breaker state transitions.
-
-
-
-

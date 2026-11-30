@@ -43,7 +43,3 @@ Let operators label golden dataset examples with source human, observation kind 
 - Operators can label; admins manage datasets.
 - No production content.
 - Read only the named sections and grep for interfaces by name. Do not read whole files, unrelated modules, or generated files.
-
-
-
-

@@ -51,6 +51,3 @@ Acceptance criteria (verbatim):
 - The degraded cap applies at both read and write time, so a previously cached long-lived entry cannot outlive the mode change by more than its own TTL.
 - Do not log keys, payloads, profile fields, transcripts, or patient identifiers. Use the existing cache hit/miss metrics with one name per cache.
 - No concrete cache is wired here; #817-#820 consume this helper.
-
-
-

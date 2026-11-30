@@ -35,7 +35,3 @@ Resolution must produce: the shell pattern per logged-in surface (which keep sid
 - Existing sidebar collapses to icon-only < 1024px; persona is smartphone-first - judge whether that breakpoint story actually serves mobile or needs rework.
 - Sidebar nav items currently carry "Soon" badges for unbuilt features - decide if that convention survives into the blueprint.
 - Role switcher dropdown exists for multi-role users; split auth may make roles separate logins instead - resolve deliberately.
-
-
-
-

@@ -50,7 +50,3 @@ Acceptance criteria (from #378):
 - Keep `AI_TIMEOUT_SECONDS`, `AI_MAX_RETRIES`, `AI_CIRCUIT_BREAKER_*`, `AI_MONTHLY_BUDGET_PAISE` validation untouched (they are shared by every provider)
 - The fallback provider whitelist accepts only `openai_compatible` (per issue #377 Implementation Decisions)
 - This ticket is blocked by nothing; it unblocks T02 (#379)
-
-
-
-

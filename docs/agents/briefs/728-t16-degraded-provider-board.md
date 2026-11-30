@@ -49,7 +49,3 @@ Give a support engineer a per-provider board that names each upstream model API 
 - A "down" provider usually has no successful samples in the window, which makes success rate null or zero. Write that case explicitly; it is the one an operator most needs to be right about.
 - The never-auto-resolve rule belongs in the resolvable-kind set as an omission that is asserted by a test, so nobody "tidies it up" later.
 - #734 adds the rate-limited-provider alert kind on top of this board's inputs; #738 renders it.
-
-
-
-

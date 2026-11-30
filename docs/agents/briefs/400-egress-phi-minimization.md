@@ -36,7 +36,3 @@ No patient demographics (real or fake) reach the AI egress. Delete `DEFAULT_EGRE
 - `AiEgressContext` is a pydantic model; deleting the fields makes extra-key construction a structural error - that is the enforcement, so keep the model strict
 - The decision (parent #397, decision #2): doctors see patient identity only in their own UI; AI egress stays anonymous by construction
 - Touch only the context + its constants + construction sites; do not pull egress-disclosure logic into scope (that is #401 on the transcribe leg)
-
-
-
-

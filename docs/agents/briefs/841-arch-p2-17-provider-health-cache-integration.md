@@ -48,6 +48,3 @@ Baseline note (2026-11-02): the suite fails early on `test_consent_check_gate.py
 - The cache is non-PHI. Do not add a PHI gate assertion.
 - Count SQL with the shared listener. Do not assert private cache keys.
 - Restore the shared Redis client and clean tables in teardown. Skip cleanly without native Postgres.
-
-
-

@@ -407,7 +407,3 @@ npm run migration-check     # alembic single head + cross-schema FK scan
 ```
 
 CI (`ci.yml`) already runs all of these plus integration, e2e, and security scans on `main`.
-
-
-
-

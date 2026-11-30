@@ -45,7 +45,3 @@ AC:
 - Practice/branding info on the done screen comes from the partner session/profile data already available after `fetchPartnerMe`; no new backend call in this ticket.
 - The i18n additions extend the shared done-screen surface from #536; keep EN/HI arity-equal.
 - No em-dashes anywhere (lint-gated); use simple dashes.
-
-
-
-

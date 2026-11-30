@@ -66,7 +66,3 @@ Key behaviours (from the ticket's user stories + implementation decisions):
 - The `lg` breakpoint (1024px) is the zone switch; 720px is the Lab-chip visibility switch; the grid is `grid-cols-[minmax(0,1fr)_300px]` at lg and above - the shell already constrains content to `max-w-[1040px]`.
 - The consent-log page itself is untouched; only the entry detail page's link and its test change.
 - Entry ordering must stay reverse-chronological by clinical time under grouped output - existing tests assert the `entry-*` ordering and must keep passing, not be weakened.
-
-
-
-

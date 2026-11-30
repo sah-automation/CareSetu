@@ -46,7 +46,3 @@ AC:
 - The doctor's read of a patient photo is explicitly later work (#540), never this endpoint: this surface answers only the session owner's own photo.
 - Store only the object key on the profile; blob streaming for the owner read goes through the profile-media `read` port, never a public URL.
 - No em-dashes anywhere (lint-gated); use simple dashes.
-
-
-
-

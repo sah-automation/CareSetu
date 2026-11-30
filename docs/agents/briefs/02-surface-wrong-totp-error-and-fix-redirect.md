@@ -54,7 +54,3 @@ Two frontend fixes for the operator login flow:
 - The MFA re-entry `.catch()` (line 144) just calls `setNotice(envelopeNotice(error))`. `staffOperatorErrorCopy` needs a new `case "INVALID_OPERATOR_CODE"` that returns the new i18n string. The `SESSION_MFA_REQUIRED` code should NOT hit this path (it is handled by the first-submission branch).
 - For the redirect fix: replace `router.push(postLoginTarget(...))` with `window.location.replace(postLoginTarget(...))` inside `landAfterLogin` (line 109). `window.location.replace` is already the established pattern in `ProviderRegisterWizard` (line 966).
 - The `StaffAuthStrings` type in `dictionaries.ts` (line 683) derives from the `Dictionary` type. Adding `invalidOperatorCode` to the EN and HI dictionary objects should automatically satisfy the type. Verify no type errors after adding.
-
-
-
-

@@ -1,6 +1,6 @@
 # Brief - 452 FE: case workspace - draft and edit prescription
 
-**Ticket:** #452 · **Parent:** #438 · **Refreshed:** 2026-09-16
+**Ticket:** #452 ï¿½ **Parent:** #438 ï¿½ **Refreshed:** 2026-09-16
 **Reading surface:** ~3.4K tokens (budget 10K) - within budget
 
 ## Scope
@@ -41,7 +41,3 @@ AC:
 - Blockers #445 (working rx read), #446 (prefactor), #451 (workspace) must be merged.
 - Editing never touches the immutable draft snapshot - saving persists the working revision; the reload must come back from the working-rx read, not the snapshot.
 - Keep the drafting-cap semantics client-visible only as UX; enforcement is backend.
-
-
-
-

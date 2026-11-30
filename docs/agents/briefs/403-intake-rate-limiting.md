@@ -35,7 +35,3 @@ The media-and-row-writing intake surface joins the OTP/auth route under the rate
 - Keep the limiter outermost and per-IP keyed - intake runs before identity is attached
 - A fixed window in-memory table by design (`_MAX_TRACKED_BUCKETS`, prune) - bound the new paths' buckets the same way
 - Verify against the deployment topology (split-origin: Vercel frontend / Render backend), never localhost alone
-
-
-
-

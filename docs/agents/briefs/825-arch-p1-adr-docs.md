@@ -50,6 +50,3 @@ Acceptance criteria (verbatim):
 - PHI cache rule: profile and intake caches are off unless Redis is configured and `PHI_CACHE_ENABLED=true`. The managed Redis demo must keep it off.
 - Circuit breakers are fail-open when disabled; say so in both the ADR and `.env.example`.
 - Keep the environment example grouped: database, Redis, rate limit, degraded/circuit, module, reserved.
-
-
-

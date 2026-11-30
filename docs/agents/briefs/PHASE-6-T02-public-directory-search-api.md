@@ -52,7 +52,3 @@ Acceptance criteria (from ticket):
 - Search reads must NOT trust Redis for correctness: a stale cache row for a deactivated partner must never surface because the read path re-derives the tick from activation + credential dates (ADR-0011 lazy correctness). The cache is an accelerator only.
 - Ordering: filters select, distance orders. No relevance blending.
 - Tests that assert external behavior only (which partners appear, fallback labeling, order) - not cache internals.
-
-
-
-

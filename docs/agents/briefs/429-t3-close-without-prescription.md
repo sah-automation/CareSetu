@@ -52,7 +52,3 @@ Confirmed green on this tree (HEAD `a472db1`, 2026-09-15): `npm run test:unit:ba
 - `case.closed` subscribers per `internal-modules.md` §4.2: MOD-010 (patient notification, Phase 12/13) and MOD-011 (audit) - neither is built yet; you only publish via the care outbox.
 - The route is `POST /v1/care/cases/{case_id}/close` under the doctor-RBAC guard with a required body `close_reason`; validation failures must return the standard error envelope (T7 fixes envelope copy later - keep `CARE_VALIDATION_ERROR`/`ILLEGAL_CARE_TRANSITION` codes used by the existing handler registration in `care/adapters/routes.py`).
 - #427 (T1) must land first (schema head stable). Check its closing comments before writing the facade insert - `closed_at`/`close_reason` columns already exist in `care_cases` (schema v8.0) and are NOT null-constrained, so the DB needs no migration for this ticket.
-
-
-
-

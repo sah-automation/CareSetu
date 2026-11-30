@@ -54,7 +54,3 @@ Acceptance criteria (from #380):
 - Both-outage: re-raise the primary outage error (or the secondary's if primary was contract-rejected - which can't happen since contract rejection propagates). Do not fabricate a fallback mock result - the mock is NEVER a chain terminator in a real-provider config
 - `@observe` is mandatory on the fallback's public routing method (`check_ai_tracing.py` scans `modules/intake/`)
 - Recovery is inherent to the wrapped breakers (cooldown + recovery probe); the chain needs no extra recovery logic
-
-
-
-

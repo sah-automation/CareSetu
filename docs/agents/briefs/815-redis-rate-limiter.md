@@ -49,6 +49,3 @@ Acceptance criteria (verbatim):
 - On a Redis error, use the local backend for that request and warn at a bounded rate. Never fail open and never fail the request.
 - The limiter still runs outermost, before JWT verification. Parse and validate `RATE_LIMIT_TIERS`, but do not apply it; effective limits stay the existing auth and intake settings.
 - Auth and intake surfaces remain independent buckets.
-
-
-

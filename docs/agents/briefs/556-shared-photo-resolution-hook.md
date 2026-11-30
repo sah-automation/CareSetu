@@ -58,7 +58,3 @@ Confirmed green on the untouched tree at brief time: the card, account-menu and 
 - **The cache lands with the hook; the consumers land in #557.** #557 needs three avatars to resolve one ref with one request, keyed by ref, dropping the entry on change or clear. The shape has to make that easy, but do not migrate consumers here.
 - **Object-URL lifecycle is the leak risk.** Revoke on teardown _and_ on replacement. There is a revoke-on-unmount test today; keep it passing.
 - **ADR-0020 D2 must survive the refactor.** Still streamed through the backend, still never publicly addressable, still never a URL the browser reaches without a session.
-
-
-
-

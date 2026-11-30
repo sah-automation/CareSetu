@@ -62,7 +62,3 @@ A shared dashboard layout with fixed left sidebar and topbar, wrapped around all
 - All styling must use the existing Tailwind tokens from `tailwind.config.ts`. No inline styles.
 - Use existing icon components from `icons.tsx` - do not create new icons or install icon libraries.
 - The "Soon" badge is a visual indicator (not functional navigation). Use a small pill/badge styled with Tailwind.
-
-
-
-

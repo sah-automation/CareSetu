@@ -56,7 +56,3 @@ Confirmed green on the untouched tree at brief time: **74 passed**.
 - **Operator boundary.** Declaring `sync: false` is the whole deliverable. Generating the key, pasting it into the deployment dashboard, and any rotation are out of scope - the agent does not handle deployment secrets.
 - **ADR-0020 D2 holds.** No public-read policy, no public URL. Photos stay streamed through the backend and remain unreachable by the browser without a session.
 - **No committed test currently reads the manifest.** The `.env.example` text assertions are the only prior art; the new manifest test is the first of its kind, so match the existing text-assertion style rather than inventing one.
-
-
-
-

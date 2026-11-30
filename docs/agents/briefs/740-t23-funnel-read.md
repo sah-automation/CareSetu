@@ -50,7 +50,3 @@ Answer "is the product working?" - a funnel from the moment a patient opens the 
 - Both terminal outcomes are legitimate: an issued e-prescription and a case closed without one. Do not score the second as a failure. The criterion exists because an earlier shape conflated them.
 - The degraded fallback and re-record outcome rules live in the registry (#739). Read them from there rather than re-deriving them here, so the read and the registry cannot drift.
 - Every step carries a trace identifier in the ledger; surfacing it per step is what makes a funnel number defensible.
-
-
-
-

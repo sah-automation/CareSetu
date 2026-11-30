@@ -48,6 +48,3 @@ Baseline note (2026-11-02): `npm run typecheck:frontend` passes. `npm run test:u
 - Do not add `@tanstack/react-query-devtools`.
 - Do not add token or refresh constants here. Ticket #837 owns them.
 - The test should prove behavior (for example, a mounted query observes the defaults) rather than asserting a private client object where avoidable.
-
-
-

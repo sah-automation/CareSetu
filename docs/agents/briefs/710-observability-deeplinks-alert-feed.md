@@ -46,7 +46,3 @@
 - `obs_alert_events` (`severity`, `kind`, `title`, `payload`, `status`, `created_at`, `acked_by`) is the data contract; map `severity` through the badge pattern for row styling.
 - Outbound links are plain anchors to Grafana / Sentry / Langfuse (new tab); no PHI in any link payload (plan §10).
 - Prior art: `(operator)/operator/page.tsx` table + badge styling and its `page.test.tsx` api-client mock seam are the direct templates.
-
-
-
-

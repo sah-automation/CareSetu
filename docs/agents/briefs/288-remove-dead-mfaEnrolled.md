@@ -41,7 +41,3 @@ Delete the inert `mfaEnrolled` prop, its disabled MFA input slot, and any now-un
 - The `mfaEnrolled` prop is never set to `true` anywhere in the codebase - it's dead code.
 - The real MFA flow is driven by `SESSION_MFA_REQUIRED` error code from the API, which triggers a state transition to the TOTP input step. That flow must be preserved.
 - Check `StaffLoginForm.test.tsx` for any test assertions on `data-testid="mfa-slot"` or `data-testid="mfa-slot-input"` - those need to be removed.
-
-
-
-

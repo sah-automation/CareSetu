@@ -37,6 +37,3 @@ Acceptance criteria (verbatim from ticket):
 
 - Keys with arguments keep the same shape in en and hi (e.g. functions taking `count`).
 - Component wiring of these keys happens in ticket #939; this ticket is dictionary-only.
-
-
-

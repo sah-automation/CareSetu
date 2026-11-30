@@ -446,7 +446,3 @@ The production-readiness audit (deleted `docs/plans/production-readiness-audit.m
 ### A.4 Later detail
 
 Redis-backed distributed rate limiter, per-user/per-route rate limiting, Redis-backed idempotency store, horizontal-scaling runbook, and the business-metrics dashboard stay deferred until real traffic or the single-VM path (`ADR-0007`). The business-metrics dashboard is delivered as far as today's events allow (Batch 3 delivered the Business and Product lenses, #731-#743); what remains is its population from Phases 9-13, which do not exist yet. The security-and-guardrails programme is deferred on its own track (plan §10, §13), not on the traffic or single-VM trigger. The outbox poll loop stays a single process by design (exactly-one-worker rule).
-
-
-
-

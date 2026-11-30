@@ -48,7 +48,3 @@ Acceptance criteria (from the ticket):
 - The dev-seed path builds `prescription.issued` from health's mirror model (3 fields) - untouched and still valid; do not force it onto care's payload.
 - Pessimistic wording on field-set test: it asserts exact field membership; the new keys join the set, and `attributed_doctor_name` is `str | None` so the model dump includes it even when None.
 - Use the glossary terms: `e-prescription`, `attributed_doctor`, `prescription.issued` - no drifted synonyms.
-
-
-
-

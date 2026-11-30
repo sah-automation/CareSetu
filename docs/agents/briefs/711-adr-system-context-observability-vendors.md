@@ -43,7 +43,3 @@ Acceptance criteria (verbatim):
 - D1 is unblocked (start immediately) and D2/D3 are blocked by D1's ADRs - write ADR (2) early so the MOD-013 spec can cite it.
 - Do not alter the `EXT-001..004` catalog rows or their §4.2 contracts. The observability vendors do not replace the LLM AI provider `EXT-002` (that stays the domain egress system of record; Langfuse observes it, it does not replace it) - state the separation in ADR (1) to prevent later merge churn.
 - Table rows added to §4.1/§4.2 use the same column sets as the existing entries; keep the §3 actor catalog (`ACT-001..005`) untouched.
-
-
-
-

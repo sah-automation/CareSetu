@@ -48,7 +48,3 @@ Acceptance criteria (verbatim):
 - The scenario must mint per-VU phones (e.g. `+91 9xxxxxxxxx` with a per-VU suffix) and read each OTP back over `/v1/auth/dev/otp?phone=...`; never share a phone or hardcode an OTP.
 - This job is the boot harness TEST-B1 (#135) and TEST-A2 (#134) reuse - keep the local-instance boot (Postgres service + mock SMS + `GATEWAY_RATE_LIMIT_ENABLED=false`) as a clean, copyable step.
 - Do not touch the auth rate limiter's default posture in `config.py`; the disabled flag is passed as env to the booted instance only.
-
-
-
-

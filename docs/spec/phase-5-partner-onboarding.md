@@ -159,7 +159,3 @@ From the user's perspective:
 - New ADRs: `0008` (two-step verification gate), `0009` (WhatsApp→SMS notification fallback), `0010` (sync partner account at registration).
 - `EXT-001` SMS is now shared beyond OTP (used for partner terminal notifications); keep this in mind for any SMS-capability scoping.
 - Phase 5 depends on Phase 2 (IAM credential accounts, RBAC scope registry) - those exist, so this phase builds on them.
-
-
-
-

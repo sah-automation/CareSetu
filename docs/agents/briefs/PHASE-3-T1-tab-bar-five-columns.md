@@ -37,7 +37,3 @@ For this ticket: `npm run lint`, `npm run typecheck`, `npm run test:unit:fronten
 - Record slot lands now but keeps its soon state until T7 un-soons it - do not remove the flag here.
 - Blueprint §5.1 amendment happens when this lands: one-line change noting the ratified five-column patient tab bar.
 - Desktop/tablet nav must remain untouched - scope is the mobile bar only.
-
-
-
-

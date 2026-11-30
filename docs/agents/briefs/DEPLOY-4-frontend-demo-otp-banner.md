@@ -42,7 +42,3 @@ Acceptance criteria (verbatim):
 - `fetchDemoOtp` is best-effort by design: it must never throw into the auth flow - every failure path returns null (network error, 404, unreadable body), and a null simply suppresses the banner.
 - The banner re-fetches the code after BOTH a successful register and a successful resend (the mock adapter keeps only the latest code per phone, so a stale banner would show an invalid OTP).
 - The existing wizard tests mock the fetch layer; reuse that pattern - do not hit a real backend.
-
-
-
-

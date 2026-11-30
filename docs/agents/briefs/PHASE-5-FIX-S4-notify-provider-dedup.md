@@ -42,7 +42,3 @@ Acceptance criteria (from #258):
 - Do NOT import iam's SMS adapter - notify owns its own port contract (coding-standards ADR-0003 isolation).
 - Related ticket #270 (S18/S19) also edits `transport.py`: coordinator/breaker rename + backoff-helper rename. Keep this ticket's changes orthogonal to that rename to avoid merge friction (or coordinate if both land together).
 - Prior art: `PHASE-5-T11` brief (#246) describes building these exact adapters - reuse its shape knowledge; the de-dup is a pure refactor of that already-landed work.
-
-
-
-

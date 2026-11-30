@@ -40,7 +40,3 @@ Recorded green on 2026-08-22: lint (docs-only change set).
 
 - Follow the Phase 2.5 precedent exactly for whichever ratification route (docs edit vs issue-side decision note) matches how that phase recorded its identifier.
 - Do NOT close parent #191 as part of this ticket unless the spec instructs it - this ticket closes #178/#189 only.
-
-
-
-

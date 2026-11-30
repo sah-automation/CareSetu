@@ -120,7 +120,3 @@ Any of the following → deny (`allowed=False, consent_id=None, version=None, ef
 - CONTEXT.md glossary: "record scope", "consent lineage"
 - ADR-002: Transactional Outbox as Async Seam (pattern for cache invalidation after commit)
 - ADR-003: Module Isolation (facade pattern)
-
-
-
-

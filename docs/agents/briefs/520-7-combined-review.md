@@ -42,7 +42,3 @@ Acceptance criteria:
 - The review is horizontal (all of #520 at once) by design - the last gate before the parent closes.
 - Match the tracing-list conventions from spec "Further Notes": verify bundle guardrail and bilinguality are intact in the combined tree.
 - Do not close or modify parent #520; report the review summary there if asked.
-
-
-
-

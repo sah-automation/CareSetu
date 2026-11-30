@@ -37,7 +37,3 @@ Recorded green on 2026-08-22: lint, typecheck, frontend units 72 tests.
 - Focus contract is the acceptance bar: trap on open, Escape closes, focus returns to trigger element - assert all three in jsdom plus axe.
 - The demo integration point should live on a patient surface behind an explicit "demo care action" affordance or test-only mount so real surfaces are not polluted.
 - Denial memory: per-trigger dismissal state (session-scoped) so re-prompting stays non-aggressive without pretending persistence exists.
-
-
-
-

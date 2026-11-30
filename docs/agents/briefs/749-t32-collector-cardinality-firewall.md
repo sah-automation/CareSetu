@@ -49,7 +49,3 @@ Ship the cardinality firewall as a committed collector configuration, so the fre
 - Reuse the three status classes from #727. Two taxonomies means a dashboard that groups by one and a firewall that collapses to the other.
 - Validation in the harness means it fails the build, not that a human remembers to run it. Wire it beside the existing configuration checks.
 - Commit the configuration as data. If you find yourself templating it from application settings, that couples the firewall to the app again.
-
-
-
-

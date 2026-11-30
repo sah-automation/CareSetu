@@ -47,7 +47,3 @@ Acceptance criteria:
 - The `intake` module skeleton already exists (`modules/intake/schema/models.py`, `facade.py`, `outbox.py`, `domain/exceptions.py`) - do not add a second models file, extend `schema/models.py`.
 - Migration revision id: use the next free revision after the current single head; `scripts/migration-check.cjs` is the gate.
 - The todo marked `status: ready-for-agent` on the ticket already carries the authoritative context pack; this brief refreshes it against the live tree.
-
-
-
-

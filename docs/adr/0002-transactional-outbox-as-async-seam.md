@@ -29,7 +29,3 @@ Modules must communicate asynchronously, but `NFR - 001` (total monthly spend â‰
 - Every module ships an outbox writer and a `consumed_events` ledger; every consumer has an idempotency test (replay of the same `event_id`).
 - The async seam is proven by the `round - trip` test before any business event exists (Phase 1).
 - Sync cross - module calls remain possible only via `facade.py`; async is this outbox fan - out. There is no third cross - module channel.
-
-
-
-

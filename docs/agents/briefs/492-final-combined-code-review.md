@@ -1,6 +1,6 @@
 # Brief - 492 Final combined code-review pass
 
-**Ticket:** #492 · **Parent:** #479 · **Refreshed:** 2026-09-19
+**Ticket:** #492 ï¿½ **Parent:** #479 ï¿½ **Refreshed:** 2026-09-19
 **Reading surface:** ~4K tokens (budget 10K) - within budget
 
 ## Scope
@@ -40,7 +40,3 @@ AC:
 - Optional but requested: the final "does it all work together" gate for #479.
 - Run the review against a fixed point (the merge-base before T1 or the delivery branch), not against main, so the diff is exactly this delivery.
 - Apply the repo's review conventions: fixes land as follow-up commits, never amends; defers recorded in the review report.
-
-
-
-

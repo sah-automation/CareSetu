@@ -40,7 +40,3 @@ Replace the 5-line operator page stub with a real verification queue list. Fetch
 - Convert the server component to `"use client"` for data fetching.
 - Follow the record/page.tsx pattern: loading skeleton, error banner with retry, empty state for zero items.
 - Sorting: allow sorting by `registration_age` (default), `partner_type`, `status`. Use the same sort params the backend accepts.
-
-
-
-

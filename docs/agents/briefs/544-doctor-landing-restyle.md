@@ -41,7 +41,3 @@ AC:
 - Remove the landing's hardcoded coming-soon cards; keep the data fetching/logic (`fetchReviewQueue`, `listOpenCases`, fee read) untouched - this is a presentational pass.
 - The fee editor leaves the landing; only a read-only summary card pointing into the Profile stays.
 - No em-dashes anywhere (lint-gated); use simple dashes.
-
-
-
-

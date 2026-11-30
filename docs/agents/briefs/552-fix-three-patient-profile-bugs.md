@@ -101,7 +101,3 @@ All 56 backend tests pass as of baseline. Frontend tests pass but may timeout in
   - These are separate from `INTAKE_MEDIA_*` counterparts.
 
 - **No schema changes needed:** `iam_patient_profiles.photo_ref` column exists. `health_background_snapshots.acknowledged_at` column exists. `health_background_metrics` table exists.
-
-
-
-

@@ -34,7 +34,3 @@ The pre-summary schema stops admitting the phantom fourth state. A corrective al
 - Corrective revision, never an edit to v7.0 - the live database already applied v7.0
 - `review_required` must end up in exactly zero places: migration, model, comments, tests
 - The three-state machine and ADR-0001 (forced doctor review via `low_confidence` flag) are binding; do not touch `domain/presummary_machine.py` transitions
-
-
-
-

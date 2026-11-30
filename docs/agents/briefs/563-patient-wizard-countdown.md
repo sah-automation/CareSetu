@@ -125,7 +125,3 @@ npx vitest run --reporter=json --outputFile="D:/Dev/tools/temp/opencode/baseline
 - **The wizard does not use the staff-routing seam.** There is no `fetchPartnerMe`, no `postLoginTarget`, no `/v1/partner/me` read in this file. If you find yourself reasoning about partner status while debugging a countdown, you have crossed into #562's territory.
 - **#563 is the last of the three.** When it lands, the frontend unit suite is green and every later ticket in the #560 cut can trust a red/green verdict. Say so in the PR.
 - **No em-dashes anywhere (lint-gated).** Use simple dashes. `npm run lint` runs pre-commit, which includes prettier and a trailing-whitespace hook, so run it before declaring done.
-
-
-
-

@@ -42,7 +42,3 @@ Acceptance criteria:
 
 - Event set is fixed: intake.captured, intake.retry_requested, pre_summary.ready, pre_summary.low_confidence, ai_job.completed, ai_job.failed, ai_egress.recorded - registered under producer MOD-005 in §4.2 (use exactly these names; T03 makes the registry the single source of truth).
 - Emitters/consumers bodies land in later tickets (T07, T10, T11); this ticket only freezes shapes and the registration seam.
-
-
-
-

@@ -48,7 +48,3 @@ Answer "what does one unit of value cost?" - cost per request, per completed tas
 - Reconciliation criterion: per-patient totals and per-doctor totals must agree through the attribution edge. Write a test that asserts they do - that test is the real deliverable of the attribution model.
 - Top-N lists are people-shaped data in a PHI-free schema: keys stay pseudonymous. No names, no contact details, no clinical context in a top-patient list.
 - Derived at read time means it is recomputed per request. Do not cache it into the aggregate; that is the two-sources-of-truth trap the spec calls out.
-
-
-
-

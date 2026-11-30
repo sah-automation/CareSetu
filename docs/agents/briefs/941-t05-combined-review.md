@@ -38,6 +38,3 @@ Acceptance criteria (verbatim from ticket):
 
 - This ticket exists because the user approved ticket 5 (combined review). It runs after all four implementation tickets land.
 - Green is promised on the combined tree (all four sub-tickets merged), mirroring how #935 reviewed #929-#935 together.
-
-
-

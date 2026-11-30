@@ -28,7 +28,3 @@ The `NFR-001` cost floor forbids separate database instances per bounded context
 - The `audit` schema is append-only at the DB level (no UPDATE/DELETE grants) and written only by MOD-011.
 - The monolith can be re-cut into services later without redesign: each module's schema + facade + outbox is already a bounded deployment unit.
 - The boundary checker is itself under test (fixture violations must fail the gate) so the rule cannot silently weaken.
-
-
-
-

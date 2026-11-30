@@ -1,6 +1,6 @@
 # Brief - 490 Prescription-pending workspace empty state
 
-**Ticket:** #490 · **Parent:** #479 · **Refreshed:** 2026-09-19
+**Ticket:** #490 ï¿½ **Parent:** #479 ï¿½ **Refreshed:** 2026-09-19
 **Reading surface:** ~5.5K tokens (budget 10K) - within budget
 
 ## Scope
@@ -44,7 +44,3 @@ AC:
 - Blockers #480, #481, #487 must land (dual grants, upload route, distinct codes).
 - Manual authoring is load-bearing for ADR-0015 ("an AI outage never strands a patient's visit") - it must be reachable from the UI.
 - The error-code mapping is the core fix for the confusing "Could not generate the AI draft", not cosmetic.
-
-
-
-

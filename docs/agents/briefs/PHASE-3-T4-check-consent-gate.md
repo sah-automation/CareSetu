@@ -39,7 +39,3 @@ For this ticket: `npm run lint`, `npm run typecheck`, `npm run test:unit:backend
 - Signature returns FOUR fields (extends the documented three) so receipts can cite id+version - do not drop back to three.
 - Cache invalidation hooks fire from T3's grant/revoke paths - coordinate by consuming the same facade seams, not by cross-module imports.
 - The ADR should record: standing-grant model, fail-closed rule, four-field signature, cache keying + invalidation contract, and that this hot-path contract binds Phases 7-9.
-
-
-
-

@@ -42,7 +42,3 @@ Acceptance criteria:
 
 - Doctor edits win over AI-extracted values in the reviewed copy; the confirming change-list + attribution + timestamp must be persisted.
 - low_confidence (structuring_confidence < 0.70 or missing) is the structural hard gate into Reviewed - no attributed review action, no Reviewed, and never Final unreviewed.
-
-
-
-

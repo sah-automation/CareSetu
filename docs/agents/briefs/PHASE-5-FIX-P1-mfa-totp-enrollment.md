@@ -55,7 +55,3 @@ Acceptance criteria (from #272):
 - The app builds `SessionFacade` with `mfa_secret_key` (main.py:146). The enroll route needs the same key to encrypt. Reuse `encrypt_secret(secret, key)` where key comes from the same config the session facade already consumes.
 - Follow the repo's `_FakeResult` / `_FakeScalar` mock idiom in unit tests; do not sleep real time - pyotp time/window can be controlled for determinism.
 - Parent for all Phase-5 review-fix briefs is #243 (the Phase-5 spec). This ticket's proposals were drawn from the code-review finding P1.
-
-
-
-

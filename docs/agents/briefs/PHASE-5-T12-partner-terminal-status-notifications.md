@@ -56,7 +56,3 @@ Acceptance criteria (verbatim from #255):
 - Handler pattern mirrors `modules/audit/adapters/__init__.py`: register the payload model for each partner terminal event, register a ledged `record_consumed_event`-guarded handler that calls `NotifyFacade.send_with_fallback`. The notify-dedup handling follows T11's idempotency (a redelivered event is a no-op).
 - Landing in notify's own `register_handlers` keeps module isolation (partner never imports notify; the notify-facing handler subscribes to partner bus events).
 - Prior art: ADR-0009 fallback chain, the audit module's consumer-handler pattern (PHASE-4 T4, #239).
-
-
-
-

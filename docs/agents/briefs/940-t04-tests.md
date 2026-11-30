@@ -43,6 +43,3 @@ Acceptance criteria (verbatim from ticket):
 - Good tests assert external behavior only (user-visible labels, button states, error text, API call args), not implementation details or CSS class names.
 - The single save button replaces per-row `settings-ai-save-<key>` buttons; update any test/e2e references to those testids (#936 Further Notes).
 - E2E keeps serial mode and 6-minute timeout; backend requires a live operator identity (bootstrap seed + TOTP) - skips if unreachable.
-
-
-

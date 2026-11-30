@@ -39,7 +39,3 @@ Acceptance criteria:
 - The round-trip uses a synthetic event (`phase1.round_trip`) in a throwaway schema - no real module, no registry addition.
 - This is the contract that #22 (T3a) and #23 (T3b) extend; keep the test as the seam's external-behavior proof.
 - Baselines verified green on 2026-08-10.
-
-
-
-

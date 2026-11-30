@@ -38,6 +38,3 @@ Acceptance criteria (verbatim from ticket):
 
 - The fix is shared by all frontend `request` callers, so the full frontend unit suite is the regression gate (called out in #936's Further Notes).
 - `envelope.message` must carry the real reason; callers already read `error.message || ai.saveErrorExpected` for ApiError instances, so unwrapping `detail` is sufficient.
-
-
-

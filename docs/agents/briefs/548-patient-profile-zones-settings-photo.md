@@ -44,7 +44,3 @@ AC:
 - Navigate a `health_background` grant appears in the grants list like any other scope (necessary so it can be revoked); the revoke must work for it exactly like the others.
 - Data export/delete are copy-only "coming soon" leads - no backend work, no dead buttons beyond a disabled/marked state.
 - No em-dashes anywhere (lint-gated); use simple dashes.
-
-
-
-

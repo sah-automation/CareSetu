@@ -45,7 +45,3 @@ Acceptance criteria:
 - Idempotency is ledger-first: a replayed intake.captured event_id yields exactly one pre_summary.
 - Budget meter and consent gate are wired here but their enforcement/egress paths land in T11 - do not implement the hard stops in this ticket.
 - Handler failures must never surface as a user-visible error to the patient (degrade, don't error).
-
-
-
-

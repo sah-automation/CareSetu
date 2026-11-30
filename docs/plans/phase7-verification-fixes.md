@@ -195,7 +195,3 @@ After all fixes:
 - `npm run test:unit:frontend` should pass (all Phase 7 frontend tests green)
 - `npm run lint` should pass (pre-commit hooks green)
 - `npm run migration-check` should remain green (no schema changes)
-
-
-
-

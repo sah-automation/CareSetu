@@ -50,7 +50,3 @@ The prescription-drafting leg is the one AI task type that writes no AI job row 
 - Failure metering is the subtle part: a provider failure can still have burned tokens. Decide from the gateway's result type whether a failure carries usage, and record what it actually knows. Do not invent a token count.
 - Do not touch the third-draft cap or the consent gate. A metering change that alters when a draft is allowed is a different ticket.
 - Downstream, #723 asserts `draft` appears in the new per-job spend rows. That proof depends on this ticket landing first.
-
-
-
-

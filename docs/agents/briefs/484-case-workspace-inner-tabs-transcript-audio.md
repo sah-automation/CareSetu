@@ -1,6 +1,6 @@
 # Brief - 484 Case workspace inner tabs + transcript + audio
 
-**Ticket:** #484 · **Parent:** #479 · **Refreshed:** 2026-09-19
+**Ticket:** #484 ï¿½ **Parent:** #479 ï¿½ **Refreshed:** 2026-09-19
 **Reading surface:** ~5.5K tokens (budget 10K) - within budget
 
 ## Scope
@@ -46,8 +46,4 @@ AC:
 
 - The health of the doctor read mirrors `get_doctor_pre_summary`'s assigned-partner predicate; the media bytes come from the existing stream route, no new upload/stream surface.
 - `IntakeDetailView.transcript` / `MediaRefView` already carry everything the tab needs - the work is exposing them on the doctor side and rendering them.
-- Prototype `case-workspace.html` §6.2a is the binding visual spec for the pre-summary tab.
-
-
-
-
+- Prototype `case-workspace.html` ï¿½6.2a is the binding visual spec for the pre-summary tab.

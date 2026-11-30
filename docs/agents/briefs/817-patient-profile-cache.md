@@ -48,6 +48,3 @@ Acceptance criteria (verbatim):
 - A caller-supplied connection means the caller has its own transaction/consistency needs; bypass both read and write.
 - Invalidate on save, photo update, and photo delete. Best-effort: a missed invalidation is bounded by the TTL.
 - Do not log profile fields or identifiers.
-
-
-

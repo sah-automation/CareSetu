@@ -42,7 +42,3 @@ Acceptance criteria (from #266):
 - `partner_credentials` has no status column - the round is in `partner_verifications`. Find the FK/round linkage (each `partner_credentials_id` may map to a round via `partner_verifications.credentials` or a join) and restrict to the current round.
 - US-27 credential re-submission: keep the `re_submission_count` increment and the appeal-vs-resubmit distinction intact (appeal is a distinct path that does NOT advance the throttle - T09 brief).
 - After the fix: a partner who was previously rejected for type X can RE-OFFER type X in a fresh round without tripping the duplicate gate. That is the acceptance pivot.
-
-
-
-

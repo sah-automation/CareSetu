@@ -45,7 +45,3 @@ Restyle the provider & credentials block as the first visually distinct grouped 
 - The riskiest regression is testid drift: preserve every existing `data-testid` verbatim.
 - No new dropdown/switch primitives; keep the section's established control styling, improved for alignment and spacing.
 - Link the brief from ticket #930 and apply `ready-for-agent` once done.
-
-
-
-

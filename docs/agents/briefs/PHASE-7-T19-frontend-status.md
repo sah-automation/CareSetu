@@ -40,7 +40,3 @@ Acceptance criteria:
 
 - Four statuses map 1:1 onto the backend machine status values from T02: Captured / Structuring / Ready for Review / Recapture needed (Recapture needed surfaces the re-record/forced-text path).
 - Continue affordance appears only when the pre-summary is ready (Ready for Review), leading into consultation booking (Phase 8 boundary).
-
-
-
-

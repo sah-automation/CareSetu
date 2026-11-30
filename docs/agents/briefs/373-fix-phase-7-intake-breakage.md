@@ -68,7 +68,3 @@ Acceptance criteria (from ticket D1..D6):
 - D4 facade method signature suggestion: `get_intake_media(intake_id, media_ref_id, caller_id, caller_role)` returning decrypted bytes after ownership/doctor authorization; store gains a decrypt method mirroring `save` (read `<root>/<ref>`, nonce-prepended AESGCM decrypt).
 - Route inventory assertion in `test_app_shell.py:63-138` must add the new playback path or it fails.
 - Related briefs: #352 (T08 media store), #357 (T13 doctor review route), #344 (Phase 7 spec) - all prior art for the seams named here.
-
-
-
-

@@ -57,7 +57,3 @@ Make `GET /v1/me` answer any authenticated principal (patient/partner/operator) 
 - The three backend access-denial 403 unit tests and the one integration test all use the unknown `superadmin` scope against `/v1/me`. After the change, `superadmin` on `/v1/me` returns `200 roles: []` - do not keep using `/v1/me` for the 403-audit seam.
 - The `iam_sessions.scope` column is populated with the minted scope at session creation, so it is a reliable source for the refresh re-derive.
 - Commit only this ticket's files; leave the unrelated uncommitted `config.py` / frontend wizard changes already in the working tree untouched.
-
-
-
-

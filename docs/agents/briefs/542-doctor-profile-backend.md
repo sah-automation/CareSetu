@@ -45,7 +45,3 @@ AC:
 - New partner fields (experience, languages, about, availability, notification prefs, photo key) extend the partner record via an additive migration; the consultation fee stays in the existing `consultation_fee_paise` column - do not add a second fee surface.
 - The public `ProviderProfileView` and `search_directory` contract must be byte-unchanged; the private projection is a superset read of the same row (respect ADR-0011: nothing private reaches the public read model).
 - No em-dashes anywhere (lint-gated); use simple dashes.
-
-
-
-

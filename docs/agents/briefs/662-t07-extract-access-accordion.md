@@ -49,7 +49,3 @@ Acceptance criteria:
 - The fetch stays owned by the component (per spec), gated on the record's patient id exactly as today; the record page passes no access data.
 - Ordering with #670 (label rendering): either order works. If #670 lands first, extract the already-fixed rendering; if this lands first, #670 edits the extracted component (which also benefits the homepage).
 - Preserve `access-history`/`access-history-rail`, list/entry/loading/consent-log-link variants, and error/retry hooks exactly.
-
-
-
-

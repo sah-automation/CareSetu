@@ -85,7 +85,3 @@
 3. No alert, no hook, no notification wiring now. Real cost in `ai_jobs` is the signal; Phase 14 builds its dashboard/alert off that SQL aggregate.
 4. Keep the budget `Settings` knob (`ai_monthly_budget_paise`) so a cap can be reintroduced later without a rewrite.
 5. Record the deviation from spec #344 ("hard stop: budget exhausted => no new AI calls") and PRD NFR-001 in the roadmap decision-note area and the budget-meter docstring; update the budget-meter tests that currently assert the hard-stop gate.
-
-
-
-

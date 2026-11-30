@@ -1,6 +1,6 @@
 # Brief - 471 F014-T11 E2E: partner register-and-login loop
 
-**Ticket:** #471 · **Parent:** #460 · **Refreshed:** 2026-09-17
+**Ticket:** #471 ï¿½ **Parent:** #460 ï¿½ **Refreshed:** 2026-09-17
 **Reading surface:** ~7K tokens (budget 10K) - within budget
 
 ## Scope
@@ -41,7 +41,3 @@ Acceptance criteria (verbatim from ticket):
 - Demo read-back parity means NO new demo plumbing for partners: the mock SMS read-back (`/v1/auth/dev/otp`) is phone-keyed and the demo banner surfaces the code the same way for both roles - the partner loop should reuse `readMockOtp` and the same selectors.
 - The "returns" leg simulates a returning partner: end the partner sign-in (persist the phone), open a fresh context (browsers do not leak sessions per the existing per-test-context pattern), go to `/staff/login`, sign in on the partner side with phone + code, and assert the state-correct landing (waiting screen for a not-yet-activated doctor).
 - Demo banner copy is byte-stable (pinned literal) - if the partner banner must differ, do not change the shared literal; keep both roles rendering `/^Demo OTP: \d{6}$/`.
-
-
-
-

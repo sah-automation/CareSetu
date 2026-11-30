@@ -14,11 +14,7 @@ export type IntakeLanguage = "hi" | "en";
 
 /** Backend intake lifecycle status values (state_machine.py IntakeStatus). */
 export type IntakeStatus =
-  | "captured"
-  | "structuring"
-  | "ready_for_review"
-  | "re_record"
-  | "failed";
+  "captured" | "structuring" | "ready_for_review" | "re_record" | "failed";
 
 export interface MediaUploadRef {
   object_key: string;

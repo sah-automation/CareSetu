@@ -1,11 +1,11 @@
 # Brief - 485 Patient Find page + Inbox coming-soon nav
 
-**Ticket:** #485 · **Parent:** #479 · **Refreshed:** 2026-09-19
+**Ticket:** #485 ï¿½ **Parent:** #479 ï¿½ **Refreshed:** 2026-09-19
 **Reading surface:** ~5K tokens (budget 10K) - within budget
 
 ## Scope
 
-The patient shell stops lying about navigation: `/patient/find` becomes a real authed directory-browse page reusing the verified-directory client and provider cards (blueprint §5.3), with "Book consultation" deep-linking into the intake pick step when an intake is in progress. "Inbox" is dimmed as coming-soon until Phase 13 (`FEAT-019`/`MOD-010`); "Bookings and Orders" stays coming-soon by design. After this, no patient nav item 404s and no dead nav item navigates.
+The patient shell stops lying about navigation: `/patient/find` becomes a real authed directory-browse page reusing the verified-directory client and provider cards (blueprint ï¿½5.3), with "Book consultation" deep-linking into the intake pick step when an intake is in progress. "Inbox" is dimmed as coming-soon until Phase 13 (`FEAT-019`/`MOD-010`); "Bookings and Orders" stays coming-soon by design. After this, no patient nav item 404s and no dead nav item navigates.
 
 AC:
 
@@ -42,9 +42,5 @@ AC:
 ## Handoff notes
 
 - Inbox pending Phase 13 (`FEAT-019`/`MOD-010`); bookings pending Phase 9 - dim them, do not build pages.
-- Blueprint §5.3 is the binding spec for the authed Find Care page; "Book consultation" resumes an in-progress intake's pick step, not a fresh physician-pick flow.
+- Blueprint ï¿½5.3 is the binding spec for the authed Find Care page; "Book consultation" resumes an in-progress intake's pick step, not a fresh physician-pick flow.
 - `DirectoryBrowser` may need a booking/`onSelect` seam or a wrapper in the patient page - check `lib/directory/links.ts` and the pick-page continuation target before extending the shared component.
-
-
-
-

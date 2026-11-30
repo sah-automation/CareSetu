@@ -35,7 +35,3 @@ The trust view ("Who accessed my record", `FEAT-003`) listed the patient's own r
 - The "record access" regulated-act category in `error-handling-observability.md` §4 and `security-phii-standards.md` §6 is unchanged in name but now means counterparty record access in practice - owner self-reads are simply not ledgered ("Making owner-read audit retention configurable" was explicitly rejected in spec #662 out-of-scope: owner reads are simply not ledgered).
 - The purge is irreversible; the no-op downgrade is deliberate.
 - The integration suite seeds and proves the view via counterparty reads; owner-read tests assert zero rows instead of rows.
-
-
-
-

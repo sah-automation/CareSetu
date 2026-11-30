@@ -48,7 +48,3 @@ Acceptance criteria (from ticket):
 - The `FeaturedDoctor` type today carries a `consultType` field that the PRD drops ("consultation type" is not a field) - the Phase 6 card passes only type, specialty (doctors), area, distance, verified. Do not perpetuate `consultType` into the new directory surface.
 - `prototype/PLAN.md` review outcomes are binding decisions; where the blueprint and prototype conflict, follow the prototype for pixel-level shape and the PRD for behavior.
 - Only `[Active]` partners with valid credentials render; the verified badge on the card must match the backend tick (card is not shown when tick is false).
-
-
-
-

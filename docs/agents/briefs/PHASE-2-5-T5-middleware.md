@@ -47,7 +47,3 @@ Acceptance criteria (verbatim):
 - The `next.config` matcher should exclude static assets (`_next/static/*`, `_next/image/*`, `favicon.ico`, etc.) to avoid unnecessary middleware execution.
 - The middleware runs in the Edge Runtime - it cannot use Node.js APIs. Use `NextRequest.cookies.get()` to read the cookie.
 - Route patterns: protected = `/patient/:path*`, `/partner/:path*`, `/operator/:path*`; public = `/`, `/login`, `/choose-role`, static assets.
-
-
-
-

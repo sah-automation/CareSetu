@@ -55,7 +55,3 @@ Acceptance criteria (from ticket):
 - The reject-of-active path > close-out transition is the WI-1 convergence; do NOT re-implement the stamp/deindex/event/flush choreography in this sub-facade.
 - Reworked graph note: WI-3 (#336) was formerly blocked by the WI-2 operator-gate+directory pair; it now blocks on #332 (registration) and #337 (directory) only.
 - Re-export the sub-facade's result models through the coordinator for backward compat.
-
-
-
-

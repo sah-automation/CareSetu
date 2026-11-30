@@ -1,6 +1,6 @@
 # Brief - 447 BE: doctor review queue read
 
-**Ticket:** #447 · **Parent:** #438 · **Refreshed:** 2026-09-16
+**Ticket:** #447 ï¿½ **Parent:** #438 ï¿½ **Refreshed:** 2026-09-16
 **Reading surface:** ~2.2K tokens (budget 10K) - within budget
 
 ## Scope
@@ -38,7 +38,3 @@ AC:
 
 - Depends on #443's assignment write - without it there is no assignment data; if #443 is not merged yet, this ticket cannot start (blocker is wired).
 - Do not merge the case list into this endpoint; the console merges the two lists client-side.
-
-
-
-

@@ -41,7 +41,3 @@ Acceptance criteria (from #268):
 - The docstring promise lives only in `partner/domain/events.py:110` + `audit/domain/consumer.py:250` + `iam/domain/consumer.py:52`. Decide with the spec: either add a `deleted_at`/`cleanup_due_at` timestamp on `partner_credentials` rows that the periodic (Phase-6) scanner clears, or make the `credential_invalidated` event carry a scheduled-removal signal. Do NOT build a new background scanner in this ticket unless the spec explicitly demands it (the "deliberately no scanner" doctrine applies - confirm).
 - Keep the non-permanent case: if the profile is NOT being permanently rejected, still mark invalid but do not delete artifacts (US-27's 30-day window applies to permanent rejection).
 - The `credential_id=None` at 949-958 is the concrete defect to fix first; round semantics from #266 (#263-#266 are round-gating peers - coordinate if both land) determine WHICH credential id to emit.
-
-
-
-

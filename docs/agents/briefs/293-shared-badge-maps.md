@@ -41,7 +41,3 @@ Extract the byte-identical `TYPE_BADGE`/`STATUS_BADGE` maps from the operator qu
 - The `STATUS_BADGE` map has inconsistent casing: `"Under Verification"` is Title Case while `verified`/`rejected` are lowercase. The `statusKey()` normalizer should map all backend status strings to stable lowercase keys.
 - The detail page also has a `CREDENTIAL_STATUS` map (lines 48-52) with `verified`/`pending`/`expired` - decide whether to include it in the shared module.
 - The shared module could live at `apps/frontend/src/components/operator/badges.ts` or `apps/frontend/src/lib/partner/status.ts`.
-
-
-
-

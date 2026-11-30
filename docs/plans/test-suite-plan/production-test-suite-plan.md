@@ -179,7 +179,3 @@ python scripts/live_smoke.py   # live production smoke (after T4, needs .env val
 ```
 
 CI (`ci.yml`) runs the full deterministic set on every PR and merge; `deploy.yml` adds the live verification; `nightly.yml` and `backup-drill.yml` add the scheduled regression and DR drill.
-
-
-
-

@@ -51,7 +51,3 @@ Acceptance criteria:
 - Until #393 feeds bytes, a real voice intake against this adapter fails closed -> the #386 degrade path keeps it non-blocking. This ticket alone must not regress anything today.
 - Record per-call usage on the result so the pipeline's budget metering can account for ASR spend.
 - Egress: the decrypted clip + declared context (language/age_range/sex) only - never any identity/full-record field (NFR-SEC-006).
-
-
-
-

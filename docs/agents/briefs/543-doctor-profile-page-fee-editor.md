@@ -44,7 +44,3 @@ AC:
 - Public-directory preview is a read-only link to the unchanged public projection - no editing surface this batch.
 - Nav un-soo mirrors #541; both flip doctor-chrome entries that #538 left `soon`.
 - No em-dashes anywhere (lint-gated); use simple dashes.
-
-
-
-

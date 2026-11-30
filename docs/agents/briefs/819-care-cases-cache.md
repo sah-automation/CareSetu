@@ -47,6 +47,3 @@ Acceptance criteria (verbatim):
 - Keys: list by doctor identity; detail by doctor plus case identity.
 - Invalidate best-effort on every care-case mutation and from the care outbox consumer when a case is born or changes stage. A missed invalidation is bounded by the TTL.
 - Do not add clinical text or free-text fields to the cached payload.
-
-
-

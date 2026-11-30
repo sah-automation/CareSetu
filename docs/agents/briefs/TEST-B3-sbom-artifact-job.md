@@ -37,7 +37,3 @@ Acceptance criteria (verbatim):
 - Frontend SBOM is generated from the workspace root lockfile (`package-lock.json`); run it from `apps/frontend` so `@cyclonedx/cyclonedx-npm` resolves the workspace's dependency graph.
 - The `scan` job (gitleaks/bandit/pip-audit/npm audit) must remain byte-for-byte unchanged - this ticket only ADDS an sbom job.
 - No secrets are needed; the job never touches the auth surface or a live instance.
-
-
-
-

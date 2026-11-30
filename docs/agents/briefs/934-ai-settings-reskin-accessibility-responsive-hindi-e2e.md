@@ -52,6 +52,3 @@ The reskin's cross-cutting closeout: visible labels associated with every contro
 - The parity assertion is deliberately lightweight: every new English key must have a Hindi counterpart, keys with arguments keep the same shape in both languages.
 - The e2e spec is serial-mode with a 6-minute timeout; keep that shape.
 - Link the brief from ticket #934 and apply `ready-for-agent` once done.
-
-
-

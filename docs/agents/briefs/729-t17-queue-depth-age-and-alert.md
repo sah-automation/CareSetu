@@ -50,7 +50,3 @@ Show how much work is queued and how old the oldest queued item is. Queue depth 
 - "Recent activity", never "concurrency", in the API field name as well as the label. Both are named criteria. The real concurrency gauge lives in the tracing backend and is a link, not a number stored here.
 - The enqueue event fires when work **enters** the pipeline. Publish it in the same transaction as the work item's creation, and register it in the event registry in this ticket.
 - #734 adds the remaining reliability alert kinds on top of this ticket's queue-age alert; #738 renders depth and age.
-
-
-
-

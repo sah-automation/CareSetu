@@ -47,7 +47,3 @@ AC:
 - i18n is typed-per-locale objects: add the block to `en`, mirror in `hi`, and let `dictionaries.test.ts` gate parity. Parameterized strings are functions; keep arity equal across locales.
 - The 5-second countdown is a deliberate product decision in the parent spec ("opening your dashboard in 3...2...1").
 - No em-dashes anywhere (lint-gated); use simple dashes.
-
-
-
-

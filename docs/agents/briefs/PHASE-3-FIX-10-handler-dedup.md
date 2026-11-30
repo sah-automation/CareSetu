@@ -1,6 +1,6 @@
 # Brief - FIX-10 Deduplicate event handler boilerplate in health module
 
-**Ticket:** #230 · **Parent:** #209 · **Refreshed:** 2026-08-25
+**Ticket:** #230 ï¿½ **Parent:** #209 ï¿½ **Refreshed:** 2026-08-25
 **Reading surface:** ~4K tokens (budget 10K) - within budget
 
 ## Scope
@@ -46,7 +46,3 @@
 - The helper should accept: `envelope`, `payload_class`, and a `handler_fn(connection, payload)` callback
 - The helper handles the boilerplate; the callback only does the unique work
 - Consider: should the helper also handle `_ensure_record_shell`? Most handlers need it, but consent handlers don't.
-
-
-
-

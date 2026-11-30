@@ -44,7 +44,3 @@ Acceptance criteria:
 
 - Capture durability is structural: the row + outbox event commit in one local transaction, so a later AI failure never rolls back the intake.
 - request_rx_draft is a declared contract stub only - no behavior, Phase 8 makes it live.
-
-
-
-

@@ -51,7 +51,3 @@ Acceptance criteria:
 - Egress discipline mirrors the structure leg: the request carries the audio clip reference plus minimal `AiEgressContext` (language/age_range/sex) - never raw bytes stored elsewhere, never patient identity (NFR-SEC-006).
 - Groq `/audio/transcriptions` is the freemium default tier (model `whisper-large-v3-turbo`); Gemini fallback flows through the existing primary+secondary fallback chain.
 - NFR-001 budget metering is the pipeline's concern (budget gate runs before both legs) - the adapter only needs to report per-call usage on the result so metering can account for ASR spend.
-
-
-
-

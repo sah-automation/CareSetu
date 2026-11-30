@@ -40,7 +40,3 @@ None - can start immediately.
 - Docs and registry only.
 - Do not build a webhook receiver.
 - Read only the named sections and grep for interfaces by name. Do not read whole files, unrelated modules, or generated files.
-
-
-
-

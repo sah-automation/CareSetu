@@ -1,6 +1,6 @@
 # Brief - FIX-4 Deduplicate ErrorEnvelope across adapter modules
 
-**Ticket:** #224 · **Parent:** #209 · **Refreshed:** 2026-08-25
+**Ticket:** #224 ï¿½ **Parent:** #209 ï¿½ **Refreshed:** 2026-08-25
 **Reading surface:** ~4K tokens (budget 10K) - within budget
 
 ## Scope
@@ -48,7 +48,3 @@ Single `ErrorEnvelope` model shared by all three adapter modules (consent, healt
 - The shared model should have: `code: str`, `message: str`, `trace_id: str`, `details: dict[str, object]`
 - All three modules use the same shape - just move one to `app/gateway/errors.py` and update imports
 - The `error_response` function in `app/gateway/errors.py` already uses a similar envelope - check if it can be reused or if a separate model is needed
-
-
-
-

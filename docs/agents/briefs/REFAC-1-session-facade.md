@@ -60,7 +60,3 @@ Total: ~6.9K tokens
 - The coordinator `IamFacade` keeps its existing constructor signature. Internally it creates `SessionFacade` and delegates `issue_session`, `validate_token`, `refresh_session` to it.
 - `IdentityGuardState` and `_lock_identity_row` stay in `facade.py` for now - they move to `domain/shared.py` in REFAC-2.
 - The `_lock_identity_by_id` helper is used by `refresh_session` (line ~800). It needs to move to `SessionFacade` or be accessible from it. Since `_lock_identity_by_id` is also used by `emit_access_denied` (stays on coordinator), the simplest approach is to keep it as a module-level function in `facade.py` that both the coordinator and `SessionFacade` import.
-
-
-
-

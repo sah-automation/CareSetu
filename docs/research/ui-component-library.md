@@ -70,7 +70,3 @@ The existing shell needs **no rewrite** - adoption is additive, component by com
 3. Keep the EN/Hindi string layer app-owned (shadcn adds no translations); use React Aria-based internationalized inputs for DOB/appointment fields.
 4. Add a CI bundle-size check against the NFR-003 1.5 MB page budget (e.g., `@next/bundle-analyzer` + a hard budget assertion) so every adopted component's cost is visible at PR time. The profile route is inside the budget gate; the two Radix dependencies represent the only new client-side runtime weight in this change.
 5. Revisit the Base UI default decision (and the Tailwind v4 migration) as separate future tickets, not bundled into adoption.
-
-
-
-

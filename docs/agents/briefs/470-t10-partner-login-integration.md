@@ -1,6 +1,6 @@
 # Brief - 470 F014-T10 Integration: full partner login loop on live Postgres
 
-**Ticket:** #470 · **Parent:** #460 · **Refreshed:** 2026-09-17
+**Ticket:** #470 ï¿½ **Parent:** #460 ï¿½ **Refreshed:** 2026-09-17
 **Reading surface:** ~7K tokens (budget 10K) - within budget
 
 ## Scope
@@ -43,7 +43,3 @@ Acceptance criteria (verbatim from ticket):
 - Shared-phone dual-role proof: a phone that later becomes a patient must (a) produce no patient role grant and no `patient.verified` envelope from any partner login/verify/session step, and (b) REQUIRE the separate patient registration/verify act to mint a patient session.
 - The throwaway-schema fixture means each test runs on its own Postgres schema then drops it - use it for the loop; re-seed `seed_daltonganj_service_area` if the truncate wipes it (registration defaults a partner without a declared area to Daltonganj).
 - Sequence AFTER #464-466 merge; the loop exercises the OTP machine through real `MockSmsAdapter` + the dev read-back or direct challenge - keep it at the seam, no shortcut seeds.
-
-
-
-

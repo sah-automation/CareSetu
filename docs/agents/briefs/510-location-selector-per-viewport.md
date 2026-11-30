@@ -55,7 +55,3 @@ Acceptance (from the ticket's Decision + Solution sections):
 - **Keep the one-per-viewport invariant:** top-bar chip is `hidden lg:inline-flex`, feed chip is `inline-flex lg:hidden`. Both are the same `LocationChip` component with a different `placement` and responsive wrapper. The find page mounts the mobile-only feed chip at the top of its content, above the continuation banner, so its position stays stable across patient pages; do NOT add a shell-level mobile chip (that would land above the Home greeting and break the PROTO-2.7 reading order).
 - **No new seams, data routes, or strings:** the chip reads the profile draft `area` via `useOptionalProfile` (existing #501 seam); the picker persists through `updateDraft`. Changing location on Find Care flows through the same draft that drives the default area filter.
 - No blocking or sibling-ticket dependencies are open; #510 is unblocked. Prior home rework briefs (#499-#509) in this same `briefs/` dir provide acceptance context if needed, but the slices here are self-contained.
-
-
-
-

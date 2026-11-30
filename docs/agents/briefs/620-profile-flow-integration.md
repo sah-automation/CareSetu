@@ -70,7 +70,3 @@ Acceptance criteria:
   - **ADR-0012 (directory indexed per partner, one geo point)** - the decision this change amends: the entry carries "the partner's practice location **as recorded at registration**". #620 is the seam that proves the amended behaviour, and ADR-0021 supersedes this one.
   - **ADR-0002 (transactional outbox as the async seam)** - why operator approval writes the directory entry in the same transaction as the credential stamps, and why the test drives the real approve route rather than inserting an index row.
 - **Judgement call while mapping the surface.** The ticket body names "the provider profile integration suite, for the operator-approval helpers". On the live tree that suite seeds profile, credential and index rows directly through `_seed_partner` rather than approving through an operator; the operator-approval helper actually lives in the directory-search suite (`_activate_partner`) and the HTTP one lives in the partner-login-full-loop suite (`_operator_approve`). The read-list points at both real locations instead. The provider-profile suite is still on the list, for the fixture pair and for the visibility-gate assertions the declared-band work must not break.
-
-
-
-

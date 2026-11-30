@@ -43,7 +43,3 @@ Acceptance criteria (from #321):
 - Pure mechanical refactor inside the partner facade; if a convenience helper is added to `directory_cache.py`, it must live there, not in another module.
 - No behaviour change is allowed - the suites (especially namespace-only flush + silent-failure fallback) are the proof. Do not "improve" the flush semantics.
 - The sweep flush is once-per-pass already (not per-credential); keep that cadence.
-
-
-
-

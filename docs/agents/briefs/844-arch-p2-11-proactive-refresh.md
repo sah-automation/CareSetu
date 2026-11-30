@@ -50,6 +50,3 @@ Acceptance criteria:
 - Tolerate benign races across tabs; do not add a cross-tab lock. One timer per provider instance is the contract.
 - Use fake timers in tests. Assert the refresh timing, the token persistence, the next schedule, and cleanup on logout. Assert the hint cookie value is unchanged.
 - Do not log tokens, phone numbers, or patient identifiers.
-
-
-

@@ -40,7 +40,3 @@ Acceptance criteria (from #277):
 - Confirmed dead: `prefilter.py` uses `ALLOWED_CREDENTIAL_TYPES_BY_PARTNER` only; the `REQUIRED_...` dict has no consumers. Safe to delete.
 - Leave the `CredentialType` enum and `ALLOWED_CREDENTIAL_TYPES_BY_PARTNER` untouched - the pre-filter depends on them.
 - Parent for all Phase-5 review-fix briefs is #243. Finding drawn from the code-review S4.
-
-
-
-

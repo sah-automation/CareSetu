@@ -50,6 +50,3 @@ Baseline note (2026-11-02): `npm run test:unit:backend` passed (4341 passed, 2 s
 - Report findings before fixing. Fix confirmed defects only. Do not expand scope into Phase 1, Phase 3, or out-of-scope surfaces.
 - Re-run every gate after the fixes. If a gate fails for a pre-existing reason, record it clearly and separate it from ARCH-P2 regressions.
 - Do not close the parent issue #827 or modify its scope.
-
-
-

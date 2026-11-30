@@ -45,7 +45,3 @@ Verified green 2026-08-11 (240 passed; mypy clean).
 - Env parsing is plain `os.environ.get` over a frozen dataclass - no new dependencies (cost floor `NFR-001`).
 - Both stubs disabled by default; enable flags live in `Settings`. Wiring must be present so Phase 2 only flips the flags.
 - The `Principal` shape is the durable contract: typed Pydantic model carrying caller identity (subject + roles) for the Phase 2 RBAC edge checks.
-
-
-
-

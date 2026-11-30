@@ -61,7 +61,3 @@ Acceptance criteria:
 - The intake module's error handler pattern matches `register_gateway_error_handlers` in `app/gateway/errors.py` - follow that pattern for the new `SQLAlchemyError` handler.
 - Pre-summary polling should use the same constants as voice/text submit pages: `INTAKE_POLL_INTERVAL_MS` (2000ms) and `MAX_INTAKE_POLLS` (15).
 - The `error_response()` function in `app/gateway/errors.py` is the single funnel for all rejection envelopes - use it for the new handler.
-
-
-
-

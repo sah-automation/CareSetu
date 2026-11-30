@@ -34,7 +34,3 @@ Resolution must produce: the operator nav map with key screens at wireframe-desc
 - Operator is an internal, desktop-leaning console - density is acceptable here unlike patient surfaces; still respect the page budget.
 - Activation gating is trust-critical: reject-with-specific-reason is a PRD acceptance scenario (`FEAT-014` edge case) - the rejection-reason capture is part of this IA.
 - Audit viewing is read-only; tamper verification exists backend-side (`PHASE-4`) - note any status indicators the UI should surface as implications.
-
-
-
-

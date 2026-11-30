@@ -47,6 +47,3 @@ Acceptance criteria:
 - Replace only the cases read. The dashboard has other reads; do not migrate them here.
 - Keep the local skeleton, error banner, retry callback, empty state, and card render unchanged.
 - Ticket #843 wires invalidation after review finalization and stage changes.
-
-
-

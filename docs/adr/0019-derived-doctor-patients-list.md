@@ -45,7 +45,3 @@ One asymmetry is deliberate: the entry-keyed consented reads (`read_consented_hi
 - Care loops work naturally: patients returning to the same doctor stay listed and reconnect without a re-grant ceremony.
 - The doctor console seam stays a read-side composition facade with no schema of its own (registered as `MOD-012`); the derivation logic is unit-testable against the two existing facades.
 - **Registered exception to `coding-standards.md` §2 / ADR-0003:** a data module owns exactly one of the eleven private schemas; `MOD-012` owns none because it serves only derived reads over other modules' facades. This is a registered, explicit exception - the standard itself is unchanged, and any future schema-bearing console feature re-lands in the owning domain module or extends `MOD-012` to a real schema under a fresh ADR.
-
-
-
-

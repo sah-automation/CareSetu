@@ -43,7 +43,3 @@ Acceptance criteria:
 - Measurement approach (from parent #16): build (`next build` via the workspace), serve (`next start` on a local port), fetch each channel's HTML with `Accept-Encoding: identity` (page weight is measured uncompressed), parse the HTML for external JS (`<script src>`) and CSS (`<link rel="stylesheet">`) assets, fetch each asset, sum bytes, assert each channel's total <= 1.5 MB (1,572,864 bytes).
 - Script lives at `scripts/measure-pages.cjs` and must be cross-platform (Node 24 in CI on Linux; Windows locally). Kill the `next start` process tree in a `finally` (taskkill /T /F on win32).
 - Baselines verified green on 2026-08-11; `next build` outputs the three static routes + `/_not-found`.
-
-
-
-

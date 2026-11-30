@@ -1,6 +1,6 @@
 # Brief - 487 AI draft gating + distinct backend error codes
 
-**Ticket:** #487 · **Parent:** #479 · **Refreshed:** 2026-09-19
+**Ticket:** #487 ï¿½ **Parent:** #479 ï¿½ **Refreshed:** 2026-09-19
 **Reading surface:** ~5K tokens (budget 10K) - within budget
 
 ## Scope
@@ -43,7 +43,3 @@ AC:
 - Blocker #480 (dual grants) must be merged - the `prescriptions`-scope read can only pass once the grant exists.
 - Real-provider drafting is out of scope; the OpenAI-compatible `draft_rx` stub stays as-is.
 - The frontend message mapping is ticket #490 - this ticket only makes the codes exist at the backend boundary.
-
-
-
-

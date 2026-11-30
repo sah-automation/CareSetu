@@ -1,6 +1,6 @@
 # Brief - 442 BE: low-confidence one-action finalize
 
-**Ticket:** #442 · **Parent:** #438 · **Refreshed:** 2026-09-16
+**Ticket:** #442 ï¿½ **Parent:** #438 ï¿½ **Refreshed:** 2026-09-16
 **Reading surface:** ~2.7K tokens (budget 10K) - within budget
 
 ## Scope
@@ -39,7 +39,3 @@ AC:
 
 - The machine change is small: the review action's selection must emit the finalize transition for low-confidence inputs (today the transition exists but nothing issues it).
 - Attribution (timestamped review record) must not be weakened - the gate stays a real doctor action.
-
-
-
-

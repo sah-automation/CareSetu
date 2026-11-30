@@ -38,7 +38,3 @@ Acceptance criteria (verbatim):
 - The scan runs against the already-booted local stack (Playwright webServer boots frontend on :3000 + backend on :8000) - no new boot harness.
 - The wizard renders `null` until hydration (`flow.state.hydrated`), and the demo banner only shows in `NEXT_PUBLIC_DEMO_MODE=true` - run the axe assertions only after the target stage is visible, mirroring how the existing spec waits on headings/buttons.
 - No ci.yml shape change: the assertions ride the existing e2e job.
-
-
-
-

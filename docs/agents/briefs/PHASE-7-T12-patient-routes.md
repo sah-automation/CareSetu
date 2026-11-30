@@ -42,7 +42,3 @@ Acceptance criteria:
 - Doctor identity today is a partner_type value (`partner_type: Literal["doctor", ...]`), not a separate RBAC scope; patient routes reject partner/doctor-scope callers via `require_patient` guard, consistent with `apps/backend/app/gateway/rbac.py`.
 - Route-boundary tests stub the facade via `app.state.intake_facade = Stub...` on the TestClient - mirror `tests/unit/test_partner_register_route.py` (lines ~57-76).
 - Routes are thin: read facade from app state, delegate, no business logic.
-
-
-
-

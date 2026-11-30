@@ -51,7 +51,3 @@ Blocked by: #4 (encrypted key storage), #6 (key write path), #7 (AI & LLM sectio
 - Writes call `writeSetting("ai.api_key", value)` then `settingsRead.reload()` to flip the status badge.
 - Plaintext is never rendered: the input is `type="password"` and the written value is asserted absent from the DOM in tests.
 - Pre-existing failures in `settings/page.test.tsx` (7) are unrelated to this change (confirmed identical with changes stashed).
-
-
-
-

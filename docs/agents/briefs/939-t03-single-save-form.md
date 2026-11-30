@@ -54,6 +54,3 @@ Acceptance criteria (verbatim from ticket):
 - Button disabled + "Saving…" pending state during flight (ui-blueprint mutation pattern); Idempotency-Key header already sent by writeSetting.
 - Existing data-testids preserved where the element still exists; the single save button and new ids follow `settings-*`.
 - The #933 leftover comment (`// #933: the history owns .....`) at the end of the render tree is removed.
-
-
-

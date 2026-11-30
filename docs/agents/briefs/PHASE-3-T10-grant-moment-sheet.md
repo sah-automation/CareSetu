@@ -39,7 +39,3 @@ For this ticket: `npm run lint`, `npm run typecheck`, `npm run test:unit:fronten
 - "Not now" copy must explain what declining leaves unblocked (story #12).
 - Receipt after Allow is visible proof (story #13): who/scope/until-you-revoke.
 - Scope picker offers exactly the five-value enum; counterparty targeting is per-purpose/per-counterparty - never free-form permissions.
-
-
-
-

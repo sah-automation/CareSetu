@@ -53,7 +53,3 @@ Acceptance criteria:
 - Health module stays name-agnostic: the resolver is injected at composition root exactly like the consent binding - no cross-module imports inside the module (module isolation rule).
 - Patient-type actors (cross-patient denied rows) must resolve to null - never disclose another person's identity on the patient's behalf (stories 21-22).
 - Requires ticket #665 merged first; integration baseline notes from #665's brief apply.
-
-
-
-

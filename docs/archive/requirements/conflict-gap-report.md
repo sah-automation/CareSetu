@@ -133,7 +133,3 @@
 - ✅ Critical domain NFRs checked - security/privacy (NFR-002, GAP-013), compliance (CFL-002, GAP-011, GAP-013), performance (NFR-003, AMB-001), disaster recovery (GAP-012), auditability (GAP-011).
 - ✅ Every finding traces to RGD IDs.
 - ❌ **Resolutions pending stakeholder decisions** - [CFL-002], [CFL-003], [CFL-004], [GAP-001], [GAP-003], [GAP-008] remain unresolved and are carried forward to the PRD gate.
-
-
-
-

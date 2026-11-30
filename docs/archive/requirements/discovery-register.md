@@ -126,7 +126,3 @@ _(ISSUE-001 → resolved by REQ-023; ISSUE-002 → resolved by REQ-028; ISSUE-00
   - **Patients** - validate channel model (REQ-003 web-first, REQ-035 WhatsApp-notify), language (REQ-006), and consent UX (REQ-021).
   - **Compliance / regulatory** - validate pure-facilitator posture (REQ-005) and DPDP baseline (NFR-002).
 - Items tagged `[ASSUMPTION]` (NFR-001…004) are the most likely to be revised under those future sources.
-
-
-
-

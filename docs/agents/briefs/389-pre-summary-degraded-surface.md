@@ -48,7 +48,3 @@ Acceptance criteria:
 - Degraded state replaces the error banner with: evidence (raw `text` for text mode; a recording-shared note for voice mode), a patient-language explanation, a back-to-status route link (currently absent - new), a live refresh, and NO confirm/continue CTA.
 - New keys go under `intake.preSummary` in both locales in the same shape as neighbors; the parity test fails if one locale misses a key.
 - Status-page ticket #390 adds its own degraded copy under the disjoint `intake.status` namespace of the SAME dictionaries file - land the two tickets sequentially on the branch.
-
-
-
-

@@ -1,6 +1,6 @@
 # Brief - 483 Doctor console Cases tab + /doctor/cases index
 
-**Ticket:** #483 · **Parent:** #479 · **Refreshed:** 2026-09-19
+**Ticket:** #483 ï¿½ **Parent:** #479 ï¿½ **Refreshed:** 2026-09-19
 **Reading surface:** ~4K tokens (budget 10K) - within budget
 
 ## Scope
@@ -41,7 +41,3 @@ AC:
 
 - The history wording change is D-E (documented no-change): the empty state is correct behaviour, only the copy reads broken.
 - The open-cases read already exists on the landing page - reuse it, don't add a new backend surface.
-
-
-
-

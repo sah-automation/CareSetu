@@ -34,7 +34,3 @@ A re-recorded intake never stalls in `structuring`. The `intake.retry_requested`
 - `coding-standards` §8 forbids bare no-op bodies - the `del connection, payload` drain is exactly the finding (#397 PS-07)
 - The move that matters: START_STRUCTURING must not throw when the intake is already `structuring` (facade already transitioned it); idempotency stays on the ledger dedupe
 - Tie the completed job and pre-summary to the intake's incremented `record_attempts`/new `media_refs`, not the original capture
-
-
-
-

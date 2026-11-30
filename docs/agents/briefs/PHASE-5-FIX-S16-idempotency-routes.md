@@ -42,7 +42,3 @@ Acceptance criteria (from #269):
 - `register` currently does `on_conflict_do_nothing` for duplicate phones (facade 521) - that is NOT idempotency; keep it but add the key-based path.
 - The integration suite may have idempotency round-trip tests (grep `tests/integration` for `idempot`). If so, run those too after this lands.
 - Keep the public route signatures compatible - idempotency-key is typically an HTTP header, not a path param; confirm the gateway's existing key source.
-
-
-
-

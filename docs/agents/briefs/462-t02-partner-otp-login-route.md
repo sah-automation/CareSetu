@@ -1,6 +1,6 @@
 # Brief - 462 F014-T02 Backend: partner OTP login route (POST /v1/auth/partner/login)
 
-**Ticket:** #462 · **Parent:** #460 · **Refreshed:** 2026-09-17
+**Ticket:** #462 ï¿½ **Parent:** #460 ï¿½ **Refreshed:** 2026-09-17
 **Reading surface:** ~8.5K tokens (budget 10K) - within budget
 
 ## Scope
@@ -49,7 +49,3 @@ Acceptance criteria (verbatim from ticket):
 - The "no account" refusal must not create an identity and must not send SMS - it is a pure `no_account` outcome envelope, not a registration.
 - The demo read-back AC should already pass without code (MockSmsAdapter is phone-keyed); if a test proves otherwise, fix, but do not build a new adapter.
 - This ticket creates no database column; the phone-verified marker arrives in #463.
-
-
-
-

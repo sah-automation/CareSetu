@@ -1,6 +1,6 @@
 # Brief - 469 F014-T09 Frontend: state-driven post-login landing for partners
 
-**Ticket:** #469 · **Parent:** #460 · **Refreshed:** 2026-09-17
+**Ticket:** #469 ï¿½ **Parent:** #460 ï¿½ **Refreshed:** 2026-09-17
 **Reading surface:** ~8K tokens (budget 10K) - within budget
 
 ## Scope
@@ -44,7 +44,3 @@ Acceptance criteria (verbatim from ticket):
 - Suspended is NOT a `partnerState` today; the spec's suspended cut-off is a contact-support-only surface. If the status read (via `partner_role_status`/identity status on the frontend's `fetchMe`) reports suspended, the landing must show the contact-support surface, not half-working pages - keep that within this ticket's scope or explicitly flag it back to #460 if it needs a new route.
 - The waiting screen polls status (`STATUS_POLL_INTERVAL_MS`) and self-redirects on state change - that polling + session renewal (#465) is exactly what seats a partner under verification; do not break the poll in this change.
 - The proxy is `src/proxy.ts` (there is no `middleware.ts`). Direct-hit tests build a `NextRequest` directly (see `proxy.test.ts`).
-
-
-
-

@@ -52,7 +52,3 @@ Acceptance criteria: see #252 body verbatim.
 - `partner.credential_reviewed` event is emitted when the operator opens a credential detail view (not on approve/reject) - audit consumption is a later ticket.
 - The queue list query sorts by `created_at` descending by default (registration age), filterable by `partner_type` and `status` query params.
 - Blocking chain: #248 (role grant chain) -> #250 (operator login, so operators can reach the routes) -> #251 (partner credential submission) -> this ticket. #248 is the critical path for the approve/reject -> role grant chain test.
-
-
-
-

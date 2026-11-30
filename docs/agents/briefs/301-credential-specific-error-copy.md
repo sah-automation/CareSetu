@@ -41,7 +41,3 @@ Today `SESSION_REFUSED` (409, from the operator login endpoint when the phone is
 - The spec's expected fallback wording is "Something went wrong, please check your credentials and try again." (EN) with the Hindi given in the parent spec. Apply it to the `genericError` key in both locales; no new keys.
 - `SESSION_MFA_REQUIRED` is deliberately NOT mapped here - the caller handles it as a state transition to the TOTP re-verify step, never as free copy. Leave that path untouched.
 - This is a pure frontend copy change; the backend error envelope and codes stay as-is.
-
-
-
-

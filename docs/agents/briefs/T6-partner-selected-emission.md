@@ -48,7 +48,3 @@ Acceptance criteria (from #328):
 - Fire-and-forget: never block UI on the POST; failures are silent (follow the `featured-doctors` degrade-gracefully precedent in this codebase rather than throwing).
 - Exactly once PER interaction: an onClick handler (not an effect that can re-run) on the card, and a mount-once effect on the profile page - the tests pin the no-double-fire behaviour.
 - Pick-only facts: partner id + a source marker (e.g. card vs profile) + anonymous actor - mirror the payload field names the #326 envelope defines.
-
-
-
-

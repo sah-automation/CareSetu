@@ -57,7 +57,3 @@ npm run test -w @caresetu/frontend -- src/components/patient/profile/HealthBackg
 - **The test must be deterministic.** Reach for a deferred promise you resolve by hand, or an explicitly ordered sequence of mock resolutions. A `setTimeout`, `waitFor` with a real delay, or a bare `await` in the wrong order will pass in CI and flake locally, and a flaky guard is worse than no guard because it trains people to re-run it.
 - **Match the existing mock style.** The suite already mocks the client module and asserts against the mocked wrappers. Do not introduce a second mocking approach in the same file.
 - **If the test fails against current code, do not paper over it.** That would mean the landed fix does not actually cover this case. That is a finding worth reporting on the ticket, not something to fix by relaxing the assertion.
-
-
-
-

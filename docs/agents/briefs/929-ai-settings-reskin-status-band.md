@@ -47,7 +47,3 @@ None - can start immediately.
 - Presentation only: no state logic, fetch, or write changes of any kind.
 - The band's chip anatomy must be identical to the accent chips used on patient/doctor surfaces so the pattern lifts into other settings sections later.
 - Link the brief from ticket #929 and apply `ready-for-agent` once done.
-
-
-
-

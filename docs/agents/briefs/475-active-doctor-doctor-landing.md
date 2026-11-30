@@ -44,7 +44,3 @@ Acceptance criteria (verbatim from ticket's User Stories):
 - Doctor-ness is a `partner_type` attribute, never the `doctor` role string; real sessions hold `patient | partner | operator` only, so no session role change is involved.
 - `fetchPartnerRouteState` returns `{ partnerState, partnerType }`; both call sites destructure it. `partnerType` when status read fails must be `undefined` so the lander stays on the lab/chemist-safe role path.
 - `partnerType === "doctor"` extends `returnAllowed` territory to `/doctor` (in addition to the partner home). No change to the proxy's `/doctor/:path*` guard (already exists).
-
-
-
-

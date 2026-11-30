@@ -45,7 +45,3 @@ Move all hardcoded English strings in the doctor landing page and provider regis
 - Both `en` and `hi` variants must be added together - TypeScript enforces compile-time bilingual parity via the `Dictionary = typeof en` type.
 - The `doctor` section is new - add it alongside existing sections. Follow the naming pattern of existing sections (`auth`, `staffAuth`, etc.).
 - For the wizard, check which strings are already in `staffAuth.register` and which are missing.
-
-
-
-

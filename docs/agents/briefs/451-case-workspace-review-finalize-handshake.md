@@ -1,6 +1,6 @@
 # Brief - 451 FE: case workspace - review, finalize, handshake
 
-**Ticket:** #451 · **Parent:** #438 · **Refreshed:** 2026-09-16
+**Ticket:** #451 ï¿½ **Parent:** #438 ï¿½ **Refreshed:** 2026-09-16
 **Reading surface:** ~3.2K tokens (budget 10K) - within budget
 
 ## Scope
@@ -41,7 +41,3 @@ AC:
 - Blockers #442 (finalize), #448 (pre-summary read), #450 (console) must be merged.
 - The handshake is the consult-complete milestone on PreSummary ? PrescriptionPending; do not build the rx UI here.
 - All copy bilingual in the same pass.
-
-
-
-

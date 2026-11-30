@@ -57,7 +57,3 @@ Acceptance criteria (from #381):
 - `demo_mode` still forces `mock` (config-level, T01) and `render.yaml`/deployment stays mock - confirm no prod env accidentally opts into a real provider
 - The `.env` scratchpad's invalid `AI_PROVIDER="Google"` will refuse to boot under the new whitelist - expected; document via `.env.example` only, never edit `.env` (gitignored provisioning scratch)
 - Effective provider/model accessor from T03 must be typed and cheap - the pipeline reads it once per successful call
-
-
-
-

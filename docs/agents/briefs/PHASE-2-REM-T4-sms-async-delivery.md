@@ -52,7 +52,3 @@ Acceptance criteria:
 - EXT-001 discipline to preserve (sms.py): OTP value never reaches a log line (`mask_phone`, no raw payloads); `patient.auth_failed` marker on persistent failure; server-side key from `Settings` only; mock is the CI/dev default.
 - The dev/test OTP read-back (`/v1/auth/dev/otp`) reads `MockSmsAdapter.last_sent_code(phone)` from app state; once the send is async this read-back races, so the flush hook must be surfaced through the same mock-adapter contract (or a test-only await) to keep the E2E auth loop deterministic.
 - `OtpSentPayload` already omits the code; the background handler needs the phone + code routed in-process without widening the event payload or logging the value.
-
-
-
-

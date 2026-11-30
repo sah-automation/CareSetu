@@ -45,7 +45,3 @@ Acceptance criteria (from ticket):
 - Per repo AGENTS.md and the to-tickets skill: do NOT modify or close the parent issue #364; this ticket only cleans the commit history and documents the scope decision.
 - The recommended decision is to KEEP save_patient_pre_summary_edits (it is fully implemented, tested, useful) and document it as "delivered beyond scope" rather than remove it.
 - If the Phase 7 commit was already pushed, an interactive rebase that rewrites shared history is risky - prefer the follow-up revert approach for partner-module changes. Follow resolving-merge-conflicts / normal git hygiene; do not force-push without confirmation.
-
-
-
-

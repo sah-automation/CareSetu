@@ -1,6 +1,6 @@
 # Brief - 494 PHASE-8.1 T10b: "N items edited by you" tracker in rx approval view
 
-**Ticket:** #494 · **Parent:** #486 · **Refreshed:** 2026-09-19
+**Ticket:** #494 ï¿½ **Parent:** #486 ï¿½ **Refreshed:** 2026-09-19
 **Reading surface:** ~2K tokens (budget 10K) - within budget
 
 ## Scope
@@ -41,7 +41,3 @@ AC:
 - Assumes #493 already landed: the comparison includes `frequency`, and the tracking guarantee (a frequency-only edit counts) comes from #493's `_derive_edited_yn` symmetry.
 - Manual prescriptions carry an empty snapshot, so every item counts as edited - match the audit's behavior in `_derive_edited_yn`.
 - Pure display slice: no schema, no API, no audit writes. If a count field looks tempting, don't add it - derive from data already on the component.
-
-
-
-

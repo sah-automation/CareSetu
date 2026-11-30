@@ -86,13 +86,13 @@ jobs:
       SUPABASE_URL: https://lsvkeejwjedfjqfwmqcn.supabase.co
     steps:
       - uses: actions/checkout@v4
-      - id: 'auth'
-        uses: 'google-github-actions/auth@v2'
+      - id: "auth"
+        uses: "google-github-actions/auth@v2"
         with:
           credentials_json: ${{ secrets.GCP_SA_KEY }}
-      - uses: 'google-github-actions/setup-gcloud@v2'
+      - uses: "google-github-actions/setup-gcloud@v2"
         with:
-          project_id: '${{ vars.GCP_PROJECT_ID }}'
+          project_id: "${{ vars.GCP_PROJECT_ID }}"
       - name: assert SUPABASE_DATABASE_URL is set
         run: test -n "$DATABASE_URL"
       - name: Assert consolidated profile media secrets

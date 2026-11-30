@@ -45,7 +45,3 @@ Persist operator TOTP verification failures in a separate committed transaction.
 - Do not change patient or partner lockout semantics.
 - The counter commit must survive the failed login transaction.
 - Read only the named sections and grep for interfaces by name. Do not read whole files, unrelated modules, or generated files.
-
-
-
-

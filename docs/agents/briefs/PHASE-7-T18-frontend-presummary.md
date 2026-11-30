@@ -42,7 +42,3 @@ Acceptance criteria:
 
 - Honesty cue is fixed copy: "AI draft - doctor will verify" - never "AI diagnosis". Low confidence uses calm amber (warn), never red, with the forced-review framing (per ADR-0001 / pre-summary glossary).
 - Patient edits persist via the save-edits route and render as corrections.
-
-
-
-

@@ -43,7 +43,3 @@ For this ticket: `npm run test:unit:backend`.
 - Idempotency: `consumed_events` ledger with `ON CONFLICT DO NOTHING` -- same pattern as every other module.
 - The handler does NOT publish `audit.tamper_detected` events (that's a future concern). Focus on consuming and appending only.
 - Worker composition root already has `audit_register_handlers` in `_MODULE_REGISTRIES` -- no changes needed there.
-
-
-
-

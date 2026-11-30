@@ -41,7 +41,3 @@ Today an unauthenticated `/operator` hit redirects to plain `/staff/login` (the 
 - The proxy checks only the presence-hint cookie (`caresetu_authed`), never JWT claims. Signed-out operators get the redirect; signed-in operators pass through. Keep that invariant.
 - The `return` param must continue to be added after the entry search is cleared, exactly as today - the only change is the extra entry query for the operator group.
 - The footer link (`/operator` href, "Operator console" label) needs no change; the behavior is entirely the proxy's.
-
-
-
-

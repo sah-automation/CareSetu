@@ -38,7 +38,3 @@ AC:
 - Follow the repo's `/code-review` skill: parallel Standards and Spec axes; fixes land as their own commits, not squashed into the reviewed changes.
 - The review report is part of the acceptance criteria - record findings + the commit ids that fixed them on this ticket.
 - No em-dashes anywhere (lint-gated); use simple dashes.
-
-
-
-

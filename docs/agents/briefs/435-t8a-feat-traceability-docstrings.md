@@ -1,6 +1,6 @@
 # Brief - T8a PHASE-8 review-close: FEAT/issue traceability on the new care tests (docstrings)
 
-**Ticket:** #435 · **Parent:** #426 · **Refreshed:** 2026-09-15
+**Ticket:** #435 ï¿½ **Parent:** #426 ï¿½ **Refreshed:** 2026-09-15
 **Reading surface:** ~3.0K tokens (budget 10K) - within budget
 
 ## Scope
@@ -17,7 +17,7 @@ Acceptance criteria (verbatim from ticket):
 
 ## Read-list (in order)
 
-1. `docs/standards/coding-standards.md` §6 Tests - the `FEAT-xxx` traceability rule for test docstrings. (~0.3K)
+1. `docs/standards/coding-standards.md` ï¿½6 Tests - the `FEAT-xxx` traceability rule for test docstrings. (~0.3K)
 2. The care test files touched by the review-close tickets - `test_care_facade_consult.py`, `test_care_facade_rx.py`, `test_care_routes.py`, `test_care_outbox_events.py`, `test_care_events.py`, `test_care_lifecycle_integration.py`, `test_care_req023_gate.py`, `test_care_consent_gate.py`, plus any new ownership/idempotency/envelope/inbound-consumer test files the earlier tickets added. Skim docstrings (module + function/class) only. (~2.2K)
 3. `docs/prd/project-prd.md` FEAT-008 / FEAT-009 headers (as the canonical ids to cite). (~0.5K)
 
@@ -40,7 +40,3 @@ Confirmed green on this tree (HEAD `a472db1`, 2026-09-15): `npm run test:unit:ba
 - Existing care tests already follow the convention `"""PHASE-8 T0X: <title> (ticket #4XX, FEAT-008/FEAT-009)."""` (see `tests/unit/test_care_events.py` module docstring) - extend that pattern to every new/edited test from the review-close set, citing #426 and FEAT-008/FEAT-009.
 - Docstring-only is a hard boundary: run the suite before and after, and the only permitted diff is in `"""..."""` blocks. Any behavioural change means the earlier ticket's test was wrong - report it, don't slip a fix in.
 - Which tickets' test files qualify is the union of test files touched by #427-434; grep the git diff history (or the merged branch) to enumerate exactly which test files were edited by the review-close before tagging.
-
-
-
-

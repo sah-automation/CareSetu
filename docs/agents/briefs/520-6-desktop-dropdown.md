@@ -51,7 +51,3 @@ Acceptance criteria:
 - Keep the staff-role branch of this menu byte-identical to today; only the patient branch changes.
 - E.164 comes from the session payload server-side; the client only formats the masked display string.
 - Avoid em-dashes and non-ascii punctuation in copy (git hook `no-em-dash gate`).
-
-
-
-

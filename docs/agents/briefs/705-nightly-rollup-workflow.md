@@ -49,7 +49,3 @@ Blocked by #692 child B5a (rollup engine).
 - Backfill-vs-daily: drive this from state persisted by the rollup (e.g. a last-run marker), not from workflow timing, so the "first run backfills all AI-job history, later runs the previous day" rule is testable and re-run safe (idempotent for a given date).
 - Budget reset: match the budget meter's Postgres calendar-month window (`date_trunc('month', now())`), and document the annual/monthly cron choice alongside the Reset.
 - Config discipline (coding-standards §9): any new secret gets a default-free entry in `.env.example` comments and a row in the deployment plan's GitHub-secrets + Render-env tables in the same change; never commit a value.
-
-
-
-

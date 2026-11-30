@@ -39,7 +39,3 @@ For this ticket: `npm run lint`, `npm run typecheck`, `npm run test:unit:fronten
 - The stop-forward statement is acceptance-level copy, not decoration: "revocation does not erase what was already seen" must be plainly visible on revoked objects.
 - Pending requests sorted above everything (story #15).
 - The Share entry point hosting T10's sheet lives here - leave a clean mount point for T10.
-
-
-
-

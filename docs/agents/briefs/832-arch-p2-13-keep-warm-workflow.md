@@ -43,6 +43,3 @@ Acceptance criteria:
 - Carry no credentials and no bearer token. This is a public health ping only.
 - Add a `concurrency` group so cron and manual runs do not stack.
 - Keep the job minimal. `actions/checkout` is not needed for a curl-only job.
-
-
-

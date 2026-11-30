@@ -39,7 +39,3 @@ Acceptance criteria (verbatim):
 - The Render hook fires with a plain `curl -X POST "${{ secrets.RENDER_DEPLOY_HOOK_URL }}"`.
 - Vercel is deliberately NOT in the workflow - it deploys from the same push. Document the ordering tolerance (a Vercel build may race the migration; the app tolerates a 500 envelope and retry) in a workflow comment.
 - Gate job: `ci.yml` has no `on: workflow_call`, so `uses: ./.github/workflows/ci.yml` will not work as a reusable workflow as-is. Prefer a `needs:` chain on the repo's required checks (or add `workflow_call` to ci.yml in the same change) - decide and note it in the PR description.
-
-
-
-

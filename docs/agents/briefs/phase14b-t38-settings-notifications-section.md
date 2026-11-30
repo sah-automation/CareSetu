@@ -45,7 +45,3 @@ Add the Notifications section with the routing matrix, recipients, channel toggl
 - Set blank secrets.
 - Show disabled channel state clearly.
 - Read only the named sections and grep for interfaces by name. Do not read whole files, unrelated modules, or generated files.
-
-
-
-

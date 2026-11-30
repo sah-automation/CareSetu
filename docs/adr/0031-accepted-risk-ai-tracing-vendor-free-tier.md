@@ -79,7 +79,3 @@ It does not approve sending PHI to the vendor. It does not claim the vendor is c
 - The two-user limit keeps the vendor's UI out of the operator workflow. The console stays the surface, which is where the decision data lives anyway.
 - A paid-tier decision becomes a documented prerequisite for closing this risk, and a vendor change becomes a re-instrumentation. Both are expensive, which is the correct price of a recorded decision rather than a silent default.
 - The November 2026 cutover to observation-level evaluators is a dated obligation on this record, not a surprise.
-
-
-
-

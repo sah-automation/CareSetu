@@ -27,7 +27,3 @@ The directory's unit of search needs a canonical shape. Two shapes are possible:
 - Search, profile, and expired-credential handling all key on one `partner_id`; there is no per-location credential logic Phase 6 must build.
 - A future multi-location launch extends the schema (a locations table and one entry per location) without renames: the directory entry pointed at a partner already models "one accessible face of a partner".
 - The patient currently sees the truth available today - a partner has one address, one specialty, one credential set.
-
-
-
-

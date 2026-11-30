@@ -42,7 +42,3 @@ Acceptance criteria:
   - If the event WAS ledgered, replay is a no-op, so the repair must emit a new event id (e.g. a re-issued `intake.captured`-equivalent) rather than re-publishing the same id.
 - The dispatcher already reclaims stale inflight (`claim_timeout` + `reclaim_stale_inflight`): the surviving worker clears crashed/duplicate-worker claims on its next poll. Residual rows with expired leases that reclaim misses are reset manually - document the exact SQL/criteria.
 - The design is a single worker; this ticket's runbook is the operational enforcement of that design. No CI/CD or deployment-harness changes beyond the runbook.
-
-
-
-

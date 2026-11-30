@@ -47,7 +47,3 @@ Frontend, dispatcher internals (poll loop, dead-letter, backoff), docs/archive/,
 - T4 (#86) async delivery: SMS send is currently synchronous in the facade (register_patient, resend_otp) after the transaction commits; T4 introduces the background delivery wrapper. T5 hooks the all-retries-exhausted point - the `SmsDeliveryError` raise in the provider adapter - to emit the delivery-reason event. No wrapper exists yet; the read-list target is the seam (adapter protocol + facade call sites), not the wrapper itself.
 - ADR-0004 lockout emission unchanged: `otp_failed_envelope` is written in the same transaction as the lockout counter write-back with reason `lockout`; T5 must not regress that path. The payload `reason` widens to `Literal["lockout", "delivery"]`, and `lockout_until` should not apply to the delivery reason.
 - Coverage gap to note: no unit test currently asserts `otp.failed` - the lockout emission is asserted only at integration level (one `otp.failed` row plus its fields). The delivery-failure emission unit test is genuinely new surface; the unchanged-lockout unit coverage may need an envelope-level assertion since the outbox-row write is exercised at integration.
-
-
-
-

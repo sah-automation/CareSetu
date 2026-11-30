@@ -61,7 +61,3 @@ No blockers. This ticket can start immediately.
 - **Focus walk.** On a refused save, move focus to the first invalid input. This is in the address card's pattern and it is the difference between "something is wrong" and "fix this specific field".
 - **The AI draft must remain editable.** The refusal applies to the values, not to the draft's origin: a doctor who opens an AI draft, fixes the three fields, and saves must succeed. Test that path explicitly - it is the acceptance criterion most likely to regress.
 - **Preserve every existing prescription test id.** The current suite is the editor's only regression net. Renaming `rx-row-{index}-dose` to something nicer silently deletes that coverage.
-
-
-
-

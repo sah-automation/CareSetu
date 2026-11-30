@@ -49,7 +49,3 @@ Recorded green on 2026-08-22: lint, typecheck, frontend units 72 tests, measure-
 
 - Per-route budget additions should already have landed incrementally in tickets 07/09/10 - this ticket verifies completeness and closes gaps, it does not re-implement them.
 - The byte-stability check is a guard against accidental copy edits: assert literal strings in the suite, fail loudly on drift.
-
-
-
-

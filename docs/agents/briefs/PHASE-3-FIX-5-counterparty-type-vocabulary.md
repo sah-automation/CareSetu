@@ -1,6 +1,6 @@
 # Brief - FIX-5 Fix consent-log counterparty_type vocabulary
 
-**Ticket:** #225 · **Parent:** #209 · **Refreshed:** 2026-08-25
+**Ticket:** #225 ï¿½ **Parent:** #209 ï¿½ **Refreshed:** 2026-08-25
 **Reading surface:** ~3K tokens (budget 10K) - within budget
 
 ## Scope
@@ -47,7 +47,3 @@
 - The schema CHECK constraint only allows `doctor`, `lab`, `chemist` - `"partner"` would fail on a real write
 - The `CounterpartyType` literal is defined in `consent/domain/events.py` - import it or duplicate the literal
 - The frontend `GrantConsentRequest` already uses `"doctor" | "lab" | "chemist"` - no frontend change needed, just verify alignment
-
-
-
-

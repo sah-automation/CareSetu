@@ -50,7 +50,3 @@ Note: as of 2026-09-03, frontend tests pass (138 tests across 11 suites) but exi
 - The operator login endpoint (`POST /v1/auth/operator/login`) returns the session as the response body AND sets an httpOnly cookie. The frontend needs the JWT from the body for `saveSession`.
 - `POST /v1/auth/operator/login` returns 401 with `SESSION_MFA_REQUIRED` envelope when TOTP is wrong/missing. This is the MFA gate signal for T4.
 - The `POST /v1/partner/credentials` endpoint requires the caller to be authenticated (partner scope). After registration (T2), the partner has a session and can submit credentials.
-
-
-
-

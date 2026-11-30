@@ -47,7 +47,3 @@ Add an admin read of effective settings that returns each value with its source 
 - Do not add a generic remote-config surface.
 - The cache is per process; write invalidation lands in the next ticket.
 - Read only the named sections and grep for interfaces by name. Do not read whole files, unrelated modules, or generated files.
-
-
-
-

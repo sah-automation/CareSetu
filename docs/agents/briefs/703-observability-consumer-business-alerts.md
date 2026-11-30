@@ -51,7 +51,3 @@ Blocked by #692 child B4a (consumer scaffold + ledger + AI usage aggregates).
 - `audit.tamper_detected` is telemetry, not a regulated act (`REGULATED_ACT_TYPES` excludes it); the guardrail signal (`ai_egress.recorded`) is likewise surfaced, never re-derived.
 - Alert payload must carry severity/kind/title + a no-PHI JSON payload (`error-handling-observability.md` §4-§5); ids/facts only, never transcript, phone, or raw provider payloads.
 - Single private schema per module (coding-standards §2): all writes stay in MOD-013's `observability` schema; the B3 migration registered it as the 12th `MODULE_SCHEMAS` entry.
-
-
-
-

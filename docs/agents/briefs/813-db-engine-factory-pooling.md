@@ -48,6 +48,3 @@ Acceptance criteria (verbatim):
 - The protocol is intentionally narrow: async `begin()` and `connect()` only. Do not add a production-only seam.
 - Disposal belongs to the web app lifespan; workers, scripts, and tests keep their own engines.
 - #814 will add replica engines and the router; leave room for a list of engines from the factory.
-
-
-

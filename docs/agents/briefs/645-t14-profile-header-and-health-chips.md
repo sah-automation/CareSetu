@@ -63,7 +63,3 @@ No blockers. This ticket can start immediately.
 - **Chip semantics.** A chip is a Badge; it is not interactive here. Do not make it a button, and do not add a remove affordance - these are read-only facts about a patient.
 - **The locked section is the most important thing not to break.** A "not shared" state must stay calm. If the health background becomes chips, a locked health background must become locked chips or keep its existing calm rendering - not an error card, and not an empty chip row that implies "no conditions" when the truth is "not shared". That distinction is the whole point of the section.
 - **"No conditions" and "not shared" must remain visually different.** Rendering a locked section as an empty chip list would tell a doctor a patient has no allergies when the answer is unknown. Preserve the wording and keep the locked treatment.
-
-
-
-

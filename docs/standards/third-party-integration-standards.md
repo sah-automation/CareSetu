@@ -60,7 +60,3 @@ The platform must have headroom for advanced/paid providers and services later w
 - **Feature-flag gating:** experimental or paid providers ship behind flags with a default that keeps the care loop on the free-tier path. Promote to default only after budget + quality validation.
 - **Scaling cost model:** the budget meter (`NFR-001`) is built to grow - from a single free tier today to multiple paid providers/tiers later. Cost is metered per provider and per task, so adding a paid tier is a config change, not a re-architecture.
 - **Change discipline:** adopting a new integration or provider follows ADR + whitebox registry update; it must never silently override the plan's `NFR-001` posture.
-
-
-
-

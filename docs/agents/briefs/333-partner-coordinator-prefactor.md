@@ -54,7 +54,3 @@ Acceptance criteria (from ticket):
 - Follow the IAM precedent exactly: coordinator thin ~50-150 line class, sub-facades own their models and re-export through the coordinator for backward compat.
 - Test coverage at this stage is the unchanged existing suites - behavioral preservation is the oracle.
 - After this prefactor, the four sub-facade tickets (#332 registration, #338 credential-intake, #334 operator-gate, #337 directory) each move their method groups behind the coordinator.
-
-
-
-

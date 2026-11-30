@@ -66,7 +66,3 @@ Not needed here: `npm run test:integration` (no schema change, no database in th
 - **Doctrinal point the ticket is really enforcing.** The house rule, visible in the `Specialty` docstring itself, is that the domain never names a value the schema cannot hold. This ticket deliberately breaks that lockstep for sixteen values for one release of tickets, and says so out loud rather than pretending. A comment on the enum saying the constraint is retired by **#606** is the honest form of that.
 - **Relevant ADRs.** **ADR-0003** (db-per-module isolation) governs the constraint question, since a migration is immutable and the CHECK can only be replaced, never edited. **ADR-0012** (directory entry, one unit per partner) is adjacent context for why specialty lives on the directory entry at all. Neither is a read-list item for this slice; both are one-screen files if a reviewer disputes the constraint decision. The ADRs this parent work writes are reserved as **0021** and **0022** and are owned by **#622**; do not write either here.
 - **On "doctors-only".** Keep that clause where it already lives, on the enum's docstring and on the directory-index column. It is a statement about which partner types carry a specialty, not a second validation rule, and there is no non-doctor specialty list to validate against.
-
-
-
-

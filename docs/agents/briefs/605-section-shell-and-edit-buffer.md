@@ -81,7 +81,3 @@ Not needed here: `npm run lint` at baseline (it is in done-verify), `npm run tes
 - **Relevant ADRs.** None directly. The two ADRs this parent work writes are reserved as **0021** (a profile save moves the public directory position) and **0022** (the practice position is a PIN centroid, not a geocode), both owned by **#622**; neither constrains a frontend shell, and neither blocks this ticket. The one ADR that shapes the surface indirectly is **ADR-0020** (profile media storage), whose D1 decision is why the photo is an opaque ref resolved through the shared resolver rather than a URL - if the shell ever takes a photo, it takes a resolved source, never a stored ref.
 - **Not blocked, and worth knowing: this ticket is the shared source the section siblings all consume.** The practice, address, about and notification section-write tickets each need a shell and a buffer, and each also needs a new dictionary key in both locales for its own title and help text. Those keys are theirs, not this ticket's - the shell takes strings as props and adds no keys of its own except whatever generic save/saved/retry copy it presents, and those must ship in both locales or the parity suite fails.
 - **Out of scope, do not drift into:** splitting the page into four section components (that is the siblings' job - this ticket only makes the shell and the buffer exist and makes the page use them), the four new section-write routes, the address/PIN work, the identity band, the anchor-chip index, the live preview, any new toggle group or switch adoption, and the axe scan.
-
-
-
-

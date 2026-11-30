@@ -1,6 +1,6 @@
 # Brief - 448 BE: doctor full pre-summary read
 
-**Ticket:** #448 · **Parent:** #438 · **Refreshed:** 2026-09-16
+**Ticket:** #448 ï¿½ **Parent:** #438 ï¿½ **Refreshed:** 2026-09-16
 **Reading surface:** ~2.2K tokens (budget 10K) - within budget
 
 ## Scope
@@ -38,7 +38,3 @@ AC:
 
 - Depends on #443 (assignment scoping). The endpoint is a new surface, not a change to existing patient reads.
 - The review action lives in #442; this read only returns state - it does not mutate.
-
-
-
-

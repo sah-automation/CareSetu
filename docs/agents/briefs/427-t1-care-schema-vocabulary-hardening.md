@@ -51,7 +51,3 @@ Confirmed green on this tree (HEAD `a472db1`, 2026-09-15): `npm run test:unit:ba
 - `forced_review` and NOT NULL `pre_summary_id` are the contract for #428 (T2) - land them in the same migration so case birth is buildable.
 - Upstream sibling #426 §Implementation Decisions, "Schema and vocabulary hardening" paragraph is the governing spec for column defaults and CHECK drops.
 - If any existing row-level discussion moves `pre_summary_id` semantics, this migration is where the NOT NULL is enforced; there is no seed data in unit tests relying on nullable cases (verified: tests use fixture engines, not live rows).
-
-
-
-

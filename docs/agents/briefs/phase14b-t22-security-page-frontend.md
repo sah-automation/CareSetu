@@ -44,7 +44,3 @@ Add an operator-visible Security page to the Observability group showing auth an
 - Security is operator-visible, not admin-only.
 - Use the shared panel frame.
 - Read only the named sections and grep for interfaces by name. Do not read whole files, unrelated modules, or generated files.
-
-
-
-

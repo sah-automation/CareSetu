@@ -46,7 +46,3 @@ Raise a cost-outlier alert when one actor's most recent day of spend deviates sh
 - The alert must be resolvable: when the deviation clears, it resolves. Use the existing auto-resolve machinery and decide whether this kind belongs in the resolvable set - say which, in the code.
 - Threshold configuration follows the existing threshold dataclass. Only the budget threshold is environment-driven today; do not invent a second configuration mechanism for one number. **Refreshed 2026-10-22 (#757):** the whole rollup threshold family is now environment-driven through ONE mechanism - the settings object (`app/config.py`) owns the default literals and the worker passes them into the threshold dataclass, so the outlier multiple is `OBSERVABILITY_COST_OUTLIER_MULTIPLE` and its baseline window is `OBSERVABILITY_COST_OUTLIER_MIN_BASELINE_DAYS`. The four thresholds a decision record pins (the seven-day cost baseline, the `< 1%` error-rate objective, its 100-request floor, the AI call's `p95 <= 30 s` objective) stay constants on purpose: an objective is a promise, and coding-standards §9.2 allows a threshold to remain a constant only when an ADR pins it.
 - No absolute cap. If you find yourself comparing spend to a rupee number, you have implemented the wrong rule.
-
-
-
-

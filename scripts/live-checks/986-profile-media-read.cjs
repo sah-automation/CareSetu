@@ -20,12 +20,15 @@
 const { execFileSync } = require("node:child_process");
 const fs = require("node:fs");
 
-const BACKEND_URL = (process.env.LIVE_BACKEND_URL || "http://localhost:8000").replace(/\/+$/, "");
+const BACKEND_URL = (
+  process.env.LIVE_BACKEND_URL || "http://localhost:8000"
+).replace(/\/+$/, "");
 const EXPECTED_CODE = "OPERATOR_PROFILE_PHOTO_STORE_UNAVAILABLE";
 const REQUEST_TIMEOUT_MS = 30_000;
 
 function authorization() {
-  if (process.env.LIVE_OPERATOR_AUTHORIZATION) return process.env.LIVE_OPERATOR_AUTHORIZATION;
+  if (process.env.LIVE_OPERATOR_AUTHORIZATION)
+    return process.env.LIVE_OPERATOR_AUTHORIZATION;
   const tokenFile = process.env.LIVE_OPERATOR_TOKEN_FILE;
   const token = tokenFile
     ? fs.readFileSync(tokenFile, "utf8").trim()
@@ -40,7 +43,10 @@ function report(status, message) {
 function checkLog(traceId) {
   const project = process.env.GCP_PROJECT_ID;
   if (!project || !traceId) {
-    report("FAIL", "GCP_PROJECT_ID and a response trace_id are required for typed 503");
+    report(
+      "FAIL",
+      "GCP_PROJECT_ID and a response trace_id are required for typed 503",
+    );
     return false;
   }
   const service = process.env.CLOUD_RUN_SERVICE || "caresetu-backend";
@@ -59,7 +65,11 @@ function checkLog(traceId) {
         "--limit=20",
         "--format=json",
       ],
-      { encoding: "utf8", timeout: REQUEST_TIMEOUT_MS, stdio: ["ignore", "pipe", "ignore"] },
+      {
+        encoding: "utf8",
+        timeout: REQUEST_TIMEOUT_MS,
+        stdio: ["ignore", "pipe", "ignore"],
+      },
     );
     const entries = JSON.parse(output);
     const matched = entries.some((entry) => {
@@ -77,7 +87,10 @@ function checkLog(traceId) {
     report("PASS", `matching PHI-free log entry for trace ${traceId}`);
     return true;
   } catch (error) {
-    report("FAIL", `cloud log correlation unavailable: ${error.code || error.name}`);
+    report(
+      "FAIL",
+      `cloud log correlation unavailable: ${error.code || error.name}`,
+    );
     return false;
   }
 }
@@ -85,7 +98,10 @@ function checkLog(traceId) {
 async function main() {
   const auth = authorization();
   if (!auth) {
-    report("FAIL", "set LIVE_OPERATOR_AUTHORIZATION or LIVE_OPERATOR_ACCESS_TOKEN");
+    report(
+      "FAIL",
+      "set LIVE_OPERATOR_AUTHORIZATION or LIVE_OPERATOR_ACCESS_TOKEN",
+    );
     return 2;
   }
 
@@ -105,7 +121,10 @@ async function main() {
     const contentType = response.headers.get("content-type") || "";
     const bytes = (await response.arrayBuffer()).byteLength;
     if (!contentType.startsWith("image/") || bytes <= 28) {
-      report("FAIL", `200 response was not a usable image (${contentType}, ${bytes} bytes)`);
+      report(
+        "FAIL",
+        `200 response was not a usable image (${contentType}, ${bytes} bytes)`,
+      );
       return 1;
     }
     report("PASS", `operator photo restored (${bytes} image bytes)`);
@@ -121,17 +140,28 @@ async function main() {
 
   const expected = process.env.LIVE_EXPECT_STATUS || "auto";
   const typedOutage =
-    response.status === 503 && body.code === EXPECTED_CODE && Boolean(body.trace_id);
+    response.status === 503 &&
+    body.code === EXPECTED_CODE &&
+    Boolean(body.trace_id);
   if (expected === "503" && !typedOutage) {
-    report("FAIL", `expected typed 503, got ${response.status} code=${body.code || "none"}`);
+    report(
+      "FAIL",
+      `expected typed 503, got ${response.status} code=${body.code || "none"}`,
+    );
     return 1;
   }
   if (expected !== "503" && !typedOutage) {
-    report("FAIL", `unexpected response ${response.status} code=${body.code || "none"}`);
+    report(
+      "FAIL",
+      `unexpected response ${response.status} code=${body.code || "none"}`,
+    );
     return 1;
   }
 
-  report("PASS", `typed outage asserted code=${body.code} status=${response.status}`);
+  report(
+    "PASS",
+    `typed outage asserted code=${body.code} status=${response.status}`,
+  );
   return checkLog(body.trace_id || traceId) ? 0 : 1;
 }
 

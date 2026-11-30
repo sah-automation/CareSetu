@@ -54,7 +54,3 @@ Acceptance criteria (verbatim):
 - **Flush on shutdown.** Call the SDK's flush during app/worker shutdown so a Render spin-down does not drop queued events (same discipline as the OTel/A3 flush).
 - **No secret committed.** `SENTRY_DSN`/headers are placeholders in docs, `sync: false` in `render.yaml` - never real values.
 - **No em-dashes anywhere** (lint-gated) - use simple dashes.
-
-
-
-

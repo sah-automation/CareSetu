@@ -45,6 +45,3 @@ Acceptance criteria (verbatim):
 - Boot fails when the in-process dispatcher is enabled with more than one worker, because that would create more than one poll loop.
 - The dispatcher, sharding, and multi-region settings are reserved: accept and validate them, but change no dispatcher behaviour, query routing, or region selection.
 - Validation: `DISPATCHER_MODE` is one of `inprocess`/`standalone`/`coordinated`; claim timeout, poll interval, and batch size are positive; `SHARD_COUNT >= 1`; `SHARD_KEY` required when sharding is enabled; `REGION` required when multi-region or cross-region replication is enabled.
-
-
-

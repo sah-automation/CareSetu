@@ -44,7 +44,3 @@ Add an operator Evals page showing the active dataset, run control and progress,
 - Evals is operator-visible.
 - The synthetic-only copy is mandatory.
 - Read only the named sections and grep for interfaces by name. Do not read whole files, unrelated modules, or generated files.
-
-
-
-

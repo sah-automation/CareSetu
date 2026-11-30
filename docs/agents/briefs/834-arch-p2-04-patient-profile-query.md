@@ -49,6 +49,3 @@ Acceptance criteria:
 - The read result is `{ set, profile }`. Keep the typed "not set" behavior and the `photo_ref` handling unchanged.
 - Keep the provider's public context contract stable so existing consumers do not change.
 - Tests need a controlled query client wrapper; render the provider with the same helpers the existing profile tests use.
-
-
-

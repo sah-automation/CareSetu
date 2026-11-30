@@ -1,6 +1,6 @@
 # Brief - 453 FE: case workspace - approve, reject, close
 
-**Ticket:** #453 · **Parent:** #438 · **Refreshed:** 2026-09-16
+**Ticket:** #453 ï¿½ **Parent:** #438 ï¿½ **Refreshed:** 2026-09-16
 **Reading surface:** ~2.6K tokens (budget 10K) - within budget
 
 ## Scope
@@ -41,7 +41,3 @@ AC:
 - Blocker #452 must be merged.
 - No approval issues without the declaration: the UI must not send the approve request unless the declaration is true (mirrors revision-freeze approval).
 - All copy bilingual in the same pass.
-
-
-
-

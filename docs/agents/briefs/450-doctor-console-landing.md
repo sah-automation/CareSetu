@@ -1,6 +1,6 @@
 # Brief - 450 FE: doctor console landing (queue, cases, coming-soon, fee editor)
 
-**Ticket:** #450 · **Parent:** #438 · **Refreshed:** 2026-09-16
+**Ticket:** #450 ï¿½ **Parent:** #438 ï¿½ **Refreshed:** 2026-09-16
 **Reading surface:** ~3.0K tokens (budget 10K) - within budget
 
 ## Scope
@@ -41,7 +41,3 @@ AC:
 - Blockers #447 (queue read) and #444 (fee seam) must be merged.
 - The workspace pages are separate tickets (#451-#453) - this ticket only builds the entry points and links into the workspace routes.
 - All copy bilingual in the same pass.
-
-
-
-

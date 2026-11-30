@@ -40,7 +40,3 @@ Acceptance criteria:
 - Only the bootstrap revision from #18 exists in the real tree today, so the real-tree pass covers that.
 - The FK rule is part of the module isolation rule (ADR-0003).
 - Baselines verified green on 2026-08-10.
-
-
-
-

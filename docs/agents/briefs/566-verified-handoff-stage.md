@@ -223,7 +223,3 @@ Four cases, no terminal case. On the done stage the expression falls all the way
 - **`fetchPartnerMe` is the live route-state seam after #562**, and `mockFetchPartnerRouteState` is the one to hold open before it. Whichever it is, hold exactly one of the three reads and assert the surface - holding the _third_ read is also legitimate, since it is the last one before `setLanding`.
 - **No em-dashes anywhere** (lint-gated by the `no-em-dash gate` pre-commit hook) - use simple dashes. The repo's own comments follow this.
 - **This brief is the contract.** Read it, not the world. Grep for line numbers; do not read the component, and do not read the 1218-line test file whole.
-
-
-
-

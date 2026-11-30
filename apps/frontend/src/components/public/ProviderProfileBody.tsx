@@ -529,7 +529,7 @@ export function ProviderProfileBody({
                       isDoctor ? "rounded-full" : "rounded-lg"
                     }`}
                   >
-                    {isDoctor ? initials(name) : emoji ?? initials(name)}
+                    {isDoctor ? initials(name) : (emoji ?? initials(name))}
                   </span>
                 )}
                 <div className="min-w-0">

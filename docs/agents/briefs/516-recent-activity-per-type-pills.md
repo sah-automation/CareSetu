@@ -39,7 +39,3 @@ Acceptance criteria (from the ticket):
 - This is a composition change in `RecentActivityCard`, not a view-model change - `describeEntry` already carries the professional title/subtitle once #515 lands. The pill's label changes from status (`Active`/`Delivered`) to type (`Prescription`/`Lab result`/...) via an `entry.entry_type` -> `record.badge.*` mapping plus `card.icon`; no new dictionary keys.
 - Keep `RECENT_ACTIVITY_MAX = 3`, reverse-chron sort, non-navigating rows, `omitOccurredAt: true` on the seam call, and the right-hand `formatOccurredAt` `when` column.
 - The existing test that asserts rows render "through the My Record describe helper copy" (`/Rx #12/`) needs to extend: professional prescription rows now show the medicine title/dose instead of the bare `Rx #…` subtitle, so `Rx #12` may no longer appear in-row - update to the professional copy and add an "$active/type pill" assertion.
-
-
-
-

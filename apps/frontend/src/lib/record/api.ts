@@ -18,11 +18,7 @@ export type { ErrorEnvelope } from "@/lib/api-errors";
 export { ApiError as RecordApiError } from "@/lib/api-errors";
 
 export type RecordEntryType =
-  | "consultation"
-  | "prescription"
-  | "lab_report"
-  | "metric"
-  | "settlement";
+  "consultation" | "prescription" | "lab_report" | "metric" | "settlement";
 
 export interface RecordEntryView {
   entry_id: number;

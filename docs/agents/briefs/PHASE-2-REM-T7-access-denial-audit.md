@@ -54,7 +54,3 @@ Acceptance criteria:
 - T1 (#84) establishes event-name/status-literal single source of truth (still open) - `FailureReason` currently lives in `modules/iam/domain/verify.py`; add `access_denied` to that shared vocabulary, not a new ad-hoc literal.
 - Boundary to document (and unit-test): anonymous 401s stay log-only - only authenticated 403s write to the outbox.
 - Wiring seam: the 403 path carries the `Principal` (`subject_id`, roles), but `PatientAuthFailedPayload` also requires `phone_e164`; resolving the phone for the named identity (e.g. the facade's `_identity_phone`) belongs in the iam module per spec #51 (user story 44, Implementation Decision 6) - the gateway stays a thin adapter. Verify whether T1's literal changes affect `check_event_names.py`-style guards.
-
-
-
-

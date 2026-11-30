@@ -56,7 +56,3 @@ Acceptance criteria (from #379):
 - The mock is never wrapped in a breaker and stays the dev/test default (T04's concern, but keep that invariant)
 - Keeping `@observe` on every public method is mandatory - `check_ai_tracing.py` AST-scans anything matching `gateway|provider` in `modules/intake/`
 - The response format: request a JSON-mode response (`response_format={"type": "json_object"}` or equivalent), parse `choices[0].message.content` as JSON into the `StructureResult` schema; read `usage.prompt_tokens`/`usage.completion_tokens` when present
-
-
-
-

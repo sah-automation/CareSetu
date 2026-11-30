@@ -49,7 +49,3 @@ Evaluate AI output without spending inference money and without touching clinica
 - Observation-level, not trace-level. Trace-level evaluation at the vendor is deprecated with a cloud cutover in November 2026; anything built on it must not be built at all.
 - Deterministic means the same input yields the same score, with no model call. That is what makes it free, and it is the reason LLM-as-a-judge stays out of scope.
 - #752 feeds this queue with human judgements from doctor review outcomes; the score shape you choose here should be able to hold that signal.
-
-
-
-

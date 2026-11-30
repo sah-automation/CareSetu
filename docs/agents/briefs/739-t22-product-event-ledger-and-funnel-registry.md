@@ -50,7 +50,3 @@ Give the system a product event ledger in the observability schema and a daily r
 - Active actors are derived from this ledger, never from a login event. There is no authentication event in the registry and adding one is explicitly out of scope.
 - The trace identifier is on every row: it is the join key across the platform, the tracing backend and the AI backend.
 - The daily rollup is what long windows read. If a thirty-day query can be satisfied by scanning the ledger, the rollup is not doing its job - that is #742's acceptance criterion, and it fails if the rollup shape here cannot support it.
-
-
-
-

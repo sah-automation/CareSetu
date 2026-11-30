@@ -36,7 +36,3 @@ Recorded green on 2026-08-22: lint, typecheck, frontend units 72 tests.
 - Draft state lives client-side only (context/localStorage); persistence endpoint is a marked integration point - do not invent one.
 - Nudges resurface skipped items on Home as dismissible cards; completion meter reflects draft completeness percentage.
 - Gating presents the exact missing step inline at the action moment - never a redirect-to-wizard dead-end.
-
-
-
-

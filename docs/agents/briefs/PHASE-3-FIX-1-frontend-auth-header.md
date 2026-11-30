@@ -1,6 +1,6 @@
 # Brief - FIX-1 Frontend auth header delivery
 
-**Ticket:** #222 · **Parent:** #209 · **Refreshed:** 2026-08-25
+**Ticket:** #222 ï¿½ **Parent:** #209 ï¿½ **Refreshed:** 2026-08-25
 **Reading surface:** ~3K tokens (budget 10K) - within budget
 
 ## Scope
@@ -51,7 +51,3 @@ All protected backend routes (`/v1/records`, `/v1/consents/*`) work from the fro
 - `AuthContext.fetchMe()` already sends `Authorization: Bearer ${jwt}` correctly - this is the pattern to follow
 - The backend's `jwt_verify` middleware reads from `Authorization` header only, not cookies (line 54)
 - `credentials: "include"` must remain for cookie transport on split-origin deploys (ADR-0005)
-
-
-
-

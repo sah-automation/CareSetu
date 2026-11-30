@@ -1,6 +1,6 @@
 # Brief - 464 F014-T04 Backend: tighten partner session mint to require phone-verified identity
 
-**Ticket:** #464 · **Parent:** #460 · **Refreshed:** 2026-09-17
+**Ticket:** #464 ï¿½ **Parent:** #460 ï¿½ **Refreshed:** 2026-09-17
 **Reading surface:** ~7K tokens (budget 10K) - within budget
 
 ## Scope
@@ -45,7 +45,3 @@ Acceptance criteria (verbatim from ticket):
 - "Phone-verified via the patient path counts" is intentional: an identity verified as a patient is phone-verified for partner mint too (the marker is on `iam_identities`, shared). A partner who never verified any role is refused.
 - No event-name change; no transport change (ADR-0007 invariants are untouched - the JWT/cookie shape and frontend save path stay identical).
 - #465 (renewal) and #466 (state gating) both sequence after this ticket in the same router/facade files - land clean, merge, then sequence.
-
-
-
-

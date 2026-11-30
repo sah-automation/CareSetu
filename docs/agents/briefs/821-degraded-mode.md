@@ -45,6 +45,3 @@ Acceptance criteria (verbatim):
 - The scheduler must skip only the LLM judge run and the HTTP-counter fold. Keep outbox dispatcher, intake pipeline, credential-expiry sweep, error-buffer drain, security detector, alert router, and alert drainer.
 - Degraded mode does not touch module routers or circuit breakers; those are independent switches.
 - Degraded mode is a static boot setting in this phase; no runtime toggling.
-
-
-

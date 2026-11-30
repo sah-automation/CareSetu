@@ -39,7 +39,3 @@ Recorded green on 2026-08-22: lint, typecheck, frontend units 8 files / 72 tests
 - No `components.json` exists yet - this ticket creates it (Tailwind v3 registry, per decision 4 of #191).
 - Theme bridge consumes ticket 02's tokens; sequence after it (native blocker edge wired).
 - Primitives land unused-by-default; tickets 06/08/12 consume them. Do not refactor existing hand-drawn components onto them this ticket.
-
-
-
-

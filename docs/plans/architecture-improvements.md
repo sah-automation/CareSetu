@@ -119,6 +119,3 @@ All changes are additive config flags. Rollback = unset env var → system behav
 | ----------------------------- | ---------------- | ----------------------------------------- |
 | Launch (Phase 1-2)            | ~2,000           | Latency Plan §11.2                        |
 | Stage 1 / 10K DAU (Phase 1-3) | ~5,000           | Scale Plan Cost Table, Latency Plan §11.3 |
-
-
-

@@ -49,6 +49,3 @@ A combined review of everything the AI & LLM reskin tickets (#929-#934) shipped,
 - Fix findings before declaring done.
 - Special attention: zero behavior change (no settings write, validation, or API change slipped in), every original `data-testid` preserved verbatim, no key material rendered anywhere, brand saffron never used for errors or warnings, Hindi parity intact.
 - Link the brief from ticket #935 and apply `ready-for-agent` once done.
-
-
-

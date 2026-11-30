@@ -57,7 +57,3 @@ Acceptance criteria (from ticket):
 - Cooldown/lockout behavior after absorbing must be byte-identical on both paths; the registration-vs-resend response shapes stay distinct (each flow maps the shared outcome to its own result type).
 - The idempotency window must be sourced from `OTP_TTL_SECONDS` through an existing dependency seam - no new iam->gateway or gateway->iam direction beyond what exists.
 - A regression here is behavioral (both flows); the idempotency change is constructional (TTL source). Test both layers.
-
-
-
-

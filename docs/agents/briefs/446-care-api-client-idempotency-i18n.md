@@ -1,6 +1,6 @@
 # Brief - 446 FE prefactor: care API client + idempotency helper + i18n scaffold
 
-**Ticket:** #446 · **Parent:** #438 · **Refreshed:** 2026-09-16
+**Ticket:** #446 ï¿½ **Parent:** #438 ï¿½ **Refreshed:** 2026-09-16
 **Reading surface:** ~3.7K tokens (budget 10K) - within budget
 
 ## Scope
@@ -38,7 +38,3 @@ AC:
 
 - This is a pure additive prefactor - do not repoint existing clients or pages; later tickets migrate page calls onto these helpers.
 - Every new string added here must exist in both en and hi (parity is CI-enforced).
-
-
-
-

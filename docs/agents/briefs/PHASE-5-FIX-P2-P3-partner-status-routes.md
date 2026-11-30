@@ -49,7 +49,3 @@ Acceptance criteria (from #271):
 - The spec's restricted scope means a partner must NOT see other partners' data or patient-facing data from these routes - keep the circle tight.
 - Follow the repo's `_FakeResult` / `_FakeScalar` mock idiom in unit tests. Response schemas should be Pydantic v2 models per api-standards §3.
 - Parent for all Phase-5 review-fix briefs is #243. Findings drawn from the code-review P2/P3.
-
-
-
-

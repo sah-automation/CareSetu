@@ -58,7 +58,3 @@ Note: the measured loop never touches the rate-limited `/v1/auth/*` surface - th
 ## Cleanup
 
 All instrumentation carries the `caresetu_tstmp` tag plus the `SERVER_TIMING_HEADER_ENABLED` flag (user story 7). Removing the harness is a single grep for either.
-
-
-
-

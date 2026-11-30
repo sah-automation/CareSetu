@@ -41,7 +41,3 @@ A patient sees a "Recommended near you" rail under the home search, fed by real 
 - Verified is a derived backend guarantee: `searchDirectory` only ever returns [Active] partners with valid credentials, so `verified` is true on returned rows - but the ticket still requires the rail to only _show_ verified entries (defensive filter, mining the DirectoryCard gate rule "tick gone = card gone").
 - Distance sorting is client-side: sort by `distance_km` ascending after fetch.
 - Swap all three together on scope change: active pill, rail panel, and the Search / See-all destination from #502.
-
-
-
-

@@ -1,6 +1,6 @@
 # Brief - 489 Review-queue enrichment
 
-**Ticket:** #489 · **Parent:** #479 · **Refreshed:** 2026-09-19
+**Ticket:** #489 ï¿½ **Parent:** #479 ï¿½ **Refreshed:** 2026-09-19
 **Reading surface:** ~4.5K tokens (budget 10K) - within budget
 
 ## Scope
@@ -44,7 +44,3 @@ AC:
 - Blocker #482 must be merged - name/age exist server-side only after `iam.patient_profiles` lands.
 - Intake snippet/section count come from existing structured content, not a new AI call.
 - Missing name should fall back readably (e.g. "Patient"), never a raw None crash.
-
-
-
-

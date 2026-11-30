@@ -388,7 +388,3 @@ Verdict: **REVERT immediately** - restore `DEFAULT_APP_ENVIRONMENT = "production
 - The `phase5-frontend-gap-plan.md` assumed a partner session would "just work" after registration without specifying the endpoint; the implementer reused the patient `issueSession`, which can never succeed for a partner. A fatal-seam check (does each `require_partner`-guarded route have a way to be reached by a fresh partner?) would have caught it.
 - Two frontend error classes (`ApiError` vs `AuthApiError`) live in different modules and are not mutually recognizable, which silently hid the real backend error behind generic copy. Consolidating error classes (or a shared `isApiError` guard) would prevent this class of masking.
 - The prior uncommitted attempt was a "move the call and hope" change that never touched the actually-wrong endpoint. It also mixed an unrelated product change and a hazardous default flip into the same tree - a reminder to keep bug fixes single-purpose and to never change committed security-relevant defaults (like `DEFAULT_APP_ENVIRONMENT`) for local convenience.
-
-
-
-

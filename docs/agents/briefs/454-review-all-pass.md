@@ -1,6 +1,6 @@
 # Brief - 454 Review-all pass (code-review + fix bugs)
 
-**Ticket:** #454 · **Parent:** #438 · **Refreshed:** 2026-09-16
+**Ticket:** #454 ï¿½ **Parent:** #438 ï¿½ **Refreshed:** 2026-09-16
 **Reading surface:** ~6K tokens (budget 10K) - within budget
 
 ## Scope
@@ -38,7 +38,3 @@ AC:
 - Blockers: all of #439-#453 must be closed/merged before this runs.
 - The 3 pre-existing backend dev-OTP failures are environmental baseline, not regressions - flag a fix only if they change.
 - Run review as two parallel sub-agents (Standards | Spec) per the code-review skill and report side by side.
-
-
-
-

@@ -1,6 +1,6 @@
 # Brief - 444 BE: consultation fee seam
 
-**Ticket:** #444 · **Parent:** #438 · **Refreshed:** 2026-09-16
+**Ticket:** #444 ï¿½ **Parent:** #438 ï¿½ **Refreshed:** 2026-09-16
 **Reading surface:** ~2.5K tokens (budget 10K) - within budget
 
 ## Scope
@@ -38,7 +38,3 @@ AC:
 
 - The fee is a partner-profile field, not a credential; keep the verified-safe posture - no credential-gate check on the fee.
 - The frontend renders "fee not set" in #449/#450; the backend contract is simply null-if-unset, do not add pick gating.
-
-
-
-

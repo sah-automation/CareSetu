@@ -48,7 +48,3 @@ Let an operator acknowledge an alert, which finally writes the acknowledgement c
 - Idempotency means the _first_ acknowledgement stands: a second acknowledgement must not overwrite the original operator or timestamp. Decide the conflict rule and make it observable in the response.
 - The operator column stores an identity reference, not a display name - keep it consistent with how the rest of the platform records "who did this".
 - #738 renders the acknowledgement from the console. It depends on this ticket, not the other way round.
-
-
-
-

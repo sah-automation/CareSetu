@@ -47,8 +47,9 @@
   --shadow-pop: 0 12px 32px rgba(2, 6, 23, 0.18);
 
   /* Typography - Mukta loaded once in app/layout.tsx via next/font */
-  --font-stack: var(--font-mukta), "Noto Sans Devanagari", "Nirmala UI",
-    system-ui, sans-serif;
+  --font-stack:
+    var(--font-mukta), "Noto Sans Devanagari", "Nirmala UI", system-ui,
+    sans-serif;
 
   /* shadcn/ui slot bridge (#195). The Tailwind theme maps these onto the
      shadcn semantic color names (primary/secondary/destructive/...) that the

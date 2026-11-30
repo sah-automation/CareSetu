@@ -85,7 +85,3 @@ The console's panels use the platform's own panel frame and chart primitives, re
 - Because the exporter emits native histograms, the classic `_count`, `_sum` and `_bucket` series no longer exist once the collector is live. Any dashboard or alert expression that names them must be rewritten to the base metric name and to `http.status_class`. This is a migration of the provisioned assets, it belongs with the asset change that made it necessary, and it is not optional: an expression naming a series that no longer exists returns nothing, and a rule that can never fire is worse than no rule because it looks like coverage.
 - The console's deep links are parameterised rather than three bare URLs, so a link lands on the answer. A vendor with no configured key is absent from the response rather than a broken link.
 - The alert-rule cap is a number someone has to argue with. That is the point.
-
-
-
-

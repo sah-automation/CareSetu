@@ -35,7 +35,3 @@ Resolution must produce: comparison table with primary-source evidence links, on
 - Product context: patient web app for Tier-3/4 India users on 4G smartphones - client-JS weight and low-bandwidth behavior are first-order concerns, not nice-to-haves.
 - A fresh brand identity (palette/typography) is decided separately on this map (ticket "Brand & visual identity") - theming/design-token flexibility matters more than any bundled look.
 - Small team, strict cost floor (`NFR-001`) - maintenance burden counts against complexity.
-
-
-
-

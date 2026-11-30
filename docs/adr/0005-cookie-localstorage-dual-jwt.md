@@ -67,7 +67,3 @@ backend-issued cookie. Attributes of the amended hint:
 backend keeps setting its httpOnly cookie (harmless on split deployments,
 still useful if a same-site topology returns); the guard still never parses
 JWT claims at the edge.
-
-
-
-

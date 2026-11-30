@@ -48,7 +48,3 @@ The dashboard's review-queue and open-cases sections are restyled to match the n
 - **Restyle reuses tokens.** No design-token, typography or colour-system changes; compose the existing card/badge/skeleton idioms (spec out-of-scope list).
 - **Existing tests are a contract.** Keep behavioral assertions; add skeleton/fallback assertions rather than rewriting them.
 - **No em-dashes anywhere** (lint-gated) - use simple dashes.
-
-
-
-

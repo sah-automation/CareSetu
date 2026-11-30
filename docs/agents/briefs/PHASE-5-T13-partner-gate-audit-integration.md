@@ -57,7 +57,3 @@ Acceptance criteria (verbatim from #256):
 - Terminal-decision and credential-view appends share the same chain (`audit_events` with `prev_hash` linkage) - they "coexist" by both calling the append path; no second ledger.
 - Idempotency via the audit `consumed_events` ledger (`record_consumed_event`), same as every other handler.
 - Prior art: PHASE-4 T4 (#239) consumer, T5 (#238) record-access publishing - the pattern to replicate for partner events.
-
-
-
-

@@ -45,7 +45,3 @@ The credential duplicate gate's `_load_live_credential_types` reads every creden
 - The caller in `submit_credentials` already bypasses the duplicate gate for `Rejected`/`Active` profiles by passing `frozenset()` - the fix should ensure the query itself also returns only live credentials.
 - Test `test_live_credential_types_scoped_to_current_round` at line 343 of `test_partner_rejection_recovery_facade.py` directly tests `_load_live_credential_types` - this test should be extended to cover the verified/cleanup filter.
 - Test `test_duplicate_submission_auto_fails_never_queued` at line 174 of `test_partner_credentials.py` is the integration test - add a case where a rejected credential of the same type doesn't trip the gate.
-
-
-
-

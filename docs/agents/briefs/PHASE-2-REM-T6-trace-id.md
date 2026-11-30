@@ -47,7 +47,3 @@ Total ~3.7K.
 - Parent #75 standards finding: "broken trace correlation". Today both the gateway `error_response` funnel and the iam `_error_response` mint a fresh `uuid.uuid4().hex` per error, so the envelope trace id can never match the log lines that record the same failure, and neither honours an inbound `X-Request-Id`. There is no request-scoped trace anywhere; a per-request middleware/state slot in the app shell is the intended seam.
 - The outbox already carries its own correlation field: `event_id` is the dedupe/correlation key for async consumers (error-handling-observability §3, `bus.envelope` contract). Do not conflate it with the request `trace_id`; async events are out of scope for this ticket.
 - No structured-JSON log formatter exists yet - logs are plain module `getLogger` loggers - so the envelope-vs-log equality assertion is the acceptance proxy for "same trace id", not a formatter change.
-
-
-
-

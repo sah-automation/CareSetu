@@ -17,7 +17,3 @@ The event registry subscribes `MOD-001` to `partner.activated` (to grant the par
 - The partner profile, credential submission, and credential account are committed together at registration; the outbox carries the `partner.registered` audit event and the `partner.verification_started` event.
 - No async dependency delays the partner's first login.
 - `MOD-001` still subscribes to `partner.activated`/`partner.rejected` to flip the partner _role_ to active on gated activation (role grant/deny stays event-driven). The sync call only creates the restricted-account record; the role grant is the async, activation-gated step.
-
-
-
-

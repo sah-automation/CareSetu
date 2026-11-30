@@ -1,6 +1,6 @@
 # Brief - 486 Rx editor frequency + edited-items tracker + reg-no attribution
 
-**Ticket:** #486 · **Parent:** #479 · **Refreshed:** 2026-09-19
+**Ticket:** #486 ï¿½ **Parent:** #479 ï¿½ **Refreshed:** 2026-09-19
 **Reading surface:** ~5.5K tokens (budget 10K) - within budget
 
 ## Scope
@@ -49,7 +49,3 @@ AC:
 - `edited_yn` semantics are unchanged - the UI only displays what the audit already derives.
 - Frequency is nullable: manual authoring and AI drafts may leave it blank; only persisted, never required.
 - The reg number comes from the doctor/partner profile attribution already on the prescribed record (`attributed_doctor`) - surface it via the existing partner credential/profile read; no new schema per the ticket.
-
-
-
-

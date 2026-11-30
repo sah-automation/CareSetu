@@ -64,7 +64,3 @@ An OTel attribute allow-list admits pseudonymous ids and metrics only - no phone
 - Ingest volume is bounded by the sampler and the free-tier ceilings are a standing risk (`plan-phase14-observability.md` §15); the Postgres ledger (`ADR-0025`) keeps decision data even when vendor retention expires.
 - An unconfigured environment is byte-for-byte unchanged in behaviour, and `ci.yml` builds the gates on and off so the no-op path cannot rot (`plan-phase14-observability.md` §16).
 - Operator read APIs and the dashboard deep-link out to Grafana; the in-app views read the `observability` schema, not the OTel exporter.
-
-
-
-

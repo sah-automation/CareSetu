@@ -46,6 +46,3 @@ Acceptance criteria:
 - Keep the existing mutation error handling, banners, and navigation behavior.
 - Do not invalidate directory, profile, or unrelated namespaces.
 - A focused test can render the cases surface with a controlled client and mocked fetch and assert the next read after the mutation is fresh. Keep the assertion at the observable behavior seam.
-
-
-

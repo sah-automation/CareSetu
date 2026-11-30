@@ -63,7 +63,3 @@ Acceptance criteria (verbatim from #246):
 - Webhook discipline (standards §4): the EXT-003 delivery webhook is HMAC/signature-verified, idempotent/replay-safe, accepts fast then enqueues via outbox - the `notification.failed` consumer runs async, ledged-idempotent.
 - Existing `worker/main.py` already imports `notify_register_handlers` and places it in `_MODULE_REGISTERS` - the composition-root seam is present; this ticket just fills in `register_handlers`.
 - Prior art: `modules/iam/adapters/sms.py` delivery queue + breaker; PHASE-2-REM T4/T5 (`#86`/`#81`) backgrounded delivery + `otp.failed` on delivery failure - the `notification.failed` fallback is the notify-module analogue.
-
-
-
-

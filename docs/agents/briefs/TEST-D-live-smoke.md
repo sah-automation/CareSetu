@@ -54,7 +54,3 @@ Acceptance criteria (verbatim):
 - ~4 auth-surface calls per runner-IP window - keep it under the 10/60 s limiter; never loop the auth flow.
 - Step 5 is a page-content assertion (title + inlined strings in the served JS), not just a status check - guards the env-inlining regressions from DEPLOY-7.
 - The Vercel build settles asynchronously from deploy-render - the job may need to wait/poll for `/patient` to serve before step 5.
-
-
-
-

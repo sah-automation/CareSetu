@@ -63,7 +63,3 @@ No blockers. This ticket can start immediately.
 - **One read means the badge labelling cannot drift.** Both surfaces use the same entry-badge labelling inside the component, which is why one read is enough to make them agree. Do not re-badge entries at the call site.
 - **Density is a real acceptance criterion.** If the workspace history shows fewer fields per entry than the profile page does, moving between them still teaches something new. Compare them side by side and match.
 - **The trace id on retry is preserved.** It is how a support ticket gets tied to a log line. Keep it on the refused-fetch error path.
-
-
-
-

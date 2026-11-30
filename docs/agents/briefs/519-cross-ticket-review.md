@@ -37,7 +37,3 @@ Acceptance criteria (from the ticket):
 - Review against a fixed base: the merge-base of the feature branch(es) against `main`, so the diff is exactly the #513-#518 work. Findings are reported per ticket, then fixes land in the same shape as the offending slice (state which ticket each fix back-fits).
 - Known starting-truth flakes on this machine (2026-09-23): the full frontend suite can throw 2 test timeouts + 4 fork-pool spawn errors under load, and the full integration suite shows one unrelated early failure - these predate this work; judge "green" on the targeted files per the per-ticket briefs, and re-run any flake once before treating it as a real regression.
 - The ADR-0017 naming, event-registry payload note, and PROTO-3.1 finalize (from #518) are reviewable prose, not code - still check them for consistency with the contracts the implementation actually shipped.
-
-
-
-
