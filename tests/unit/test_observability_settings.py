@@ -10,6 +10,7 @@ gates must default to the inert posture so local dev, tests and CI are
 unchanged.
 """
 
+import json
 from decimal import Decimal
 
 import pytest
@@ -262,3 +263,40 @@ def test_a_malformed_ratio_threshold_fails_closed_at_boot(
 
     with pytest.raises(ValueError, match="OBSERVABILITY_COST_OUTLIER_MULTIPLE"):
         get_settings()
+
+
+# --- secret blob header normalization (issue #991) ---------------------------
+
+
+@pytest.mark.parametrize(
+    "blob_key,input_value,expected",
+    [
+        (
+            "prometheus_remote_write_headers",
+            "Authorization=Basic dGVzdA==,x-api-key=test",
+            ("Authorization=Basic dGVzdA==", "x-api-key=test"),
+        ),
+        (
+            "otel_exporter_otlp_headers",
+            "Authorization=Basic dGVzdA==,x-api-key=test",
+            ("Authorization=Basic dGVzdA==", "x-api-key=test"),
+        ),
+        ("prometheus_remote_write_headers", "", ()),
+        ("otel_exporter_otlp_headers", "", ()),
+        (
+            "prometheus_remote_write_headers",
+            " Authorization=Basic aGk= ,  x-api-key=k ",
+            ("Authorization=Basic aGk=", "x-api-key=k"),
+        ),
+    ],
+)
+def test_settings_secret_blob_normalizes_header_fields(
+    monkeypatch: pytest.MonkeyPatch, blob_key: str, input_value: str, expected: tuple[str, ...]
+) -> None:
+    """APP_SECRETS_JSON CSV string for header fields is normalized to tuple."""
+    blob = {blob_key: input_value}
+    monkeypatch.setenv("APP_SECRETS_JSON", json.dumps(blob))
+
+    settings = get_settings()
+
+    assert getattr(settings, blob_key) == expected

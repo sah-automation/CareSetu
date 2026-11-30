@@ -798,6 +798,12 @@ def init_metrics(
             service,
             settings.app_environment,
         )
+        prom_headers = parse_otlp_headers(settings.prometheus_remote_write_headers)
+        if "authorization" not in {k.lower() for k in prom_headers}:
+            log.warning(
+                "metrics initialised without Authorization header; "
+                "Prometheus remote-write will send unauthenticated requests",
+            )
         return True
 
     # Priority 2: OTLP metric exporter (existing behavior)

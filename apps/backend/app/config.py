@@ -67,11 +67,22 @@ def parse_secret_blob(raw: str) -> dict[str, str]:
     return result
 
 
+def _parse_header_csv(value: str) -> tuple[str, ...]:
+    """Parse a CSV header string into a tuple, matching _env_csv semantics.
+
+    Splits on commas, strips whitespace, and drops empties.
+    """
+    return _parse_csv_string(value)
+
+
 def apply_secret_blob(settings: "Settings") -> None:
     """Apply parsed secret blob values to a Settings instance.
 
     Called from Settings.__post_init__ after all env vars are loaded.
     Secret blob values take precedence over individual env vars.
+
+    Header fields (prometheus_remote_write_headers, otel_exporter_otlp_headers)
+    are normalized from CSV strings to tuples to match direct env var parsing.
     """
     raw = os.environ.get(APP_SECRETS_JSON_KEY)
     if not raw:
@@ -81,6 +92,8 @@ def apply_secret_blob(settings: "Settings") -> None:
     for attr_name, value in parsed.items():
         if value == "" and attr_name not in authoritative_even_when_empty:
             continue
+        if attr_name in ("prometheus_remote_write_headers", "otel_exporter_otlp_headers"):
+            value = _parse_header_csv(value)  # type: ignore[assignment]
         object.__setattr__(settings, attr_name, value)
 
 
@@ -1545,6 +1558,15 @@ def _env_decimal(name: str, default: Decimal) -> Decimal:
         raise ValueError(f"{name} must be a decimal number; got {raw!r}") from exc
 
 
+def _parse_csv_string(raw: str) -> tuple[str, ...]:
+    """Parse a comma-separated string into trimmed entries.
+
+    Splits on commas, strips whitespace, and drops empties; an empty
+    value yields ``()``.
+    """
+    return tuple(part.strip() for part in raw.split(",") if part.strip())
+
+
 def _env_csv(name: str) -> tuple[str, ...]:
     """Parse a comma-separated environment variable into trimmed entries.
 
@@ -1554,7 +1576,7 @@ def _env_csv(name: str) -> tuple[str, ...]:
     raw = os.environ.get(name)
     if raw is None:
         return ()
-    return tuple(part.strip() for part in raw.split(",") if part.strip())
+    return _parse_csv_string(raw)
 
 
 def parse_ai_pricing_table(raw: str) -> dict[str, tuple[Decimal, Decimal]]:
