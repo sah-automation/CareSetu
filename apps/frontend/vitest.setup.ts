@@ -56,7 +56,7 @@ if (typeof HTMLCanvasElement !== "undefined") {
   // Use type assertion to satisfy the overloaded getContext signature
   HTMLCanvasElement.prototype.getContext = vi.fn((contextType: string) => {
     if (contextType === "2d") {
-      return mockContext as CanvasRenderingContext2D;
+      return mockContext as unknown as CanvasRenderingContext2D;
     }
     return null;
   }) as typeof HTMLCanvasElement.prototype.getContext;
