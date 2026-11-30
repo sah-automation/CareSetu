@@ -52,3 +52,4 @@ Baseline note (2026-11-02): `npm run test:unit:backend` passed (4341 passed, 2 s
 - Do not close the parent issue #827 or modify its scope.
 
 
+

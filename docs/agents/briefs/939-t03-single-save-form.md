@@ -56,3 +56,4 @@ Acceptance criteria (verbatim from ticket):
 - The #933 leftover comment (`// #933: the history owns .....`) at the end of the render tree is removed.
 
 
+

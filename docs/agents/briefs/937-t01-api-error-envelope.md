@@ -40,3 +40,4 @@ Acceptance criteria (verbatim from ticket):
 - `envelope.message` must carry the real reason; callers already read `error.message || ai.saveErrorExpected` for ApiError instances, so unwrapping `detail` is sufficient.
 
 
+

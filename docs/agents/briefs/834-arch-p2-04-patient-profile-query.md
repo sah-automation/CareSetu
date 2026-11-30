@@ -51,3 +51,4 @@ Acceptance criteria:
 - Tests need a controlled query client wrapper; render the provider with the same helpers the existing profile tests use.
 
 
+

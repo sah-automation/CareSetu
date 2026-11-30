@@ -51,3 +51,4 @@ Baseline note (2026-11-02): the suite fails early on `test_consent_check_gate.py
 - Keep the skip behavior: no native Postgres means skip, not fail.
 
 
+

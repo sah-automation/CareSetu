@@ -47,3 +47,4 @@ Acceptance criteria (verbatim):
 - Degraded mode is a static boot setting in this phase; no runtime toggling.
 
 
+

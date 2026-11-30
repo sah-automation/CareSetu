@@ -45,3 +45,4 @@ Acceptance criteria (verbatim from ticket):
 - E2E keeps serial mode and 6-minute timeout; backend requires a live operator identity (bootstrap seed + TOTP) - skips if unreachable.
 
 
+

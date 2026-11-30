@@ -49,3 +49,4 @@ Acceptance criteria:
 - A focused test should prove that a non-default env value changes both the JWT lifetime and the cookie max-age.
 
 
+

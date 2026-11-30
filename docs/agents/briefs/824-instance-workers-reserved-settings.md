@@ -47,3 +47,4 @@ Acceptance criteria (verbatim):
 - Validation: `DISPATCHER_MODE` is one of `inprocess`/`standalone`/`coordinated`; claim timeout, poll interval, and batch size are positive; `SHARD_COUNT >= 1`; `SHARD_KEY` required when sharding is enabled; `REGION` required when multi-region or cross-region replication is enabled.
 
 
+

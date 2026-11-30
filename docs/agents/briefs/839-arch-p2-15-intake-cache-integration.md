@@ -51,3 +51,4 @@ Baseline note (2026-11-02): the suite fails early on `test_consent_check_gate.py
 - Restore the shared Redis client and clean tables in teardown. Skip cleanly without native Postgres.
 
 
+

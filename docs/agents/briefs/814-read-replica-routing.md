@@ -52,3 +52,4 @@ Acceptance criteria (verbatim):
 - `READ_REPLICA_LAG_TOLERANCE_MS` is validated but not enforced; record it for the later replica-health stage.
 
 
+

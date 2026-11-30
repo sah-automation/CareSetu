@@ -49,3 +49,4 @@ Acceptance criteria:
 - A focused test can render the status surface with a controlled client and mocked fetch, perform the mutation, and assert the next status read is fresh. If a full render is too heavy, assert the invalidation call through a controlled client while keeping the test focused on observable behavior.
 
 
+
