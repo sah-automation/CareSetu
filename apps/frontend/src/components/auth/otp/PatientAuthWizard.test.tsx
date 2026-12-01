@@ -665,11 +665,16 @@ describe("PatientAuthWizard - success and session", () => {
     ).toBeInTheDocument();
     // #581 AC-6, this flow's half: the handoff brings its own h1, and it is
     // the only one on the page while it is up. Counted, not just found by name,
-    // so a leftover page heading cannot pass unnoticed.
+    // so a leftover page heading cannot pass unnoticed. The sr-only h1 in the
+    // wizard is for accessibility and does not count as a visible page heading.
     expect(
       screen.getByRole("heading", { level: 1, name: "Identity verified" }),
     ).toBeInTheDocument();
-    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+    const headings = screen.getAllByRole("heading", { level: 1 });
+    const visibleHeadings = headings.filter(
+      (h) => !h.classList.contains("sr-only"),
+    );
+    expect(visibleHeadings).toHaveLength(1);
 
     fakeHandoffClock();
     try {
