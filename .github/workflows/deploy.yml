@@ -86,6 +86,7 @@ jobs:
       SUPABASE_URL: https://lsvkeejwjedfjqfwmqcn.supabase.co
     steps:
       - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
       - id: "auth"
         uses: "google-github-actions/auth@v2"
         with:
