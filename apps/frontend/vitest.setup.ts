@@ -62,17 +62,43 @@ if (typeof HTMLCanvasElement !== "undefined") {
   }) as typeof HTMLCanvasElement.prototype.getContext;
 }
 
-// Mock window.location for navigation tests
-Object.defineProperty(window, "location", {
-  value: {
-    href: "http://localhost:3000",
-    origin: "http://localhost:3000",
-    pathname: "/",
-    search: "",
-    hash: "",
-    assign: vi.fn(),
-    replace: vi.fn(),
-    reload: vi.fn(),
-  },
-  writable: true,
-});
+// Mock window.location for navigation tests (jsdom only)
+if (typeof window !== "undefined") {
+  Object.defineProperty(window, "location", {
+    value: {
+      href: "http://localhost:3000",
+      origin: "http://localhost:3000",
+      pathname: "/",
+      search: "",
+      hash: "",
+      assign: vi.fn(),
+      replace: vi.fn(),
+      reload: vi.fn(),
+    },
+    writable: true,
+  });
+}
+
+// Mock window.getComputedStyle for pseudo-elements (jsdom doesn't implement this)
+// axe-core and other libs call getComputedStyle(el, pseudoElt) which throws in jsdom
+if (typeof window !== "undefined") {
+  const originalGetComputedStyle = window.getComputedStyle;
+  window.getComputedStyle = vi.fn(
+    (element: Element, pseudoElt?: string | null) => {
+      if (pseudoElt) {
+        // Return a minimal CSSStyleDeclaration-like object for pseudo-elements
+        return {
+          getPropertyValue: () => "",
+          getPropertyPriority: () => "",
+          item: () => null,
+          removeProperty: () => {},
+          setProperty: () => {},
+          length: 0,
+          parentRule: null,
+          cssText: "",
+        } as unknown as CSSStyleDeclaration;
+      }
+      return originalGetComputedStyle.call(window, element, pseudoElt);
+    },
+  ) as typeof window.getComputedStyle;
+}

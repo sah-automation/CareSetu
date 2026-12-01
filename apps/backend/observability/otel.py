@@ -754,11 +754,21 @@ def init_metrics(
         log.info("metrics disabled; metrics export off")
         return False
 
+    # Shut down any existing meter provider (e.g., the OTel proxy) to avoid
+    # atexit handler conflicts from _NoOpMetricReader.
+    from opentelemetry import metrics
+
+    existing_provider = metrics.get_meter_provider()
+    if existing_provider is not None:
+        try:
+            existing_provider.shutdown()
+        except Exception:
+            log.debug("failed to shutdown existing meter provider", exc_info=True)
+
     # Priority 1: Prometheus remote-write exporter
     prom_endpoint = settings.prometheus_remote_write_endpoint.strip()
     if prom_endpoint:
         try:
-            from opentelemetry import metrics
             from opentelemetry.exporter.prometheus_remote_write import (
                 PrometheusRemoteWriteMetricsExporter,
             )
@@ -950,7 +960,15 @@ def flush_otel(timeout_millis: int = 5000) -> None:
         try:
             _meter_provider.force_flush(timeout_millis)
             _meter_provider.shutdown()
-        except Exception:
-            log.warning("otel metrics flush failed", exc_info=True)
+        except Exception as exc:
+            # _NoOpMetricReader (used when metrics are disabled) doesn't accept
+            # timeout_millis in shutdown(); swallow this specific error.
+            if "_NoOpMetricReader" in str(exc) and "timeout_millis" in str(exc):
+                log.debug("noop metric reader shutdown ignored", exc_info=True)
+            else:
+                log.warning("otel metrics flush failed", exc_info=True)
         finally:
+            # Prevent atexit handler from running shutdown again.
+            with contextlib.suppress(Exception):
+                _meter_provider._atexit_handler = lambda: None  # type: ignore[attr-defined]
             _meter_provider = None
