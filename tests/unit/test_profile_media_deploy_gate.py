@@ -81,7 +81,7 @@ def test_canary_and_binding_assertions_precede_traffic_shift() -> None:
         for step in named_steps
         if step["name"] == "Build and deploy backend to Cloud Run"
     )
-    assert "APP_SECRETS_JSON=APP_SECRETS_JSON:latest" in deploy_run
+    assert "APP_SECRETS_JSON=${APP_SECRETS_JSON}" in deploy_run
     binding_check = next(
         step["run"]
         for step in named_steps
