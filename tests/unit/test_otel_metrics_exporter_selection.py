@@ -33,7 +33,8 @@ class _NoOpMetricReader(MetricReader):
         del metrics, timeout_millis
         return True
 
-    def shutdown(self) -> None:
+    def shutdown(self, timeout_millis: int = 30000, **kwargs) -> None:
+        del timeout_millis, kwargs
         return
 
 
