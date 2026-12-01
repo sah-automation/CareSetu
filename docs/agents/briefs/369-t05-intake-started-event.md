@@ -1,6 +1,6 @@
-﻿# Brief - 369 T05 Emit intake.started event on intake submission
+# Brief - 369 T05 Emit intake.started event on intake submission
 
-**Ticket:** #369 Â· **Parent:** #364 Â· **Refreshed:** 2026-09-09
+**Ticket:** #369 · **Parent:** #364 · **Refreshed:** 2026-09-09
 **Reading surface:** ~5K tokens (budget 10K) - within budget
 
 ## Scope
@@ -22,7 +22,7 @@ Acceptance criteria (from ticket):
 2. `apps/backend/modules/intake/domain/events.py` - existing payload classes and envelope builders (pattern to mirror for IntakeStartedPayload/builder) (~1.5K tokens)
 3. `apps/backend/modules/intake/facade.py` - `submit_intake` (lines 109-193), specifically where the intake.captured outbox write happens, to co-emit intake.started in the same transaction (~1.7K tokens)
 4. `apps/backend/modules/intake/adapters/__init__.py` (post-T01 thin composition root) - `register_handlers` to add the telemetry-only handler (~0.7K tokens)
-5. `docs/architecture/internal-modules.md` Â§4.2 - event registry table to add intake.started (~1K tokens)
+5. `docs/architecture/internal-modules.md` §4.2 - event registry table to add intake.started (~1K tokens)
 
 ## Do NOT read
 
@@ -45,4 +45,4 @@ Acceptance criteria (from ticket):
 - Blocked by #365 (T01) - the telemetry handler registers in the thin `__init__.py` composition root.
 - The handler is telemetry-only: log + count, and MUST NOT touch domain tables or emit outbox rows of its own.
 - Emitted in the same outbox transaction as intake.captured - one transactional write covers both events.
-- Register the new event in the Â§4.2 registry (producer MOD-005) as required by the cross-reference rule - do not invent an unregistered name.
+- Register the new event in the §4.2 registry (producer MOD-005) as required by the cross-reference rule - do not invent an unregistered name.

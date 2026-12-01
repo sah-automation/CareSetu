@@ -1,6 +1,6 @@
-﻿# Brief - 493 PHASE-8.1 T10a: rx frequency field end-to-end (MOD-006)
+# Brief - 493 PHASE-8.1 T10a: rx frequency field end-to-end (MOD-006)
 
-**Ticket:** #493 · **Parent:** #486 · **Refreshed:** 2026-09-19
+**Ticket:** #493 � **Parent:** #486 � **Refreshed:** 2026-09-19
 **Reading surface:** ~4.5K tokens (budget 10K) - within budget
 
 ## Scope
@@ -38,7 +38,7 @@ AC:
 - `npm run migration-check` - single head `ac4f18be6d92`, no cross-schema FKs
 - Known pre-existing (unrelated): `test_contract_check` + `test_app_shell` demo/OTP under the local `DEFAULT_APP_ENVIRONMENT="dev"` override in `apps/backend/app/config.py`
 
-## Done-verify (acceptance criteria → commands)
+## Done-verify (acceptance criteria ? commands)
 
 - `npm run test:unit:backend` - new frequency round-trip + edited comparison tests pass
 - `npm run test:unit:frontend` - editor frequency-input + type-guard tests pass (3 pre-existing frontend fails unrelated: Daltonganj parity + 2 choose-role jsdom redirects)

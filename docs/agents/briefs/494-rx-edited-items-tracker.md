@@ -1,6 +1,6 @@
-﻿# Brief - 494 PHASE-8.1 T10b: "N items edited by you" tracker in rx approval view
+# Brief - 494 PHASE-8.1 T10b: "N items edited by you" tracker in rx approval view
 
-**Ticket:** #494 · **Parent:** #486 · **Refreshed:** 2026-09-19
+**Ticket:** #494 � **Parent:** #486 � **Refreshed:** 2026-09-19
 **Reading surface:** ~2K tokens (budget 10K) - within budget
 
 ## Scope
@@ -31,7 +31,7 @@ AC:
 
 - `npm run test:unit:frontend` - 1056 passed, 3 failed (2 pre-existing jsdom navigation fails in `choose-role/page.test.tsx`, 1 Daltonganj parity string in `page.test.tsx`)
 
-## Done-verify (acceptance criteria → commands)
+## Done-verify (acceptance criteria ? commands)
 
 - `npm run test:unit:frontend` - new tracker tests pass (edited/clean/manual cases), parity green
 - `npm run typecheck`

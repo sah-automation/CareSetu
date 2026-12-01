@@ -81,7 +81,7 @@ function PhoneStep({ flow }: { flow: OtpFlow }) {
       }}
     >
       <section className={stylesB.section}>
-        <h1 className={stylesB.title}>{t.verify}</h1>
+        <h2 className={stylesB.title}>{t.verify}</h2>
         <ul className={stylesB.props}>
           <li>
             <span className={stylesB.propIcon}>
@@ -146,7 +146,7 @@ function OtpStep({ flow }: { flow: OtpFlow }) {
       }}
     >
       <section className={stylesB.section}>
-        <h1 className={stylesB.title}>{t.verify}</h1>
+        <h2 className={stylesB.title}>{t.verify}</h2>
         <div className={stylesB.center}>
           <div>
             <p className={stylesB.sub}>{t.codeExpires}</p>
@@ -348,6 +348,7 @@ export function PatientAuthWizard({
         <StepDots flow={flow} />
       </nav>
       <main className={stylesB.main}>
+        <h1 className="sr-only">Patient authentication</h1>
         <div className={stylesB.card}>
           {flow.state.stage === "otp" && demoMode && demoOtp !== null && (
             <div className={stylesB.demoBanner} role="status">

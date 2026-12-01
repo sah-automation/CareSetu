@@ -1,6 +1,6 @@
-﻿# Brief - 466 F014-T06 Backend: state-based gating on partner self-service (MOD-002)
+# Brief - 466 F014-T06 Backend: state-based gating on partner self-service (MOD-002)
 
-**Ticket:** #466 · **Parent:** #460 · **Refreshed:** 2026-09-17
+**Ticket:** #466 � **Parent:** #460 � **Refreshed:** 2026-09-17
 **Reading surface:** ~8K tokens (budget 10K) - within budget
 
 ## Scope
@@ -40,7 +40,7 @@ Acceptance criteria (verbatim from ticket):
 
 - `npm run test:unit:backend` (2184 passed on 2026-09-17), `npm run lint`, `npm run typecheck`, `npm run migration-check` - all green this session.
 
-## Done-verify (acceptance criteria → commands)
+## Done-verify (acceptance criteria ? commands)
 
 - `npm run test:unit:backend` - new/updated route tests: credential submit refuses when the iam role grant is suspended + works in registered/under-verification/rejected; consultation fee refuses unless `[Active]`; me/verification/rejection-reason/appeal reachable in every non-suspended state with existing rules intact.
 - `npm run lint`, `npm run typecheck` green.

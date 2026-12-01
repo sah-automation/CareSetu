@@ -1,11 +1,11 @@
-﻿# Brief - 441 Docs: blueprint + PRD status
+# Brief - 441 Docs: blueprint + PRD status
 
-**Ticket:** #441 · **Parent:** #438 · **Refreshed:** 2026-09-16
+**Ticket:** #441 � **Parent:** #438 � **Refreshed:** 2026-09-16
 **Reading surface:** ~2.5K tokens (budget 10K) - within budget
 
 ## Scope
 
-Update the design blueprint and PRD so delivery matches docs: mark the `ui-blueprint.md` §6 doctor channel as implemented by PHASE-8.1 and record in the PRD acceptance notes that the patient pick-a-doctor step and the doctor console (queue, case workspace, prescription flow) are part of this delivery.
+Update the design blueprint and PRD so delivery matches docs: mark the `ui-blueprint.md` �6 doctor channel as implemented by PHASE-8.1 and record in the PRD acceptance notes that the patient pick-a-doctor step and the doctor console (queue, case workspace, prescription flow) are part of this delivery.
 
 AC:
 
@@ -15,8 +15,8 @@ AC:
 
 ## Read-list (in order)
 
-1. `ui-blueprint.md` §6 doctor-channel section (surface IA, design system, cross-cutting patterns) - the surface to mark implemented (~900 tokens)
-2. `project-prd.md` §4.4.1 (consultation orchestration) and §4.4.2 (e-prescription) - the acceptance notes to extend (~900 tokens)
+1. `ui-blueprint.md` �6 doctor-channel section (surface IA, design system, cross-cutting patterns) - the surface to mark implemented (~900 tokens)
+2. `project-prd.md` �4.4.1 (consultation orchestration) and �4.4.2 (e-prescription) - the acceptance notes to extend (~900 tokens)
 3. `CONTEXT.md` glossary for care case / finalized pre-summary / verification declaration vocabulary (~350 tokens)
 4. Issue #438 "User Stories" 1-26 and "Out of Scope" - what delivery now includes and excludes (~700 tokens)
 
@@ -28,9 +28,9 @@ AC:
 
 - `npm run lint` on the untouched tree (docs-only change).
 
-## Done-verify (acceptance criteria → commands)
+## Done-verify (acceptance criteria ? commands)
 
-- Diff review of the blueprint §6 status and the PRD acceptance notes.
+- Diff review of the blueprint �6 status and the PRD acceptance notes.
 - Grep shows no stale "Phase 14 doctor console" phrasing in blueprint or PRD.
 - `npm run lint` passes.
 

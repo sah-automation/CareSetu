@@ -1,6 +1,6 @@
-﻿# Brief - 483 Doctor console Cases tab + /doctor/cases index
+# Brief - 483 Doctor console Cases tab + /doctor/cases index
 
-**Ticket:** #483 · **Parent:** #479 · **Refreshed:** 2026-09-19
+**Ticket:** #483 � **Parent:** #479 � **Refreshed:** 2026-09-19
 **Reading surface:** ~4K tokens (budget 10K) - within budget
 
 ## Scope
@@ -32,7 +32,7 @@ AC:
 - `npm run test:unit:frontend`
 - Known pre-existing (unrelated): frontend homepage parity fails on one Daltonganj string; backend `test_app_shell` demo/OTP + `test_contract_check` fail under the local `DEFAULT_APP_ENVIRONMENT="dev"` override in `apps/backend/app/config.py`.
 
-## Done-verify (acceptance criteria → commands)
+## Done-verify (acceptance criteria ? commands)
 
 - `npm run test:unit:frontend` - nav-config, cases index page, AppShell tests; parity
 - `npm run typecheck`

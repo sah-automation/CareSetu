@@ -1,6 +1,6 @@
-﻿# Brief - 446 FE prefactor: care API client + idempotency helper + i18n scaffold
+# Brief - 446 FE prefactor: care API client + idempotency helper + i18n scaffold
 
-**Ticket:** #446 · **Parent:** #438 · **Refreshed:** 2026-09-16
+**Ticket:** #446 � **Parent:** #438 � **Refreshed:** 2026-09-16
 **Reading surface:** ~3.7K tokens (budget 10K) - within budget
 
 ## Scope
@@ -30,7 +30,7 @@ AC:
 
 - `npm run test:unit:frontend` - currently green (71 files, 801 tests).
 
-## Done-verify (acceptance criteria → commands)
+## Done-verify (acceptance criteria ? commands)
 
 - `npm run test:unit:frontend` - new care-client and idempotency-helper tests pass; parity test passes with the new blocks.
 

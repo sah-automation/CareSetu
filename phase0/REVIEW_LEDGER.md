@@ -28,14 +28,14 @@ Every clip below is **approved** by both John and Sonu. Status values: `approved
 | sample_0001 | peri_urban  | John        | approved      | Sonu        | approved      | skin infection; sunscreens                  |
 | sample_0004 | peri_urban  | John        | approved      | Sonu        | approved      | 4-year rashes                               |
 | sample_0038 | peri_urban  | John        | approved      | Sonu        | approved      | knee swelling; MRI                          |
-| sample_0044 | peri_urban  | John        | approved      | Sonu        | approved      | Dolo 650 ×5 days                            |
+| sample_0044 | peri_urban  | John        | approved      | Sonu        | approved      | Dolo 650 �-5 days                           |
 | sample_0051 | peri_urban  | John        | approved      | Sonu        | approved      | BMI 26.5                                    |
 | sample_0053 | peri_urban  | John        | approved      | Sonu        | approved      | SpO2 88% flagged                            |
 | sample_0054 | peri_urban  | John        | approved      | Sonu        | approved      | temp 99 normal                              |
 | sample_0070 | peri_urban  | John        | approved      | Sonu        | approved      | BP 108/67                                   |
 | sample_0075 | peri_urban  | John        | approved      | Sonu        | approved      | breathlessness 2-3 days                     |
 | sample_0087 | peri_urban  | John        | approved      | Sonu        | approved      | on/off fever 2 days                         |
-| sample_0106 | peri_urban  | John        | approved      | Sonu        | approved      | Dolo 500 ×3 days                            |
+| sample_0106 | peri_urban  | John        | approved      | Sonu        | approved      | Dolo 500 �-3 days                           |
 | sample_0007 | heavy_local | John        | approved      | Sonu        | approved      | ambiguous fragment flagged                  |
 | sample_0008 | heavy_local | John        | approved      | Sonu        | approved      | severe headache                             |
 | sample_0011 | heavy_local | John        | approved      | Sonu        | approved      | eye referral                                |

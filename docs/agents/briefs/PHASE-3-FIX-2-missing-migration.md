@@ -1,6 +1,6 @@
-﻿# Brief - FIX-2 Add missing consent_egress_log migration
+# Brief - FIX-2 Add missing consent_egress_log migration
 
-**Ticket:** #221 · **Parent:** #209 · **Refreshed:** 2026-08-25
+**Ticket:** #221 � **Parent:** #209 � **Refreshed:** 2026-08-25
 **Reading surface:** ~3K tokens (budget 10K) - within budget
 
 ## Scope
@@ -32,7 +32,7 @@
 - `npm run migration-check` - verify current state
 - Confirm `consent_egress_log` is NOT in any existing migration (grep `versions/` for `egress_log`)
 
-## Done-verify (acceptance criteria → commands)
+## Done-verify (acceptance criteria ? commands)
 
 - `npm run migration-check` passes
 - `npm run test:integration` passes (if DB available)

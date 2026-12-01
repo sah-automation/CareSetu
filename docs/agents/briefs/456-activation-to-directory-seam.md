@@ -1,6 +1,6 @@
-﻿# Brief - 456 Runtime activation-to-directory seam (approved doctors appear in search)
+# Brief - 456 Runtime activation-to-directory seam (approved doctors appear in search)
 
-**Ticket:** #456 · **Parent:** #455 · **Refreshed:** 2026-09-17
+**Ticket:** #456 � **Parent:** #455 � **Refreshed:** 2026-09-17
 **Reading surface:** ~9K tokens (budget 10K) - within budget
 
 ## Scope

@@ -1,4 +1,4 @@
-﻿# Brief - 474 F014-T09b Frontend: deep-link return target for the partner landing
+# Brief - 474 F014-T09b Frontend: deep-link return target for the partner landing
 
 **Ticket:** #474 - **Parent:** #469 - **Refreshed:** 2026-09-18
 **Reading surface:** ~7K tokens (budget 10K) - within budget

@@ -1,6 +1,6 @@
-﻿# Brief - 465 F014-T05 Backend: partner session renewal in every pre-activation state (refresh fix)
+# Brief - 465 F014-T05 Backend: partner session renewal in every pre-activation state (refresh fix)
 
-**Ticket:** #465 · **Parent:** #460 · **Refreshed:** 2026-09-17
+**Ticket:** #465 � **Parent:** #460 � **Refreshed:** 2026-09-17
 **Reading surface:** ~6.5K tokens (budget 10K) - within budget
 
 ## Scope
@@ -32,7 +32,7 @@ Acceptance criteria (verbatim from ticket):
 
 - `npm run test:unit:backend` (2184 passed on 2026-09-17), `npm run lint`, `npm run typecheck` - all green this session.
 
-## Done-verify (acceptance criteria → commands)
+## Done-verify (acceptance criteria ? commands)
 
 - `npm run test:unit:backend` - refresh tests cover partner renewal in registered/under-verification/rejected, suspended refusal, profile-deleted refusal, and unchanged patient/operator refresh.
 - `npm run lint`, `npm run typecheck` green.

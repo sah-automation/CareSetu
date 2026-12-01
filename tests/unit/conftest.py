@@ -4,6 +4,21 @@ from __future__ import annotations
 
 from collections.abc import Iterator
 
+# Patch _NoOpMetricReader.shutdown immediately at import time, before any
+# test modules import observability.otel and create MeterProvider instances.
+try:
+    from opentelemetry.sdk.metrics._internal import _NoOpMetricReader
+
+    _original_noop_shutdown = _NoOpMetricReader.shutdown
+
+    def _patched_noop_shutdown(self, timeout_millis: int = 30000, **kwargs) -> None:
+        return _original_noop_shutdown(self)
+
+    _NoOpMetricReader.shutdown = _patched_noop_shutdown
+except Exception:
+    # If the class doesn't exist or can't be patched, ignore
+    pass
+
 import pytest
 
 from observability.error_capture import (
@@ -57,3 +72,15 @@ def clean_error_buffer() -> Iterator[None]:
     yield
     configure_error_capture(DEFAULT_ERROR_CAPTURE_MAX_RECORDS, enabled=True)
     reset_error_capture()
+
+
+@pytest.fixture(scope="session", autouse=True)
+def flush_otel_at_session_end() -> Iterator[None]:
+    """Ensure OTel meter provider is shut down cleanly at session end.
+
+    Prevents atexit errors from _NoOpMetricReader not accepting timeout_millis.
+    """
+    yield
+    from observability.otel import flush_otel
+
+    flush_otel()
