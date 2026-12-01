@@ -1,6 +1,6 @@
-﻿# Brief - 445 BE: doctor working prescription read
+# Brief - 445 BE: doctor working prescription read
 
-**Ticket:** #445 · **Parent:** #438 · **Refreshed:** 2026-09-16
+**Ticket:** #445 � **Parent:** #438 � **Refreshed:** 2026-09-16
 **Reading surface:** ~2.7K tokens (budget 10K) - within budget
 
 ## Scope
@@ -30,7 +30,7 @@ AC:
 
 - `npm run test:unit:backend` - expect only the 3 known pre-existing dev-OTP env failures in `test_app_shell.py`/`test_seed_demo.py`.
 
-## Done-verify (acceptance criteria → commands)
+## Done-verify (acceptance criteria ? commands)
 
 - `npm run test:unit:backend` - new route tests cover the in-progress read across Draft/DoctorReviewed/Rejected states, unassigned-doctor rejection, and that approved-rx reads are unchanged.
 

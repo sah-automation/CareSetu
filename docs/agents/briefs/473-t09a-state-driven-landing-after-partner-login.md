@@ -1,4 +1,4 @@
-﻿# Brief - 473 F014-T09a Frontend: state-driven landing after partner login
+# Brief - 473 F014-T09a Frontend: state-driven landing after partner login
 
 **Ticket:** #473 - **Parent:** #469 - **Refreshed:** 2026-09-18
 **Reading surface:** ~7.5K tokens (budget 10K) - within budget

@@ -30,6 +30,12 @@ export const DIRECTORY_VARIANT_ROUTES: Record<ProviderType, string> = {
   chemist: "/chemists",
 };
 
+export const PUBLIC_DIRECTORY_LINKS = {
+  doctors: `${DIRECTORY_ROUTE}?type=doctor`,
+  labs: `${DIRECTORY_ROUTE}?type=labs`,
+  chemists: `${DIRECTORY_ROUTE}?type=chemists`,
+} as const;
+
 // Directory links pre-seed filters (blueprint §3.1): tiles carry the provider
 // type, chips carry the provider type plus a text filter.
 //

@@ -39,6 +39,7 @@ from modules.iam.domain.exceptions import (
     OperatorProfilePhotoValidationError,
     OperatorSelfChangeError,
     PatientProfileNotSetError,
+    PatientProfilePhotoStoreUnavailableError,
     ProfilePhotoTransferError,
     ProfilePhotoValidationError,
 )
@@ -1362,7 +1363,9 @@ class IdentityFacade:
         doctor's read of a patient photo is later consent-gated work (#540).
         """
         if self._media_store is None:
-            raise IamError("profile media store is not configured")
+            raise PatientProfilePhotoStoreUnavailableError(
+                "patient profile media store is not configured"
+            )
         profile = await self.get_patient_profile(identity_id)
         if profile is None or profile.photo_ref is None:
             return None
@@ -1370,8 +1373,20 @@ class IdentityFacade:
             data = await self._media_store.read(object_key=profile.photo_ref)
         except FileNotFoundError:
             # A dangling key (object deleted out-of-band) means "no photo"
-            # rather than a 500 - the owner simply has nothing to preview.
+            # rather than a 503 - the owner simply has nothing to preview.
             return None
+        except ProfileMediaStoreError as exc:
+            raise PatientProfilePhotoStoreUnavailableError(
+                "patient profile media store is unavailable"
+            ) from exc
+        except InvalidTag as exc:
+            raise PatientProfilePhotoStoreUnavailableError(
+                "patient profile media store returned unreadable data"
+            ) from exc
+        except OSError as exc:
+            raise PatientProfilePhotoStoreUnavailableError(
+                "patient profile photo storage read failed"
+            ) from exc
         return PhotoContent(data=data, media_type=_sniff_image_media_type(data))
 
     async def delete_patient_photo(self, *, identity_id: int) -> PatientProfile:

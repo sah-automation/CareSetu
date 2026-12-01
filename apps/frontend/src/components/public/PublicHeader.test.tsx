@@ -32,6 +32,18 @@ vi.mock("next/navigation", () => ({
   usePathname: () => "/",
 }));
 
+const mockPartnerRouteState = vi.hoisted(() => ({
+  fetchPartnerRouteState: vi.fn(),
+}));
+vi.mock("@/lib/auth/staff-routing", async (importOriginal) => {
+  const original =
+    await importOriginal<typeof import("@/lib/auth/staff-routing")>();
+  return {
+    ...original,
+    fetchPartnerRouteState: mockPartnerRouteState.fetchPartnerRouteState,
+  };
+});
+
 const VALID_SESSION: StoredSession = {
   jwt: "test-jwt-token",
   refresh_token: "test-refresh-token",
@@ -71,6 +83,11 @@ beforeEach(() => {
   vi.restoreAllMocks();
   localStorage.clear();
   mockReplace.mockReset();
+  mockPartnerRouteState.fetchPartnerRouteState.mockReset();
+  mockPartnerRouteState.fetchPartnerRouteState.mockResolvedValue({
+    partnerState: undefined,
+    partnerType: undefined,
+  });
   __resetLangForTests();
   document.documentElement.lang = "en";
 });
@@ -88,7 +105,11 @@ describe("PublicHeader", () => {
     const anchors = [...nav.querySelectorAll("a")].map((a) =>
       a.getAttribute("href"),
     );
-    expect(anchors).toEqual(["#doctors", "#labs", "#chemists"]);
+    expect(anchors).toEqual([
+      "/directory?type=doctor",
+      "/directory?type=labs",
+      "/directory?type=chemists",
+    ]);
     expect(screen.getByRole("group", { name: "Language" })).toBeInTheDocument();
     expect(screen.getByText("CareSetu").closest("a")).toHaveAttribute(
       "href",
@@ -128,6 +149,58 @@ describe("PublicHeader", () => {
     localStorage.setItem("caresetu.selected_role", "partner");
     vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
       meResponse(["partner"]),
+    );
+
+    renderHeader();
+
+    await waitFor(() =>
+      expect(screen.getByTestId("header-auth-button")).toHaveAttribute(
+        "href",
+        "/partner",
+      ),
+    );
+  });
+
+  function renderPartnerHeader(partnerType: string, partnerState?: string) {
+    setStoredSession(VALID_SESSION);
+    localStorage.setItem("caresetu.selected_role", "partner");
+    vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
+      meResponse(["partner"]),
+    );
+    mockPartnerRouteState.fetchPartnerRouteState.mockResolvedValue({
+      partnerState,
+      partnerType,
+    });
+    renderHeader();
+    return screen.getByTestId("header-auth-button");
+  }
+
+  it("routes an active doctor partner's Dashboard to the doctor console", async () => {
+    const button = renderPartnerHeader("doctor");
+    await waitFor(() => expect(button).toHaveAttribute("href", "/doctor"));
+  });
+
+  it.each(["lab", "chemist"])(
+    "keeps a %s partner's Dashboard on /partner",
+    async (partnerType) => {
+      const button = renderPartnerHeader(partnerType);
+      await waitFor(() => expect(button).toHaveAttribute("href", "/partner"));
+    },
+  );
+
+  it("keeps a non-active doctor partner's Dashboard on /partner", async () => {
+    const button = renderPartnerHeader("doctor", "pending");
+    await waitFor(() => expect(button).toHaveAttribute("href", "/partner"));
+  });
+
+  it("never fails the header when partner status cannot be read", async () => {
+    setStoredSession(VALID_SESSION);
+    localStorage.setItem("caresetu.selected_role", "partner");
+    vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
+      meResponse(["partner"]),
+    );
+    mockPartnerRouteState.fetchPartnerRouteState.mockRejectedValue(
+      new Error("partner status unavailable"),
     );
 
     renderHeader();

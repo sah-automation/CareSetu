@@ -5,6 +5,8 @@ and gateway (#29) next. Plain frozen dataclass over ``os.environ`` - no extra
 dependency beyond the declared stack (cost floor ``NFR-001``).
 """
 
+import base64
+import binascii
 import json
 import math
 import os
@@ -46,6 +48,8 @@ def parse_secret_blob(raw: str) -> dict[str, str]:
 
     The blob is expected to be a JSON object with keys matching SECRET_BLOB_KEY_MAP.
     Missing keys are ignored (they fall back to individual env vars or defaults).
+    Present media keys are authoritative even when empty, so a blank production
+    blob can never fall back to an individual env value or a default.
     """
     try:
         data = json.loads(raw)
@@ -63,19 +67,34 @@ def parse_secret_blob(raw: str) -> dict[str, str]:
     return result
 
 
+def _parse_header_csv(value: str) -> tuple[str, ...]:
+    """Parse a CSV header string into a tuple, matching _env_csv semantics.
+
+    Splits on commas, strips whitespace, and drops empties.
+    """
+    return _parse_csv_string(value)
+
+
 def apply_secret_blob(settings: "Settings") -> None:
     """Apply parsed secret blob values to a Settings instance.
 
     Called from Settings.__post_init__ after all env vars are loaded.
     Secret blob values take precedence over individual env vars.
+
+    Header fields (prometheus_remote_write_headers, otel_exporter_otlp_headers)
+    are normalized from CSV strings to tuples to match direct env var parsing.
     """
     raw = os.environ.get(APP_SECRETS_JSON_KEY)
     if not raw:
         return
     parsed = parse_secret_blob(raw)
+    authoritative_even_when_empty = {"profile_media_key", "supabase_service_role_key"}
     for attr_name, value in parsed.items():
-        if value is not None and value != "":
-            object.__setattr__(settings, attr_name, value)
+        if value == "" and attr_name not in authoritative_even_when_empty:
+            continue
+        if attr_name in ("prometheus_remote_write_headers", "otel_exporter_otlp_headers"):
+            value = _parse_header_csv(value)  # type: ignore[assignment]
+        object.__setattr__(settings, attr_name, value)
 
 
 DEFAULT_DATABASE_URL = "postgresql+asyncpg://caresetu:caresetu@localhost:5432/caresetu"
@@ -639,10 +658,11 @@ class Settings:
     # dev/CI/tests) files encrypted photos under a repo-local ``var/`` dir,
     # ``supabase`` (production) stores the same ciphertext in the private
     # ``profile-media`` Supabase Storage bucket. The AES key ``profile_media_key``
-    # is empty unless supplied by the environment (the store derives an ephemeral
-    # dev key, never committed). ``__post_init__`` requires BOTH ``supabase_url``
-    # and ``supabase_service_role_key`` when the backend is ``supabase``
-    # (fail-fast boot, the same shared env pair as the intake store).
+    # must be supplied for the remote backend (the local dev/CI backend may
+    # derive an ephemeral key). ``__post_init__`` requires ``supabase_url``,
+    # ``supabase_service_role_key`` and a valid 32-byte ``profile_media_key``
+    # when the backend is ``supabase``, and requires the latter two in the
+    # consolidated blob in production (fail-fast boot, never an ephemeral key).
     profile_media_root: str = DEFAULT_PROFILE_MEDIA_ROOT
     profile_media_key: str = ""
     profile_media_backend: str = DEFAULT_PROFILE_MEDIA_BACKEND
@@ -1298,8 +1318,6 @@ class Settings:
         # must be a valid base64-encoded 32-byte AES-256 key.
         if self.ops_settings_encryption_key.strip():
             try:
-                import base64
-
                 key_bytes = base64.b64decode(self.ops_settings_encryption_key.strip())
                 if len(key_bytes) != 32:
                     raise ValueError(
@@ -1336,6 +1354,30 @@ class Settings:
                     "profile_media_backend='supabase' requires "
                     "SUPABASE_SERVICE_ROLE_KEY from the environment"
                 )
+            if not self.profile_media_key.strip():
+                raise ValueError(
+                    "profile_media_backend='supabase' requires PROFILE_MEDIA_KEY; "
+                    "an ephemeral key is only allowed for the local backend"
+                )
+            try:
+                key_bytes = base64.b64decode(self.profile_media_key.strip(), validate=True)
+            except (ValueError, binascii.Error) as exc:
+                raise ValueError("PROFILE_MEDIA_KEY must be valid base64") from exc
+            if len(key_bytes) != 32:
+                raise ValueError("PROFILE_MEDIA_KEY must be a base64-encoded 32-byte AES-256 key")
+            if self.app_environment.strip().lower() == "production":
+                raw_blob = os.environ.get(APP_SECRETS_JSON_KEY, "").strip()
+                if not raw_blob:
+                    raise ValueError("APP_SECRETS_JSON is required in production")
+                blob = parse_secret_blob(raw_blob)
+                for required, label in (
+                    ("profile_media_key", "PROFILE_MEDIA_KEY"),
+                    ("supabase_service_role_key", "SUPABASE_SERVICE_ROLE_KEY"),
+                ):
+                    if not blob.get(required, "").strip():
+                        raise ValueError(
+                            f"APP_SECRETS_JSON[{required!r}] ({label}) is required in production"
+                        )
         log_format = self.log_format.strip().lower()
         if log_format not in {"console", "json"}:
             raise ValueError(
@@ -1516,6 +1558,15 @@ def _env_decimal(name: str, default: Decimal) -> Decimal:
         raise ValueError(f"{name} must be a decimal number; got {raw!r}") from exc
 
 
+def _parse_csv_string(raw: str) -> tuple[str, ...]:
+    """Parse a comma-separated string into trimmed entries.
+
+    Splits on commas, strips whitespace, and drops empties; an empty
+    value yields ``()``.
+    """
+    return tuple(part.strip() for part in raw.split(",") if part.strip())
+
+
 def _env_csv(name: str) -> tuple[str, ...]:
     """Parse a comma-separated environment variable into trimmed entries.
 
@@ -1525,7 +1576,7 @@ def _env_csv(name: str) -> tuple[str, ...]:
     raw = os.environ.get(name)
     if raw is None:
         return ()
-    return tuple(part.strip() for part in raw.split(",") if part.strip())
+    return _parse_csv_string(raw)
 
 
 def parse_ai_pricing_table(raw: str) -> dict[str, tuple[Decimal, Decimal]]:

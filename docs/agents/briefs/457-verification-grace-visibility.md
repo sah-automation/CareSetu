@@ -1,6 +1,6 @@
-﻿# Brief - 457 Re-verification grace window: pending new-round credentials must not de-list an Active partner
+# Brief - 457 Re-verification grace window: pending new-round credentials must not de-list an Active partner
 
-**Ticket:** #457 · **Parent:** #455 · **Refreshed:** 2026-09-17
+**Ticket:** #457 � **Parent:** #455 � **Refreshed:** 2026-09-17
 **Reading surface:** ~5K tokens (budget 10K) - within budget
 
 ## Scope

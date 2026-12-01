@@ -17,7 +17,10 @@ import { BadgeCheck, Video } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { providerProfileHref } from "@/lib/directory/links";
 import type { DirectoryEntry } from "@/lib/directory/search";
-import { usePartnerPhotoSource } from "@/lib/directory/usePartnerPhotoSource";
+import {
+  presencePhotoSource,
+  usePartnerPhotoSource,
+} from "@/lib/directory/usePartnerPhotoSource";
 import { getMockCardData, getMockRating } from "@/lib/directory/mockDisplay";
 import { STRINGS } from "@/lib/i18n/dictionaries";
 import { useLang } from "@/lib/i18n/LangContext";
@@ -77,7 +80,7 @@ export function DoctorPickCard({
   const name = entry.practice_name ?? "CareSetu provider";
   const photo = usePartnerPhotoSource(
     entry.partner_id,
-    entry.photo_ref ?? null,
+    presencePhotoSource(entry.has_photo),
   );
   const mock = getMockCardData(entry.partner_id, entry.partner_type);
   const rating = getMockRating(entry.partner_id);

@@ -1,6 +1,6 @@
-﻿# Brief - 462 F014-T02 Backend: partner OTP login route (POST /v1/auth/partner/login)
+# Brief - 462 F014-T02 Backend: partner OTP login route (POST /v1/auth/partner/login)
 
-**Ticket:** #462 · **Parent:** #460 · **Refreshed:** 2026-09-17
+**Ticket:** #462 � **Parent:** #460 � **Refreshed:** 2026-09-17
 **Reading surface:** ~8.5K tokens (budget 10K) - within budget
 
 ## Scope
@@ -9,7 +9,7 @@ A returning partner starts login: they enter their phone on the staff login page
 
 Acceptance criteria (verbatim from ticket):
 
-- [ ] `POST /v1/auth/partner/login` with a phone that has a partner profile issues a fresh OTP challenge through the existing OTP machine: latest-wins resend semantics, ≥60 s cooldown, 5-attempt budget, 5-minute TTL, hashed at rest, never logged, `otp.sent` (not a new event name).
+- [ ] `POST /v1/auth/partner/login` with a phone that has a partner profile issues a fresh OTP challenge through the existing OTP machine: latest-wins resend semantics, =60 s cooldown, 5-attempt budget, 5-minute TTL, hashed at rest, never logged, `otp.sent` (not a new event name).
 - [ ] The same route with no partner profile for the phone (including an existing patient-only phone) refuses with a clear "no account - register as a doctor/lab/chemist" outcome, without creating an identity and without sending an SMS.
 - [ ] Cooldown / brute-force lockout / suspended refusals are honored exactly as on the patient surface: `cooldown`, `locked` (with countdown), `suspended`, and the phone lockout counter rules of ADR-0004 (SMS-cost failures only).
 - [ ] Phone normalization to E.164 is server-side with the country code never trusted from the client.
@@ -35,7 +35,7 @@ Acceptance criteria (verbatim from ticket):
 
 - `npm run test:unit:backend` (2184 passed on 2026-09-17), `npm run lint`, `npm run typecheck`, `npm run migration-check` - all green this session.
 
-## Done-verify (acceptance criteria → commands)
+## Done-verify (acceptance criteria ? commands)
 
 - `npm run test:unit:backend` - new route tests for `/v1/auth/partner/login` cover sent / no-account-refusal / cooldown / locked / suspended, and assert no identity is created on refusal.
 - `npm run lint`, `npm run typecheck`, `npm run migration-check` green (no schema change in this ticket).

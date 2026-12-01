@@ -1,6 +1,6 @@
-﻿# Brief - 464 F014-T04 Backend: tighten partner session mint to require phone-verified identity
+# Brief - 464 F014-T04 Backend: tighten partner session mint to require phone-verified identity
 
-**Ticket:** #464 · **Parent:** #460 · **Refreshed:** 2026-09-17
+**Ticket:** #464 � **Parent:** #460 � **Refreshed:** 2026-09-17
 **Reading surface:** ~7K tokens (budget 10K) - within budget
 
 ## Scope
@@ -33,7 +33,7 @@ Acceptance criteria (verbatim from ticket):
 
 - `npm run test:unit:backend` (2184 passed on 2026-09-17), `npm run lint`, `npm run typecheck`, `npm run migration-check` - all green this session.
 
-## Done-verify (acceptance criteria → commands)
+## Done-verify (acceptance criteria ? commands)
 
 - `npm run test:unit:backend` - updated partner-session route tests: verified mints, unverified-refused (409 `SESSION_REFUSED`), patient-only-refused, unknown-refused.
 - `npm run lint`, `npm run typecheck`, `npm run migration-check` green.

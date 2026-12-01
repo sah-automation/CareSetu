@@ -1,6 +1,6 @@
-﻿# Brief - FIX-10 Deduplicate event handler boilerplate in health module
+# Brief - FIX-10 Deduplicate event handler boilerplate in health module
 
-**Ticket:** #230 · **Parent:** #209 · **Refreshed:** 2026-08-25
+**Ticket:** #230 � **Parent:** #209 � **Refreshed:** 2026-08-25
 **Reading surface:** ~4K tokens (budget 10K) - within budget
 
 ## Scope
@@ -33,7 +33,7 @@
 - `npm run test:unit:backend` - verify current state
 - `wc -l apps/backend/modules/health/adapters/__init__.py` - confirm file length
 
-## Done-verify (acceptance criteria → commands)
+## Done-verify (acceptance criteria ? commands)
 
 - `npm run test:unit:backend` passes
 - `npm run typecheck` passes
@@ -41,7 +41,7 @@
 
 ## Handoff notes
 
-- All five handlers follow the same pattern: `_delivery_engine()` → `engine.begin()` → `record_consumed_event` → check `delivered` → extract payload → ensure shell → insert entry → dispose engine
+- All five handlers follow the same pattern: `_delivery_engine()` ? `engine.begin()` ? `record_consumed_event` ? check `delivered` ? extract payload ? ensure shell ? insert entry ? dispose engine
 - The `handle_consent_granted` and `handle_consent_revoked` handlers are placeholders (no actual work yet)
 - The helper should accept: `envelope`, `payload_class`, and a `handler_fn(connection, payload)` callback
 - The helper handles the boilerplate; the callback only does the unique work

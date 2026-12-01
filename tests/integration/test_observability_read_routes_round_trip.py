@@ -2118,7 +2118,13 @@ def _month_bounds(today: date) -> tuple[date, date]:
 #: mirrors the ``draft`` patient's figures EXACTLY, because that is what the rollup
 #: writes for a job whose doctor is known - one rupee recorded against the two actors
 #: the business reads need it against, not two halves of the bill.
-_ATTRIBUTION_SEED = """
+#
+#: The month-start row is inserted conditionally: on the 1st of the month the
+#: month-to-date window IS today, so a row dated at month_start would fall inside
+#: the "today" window too and inflate it. There is no earlier day in the month to
+#: put it, so we omit it - the wider windows then honestly equal today rather than
+#: borrowing a row from it.
+_ATTRIBUTION_TODAY_SEED = """
     INSERT INTO observability.observability_attribution_daily
     (usage_date, actor_kind, actor_key, provider, model, task_type, jobs,
      completed_jobs, failed_jobs, input_tokens, output_tokens, cost_paise) VALUES
@@ -2126,7 +2132,12 @@ _ATTRIBUTION_SEED = """
     (:today, :patient, :p2, 'openai', 'gpt-4o-mini', 'draft',       2, 2, 0,  40000, 20000, 20000),
     (:today, :patient, :p3, 'anthropic', 'claude-3-5-haiku', 'structure',
      5, 4, 1, 100000, 0, 10000),
-    (:today, :doctor, :d1, 'openai', 'gpt-4o-mini', 'draft', 2, 2, 0, 40000, 20000, 20000),
+    (:today, :doctor, :d1, 'openai', 'gpt-4o-mini', 'draft', 2, 2, 0, 40000, 20000, 20000)
+"""
+_ATTRIBUTION_MONTH_START_SEED = """
+    INSERT INTO observability.observability_attribution_daily
+    (usage_date, actor_kind, actor_key, provider, model, task_type, jobs,
+     completed_jobs, failed_jobs, input_tokens, output_tokens, cost_paise) VALUES
     (:month_start, :patient, :p4, 'anthropic', 'claude-3-5-haiku', 'transcribe',
      1, 1, 0, 10000, 1000, 2000)
 """
@@ -2155,10 +2166,15 @@ _BUSINESS_CONSUMED_PAISE = _TODAY_SPEND_PAISE + _MONTH_SPEND_PAISE
 
 
 @pytest_asyncio.fixture
-async def attributed_engine(engine: AsyncEngine) -> AsyncIterator[AsyncEngine]:
-    """The daily per-actor aggregate and the budget snapshot the business read reads."""
+async def attributed_engine(engine: AsyncEngine) -> AsyncIterator[tuple[AsyncEngine, date]]:
+    """The daily per-actor aggregate and the budget snapshot the business read reads.
+
+    Yields (engine, today) so tests use the same date the fixture seeded with,
+    avoiding drift between module-level _TODAY (import time) and _utc_today() (run time).
+    """
     today = _utc_today()
     month_start, month_end = _month_bounds(today)
+    month_start_is_today = month_start == today
     keys = {
         "today": today,
         "month_start": month_start,
@@ -2171,7 +2187,9 @@ async def attributed_engine(engine: AsyncEngine) -> AsyncIterator[AsyncEngine]:
         "d1": actor_key(ACTOR_KIND_DOCTOR, 201),
     }
     async with engine.begin() as connection:
-        await connection.execute(text(_ATTRIBUTION_SEED), keys)
+        await connection.execute(text(_ATTRIBUTION_TODAY_SEED), keys)
+        if not month_start_is_today:
+            await connection.execute(text(_ATTRIBUTION_MONTH_START_SEED), keys)
         await connection.execute(text(_BUSINESS_EDGE_SEED), keys)
         await connection.execute(
             text(
@@ -2187,7 +2205,7 @@ async def attributed_engine(engine: AsyncEngine) -> AsyncIterator[AsyncEngine]:
                 "end": month_end,
             },
         )
-    yield engine
+    yield engine, today
 
 
 def _business_body(database_url: str, period: str | None = None) -> dict[str, Any]:
@@ -2215,15 +2233,14 @@ def _expected_projection(today: date) -> tuple[int, int, int]:
 
 
 async def test_the_business_read_reports_todays_spend_and_its_breakdown(
-    attributed_engine: AsyncEngine, database_url: str
+    attributed_engine: tuple[AsyncEngine, date], database_url: str
 ) -> None:
     """The headline is the seeded sum over the PERIOD, and the breakdowns reconcile.
 
     Wire decimals arrive as strings at their stated scale (api-standards §3), which is
     what the frontend already parses for the other reads.
     """
-    del attributed_engine
-    today = _utc_today()
+    _, today = attributed_engine
     body = _business_body(database_url, "today")
 
     assert body["period"] == "today"
@@ -2258,7 +2275,7 @@ async def test_the_business_read_reports_todays_spend_and_its_breakdown(
 
 
 async def test_the_business_read_does_not_count_a_doctor_row_twice(
-    attributed_engine: AsyncEngine, database_url: str
+    attributed_engine: tuple[AsyncEngine, date], database_url: str
 ) -> None:
     """The seed carries a doctor row mirroring the ``draft`` patient's figures.
 
@@ -2267,7 +2284,7 @@ async def test_the_business_read_does_not_count_a_doctor_row_twice(
     bill this read exists to explain, which is why the actor kind is a filter on the
     money rather than a grouping dimension.
     """
-    del attributed_engine
+    _, _today = attributed_engine
     body = _business_body(database_url, "today")
 
     draft = next(row for row in body["by_task_type"] if row["task_type"] == "draft")
@@ -2276,19 +2293,22 @@ async def test_the_business_read_does_not_count_a_doctor_row_twice(
 
 
 async def test_one_business_endpoint_serves_the_three_period_windows(
-    attributed_engine: AsyncEngine, database_url: str
+    attributed_engine: tuple[AsyncEngine, date], database_url: str
 ) -> None:
     """Today, week-to-date and month-to-date are three WINDOWS of one read.
 
     This is the acceptance criterion three separate reads would fail: one route, one
     response, three windows - each ending today and differing only in where it
     starts. The seeded first-of-the-month spend is what makes the wider windows
-    visibly wider than ``today``.
+    visibly wider than ``today`` - except on the 1st of the month, when the
+    month-to-date window IS today and the month-start row is omitted from the
+    fixture (see fixture comment), so all three windows honestly report today's
+    spend.
     """
-    del attributed_engine
-    today = _utc_today()
+    _, today = attributed_engine
     month_start, _ = _month_bounds(today)
     week_start = today - timedelta(days=today.weekday())
+    month_start_is_today = month_start == today
 
     today_body = _business_body(database_url, "today")
     week_body = _business_body(database_url, "week_to_date")
@@ -2307,18 +2327,21 @@ async def test_one_business_endpoint_serves_the_three_period_windows(
         today.isoformat(),
     )
     assert today_body["spend_paise"] == _TODAY_SPEND_PAISE
-    assert month_body["spend_paise"] == _TODAY_SPEND_PAISE + _MONTH_SPEND_PAISE
+    # On the 1st, month_start == today so the wider windows equal today.
+    assert month_body["spend_paise"] == _TODAY_SPEND_PAISE + (
+        0 if month_start_is_today else _MONTH_SPEND_PAISE
+    )
     # The week reaches the 1st only when the 1st falls on or after this Monday; on a
     # Monday - and on a month whose first day sits in the previous ISO week - the week
     # window is today's alone, which is the correct answer rather than a missing row.
-    week_covers_month_start = week_start <= month_start <= today
+    week_covers_month_start = not month_start_is_today and week_start <= month_start <= today
     assert week_body["spend_paise"] == _TODAY_SPEND_PAISE + (
         _MONTH_SPEND_PAISE if week_covers_month_start else 0
     )
 
 
 async def test_the_business_read_reports_the_cap_and_the_projected_burn_together(
-    attributed_engine: AsyncEngine, database_url: str
+    attributed_engine: tuple[AsyncEngine, date], database_url: str
 ) -> None:
     """Cap, consumed and projection arrive in the SAME response - the warning shape.
 
@@ -2326,8 +2349,7 @@ async def test_the_business_read_reports_the_cap_and_the_projected_burn_together
     an operator who only sees today's rupee figure finds out about the cap on the last
     day of the month, which is the outcome the projection exists to prevent.
     """
-    del attributed_engine
-    today = _utc_today()
+    _, today = attributed_engine
     projected, elapsed, period_days = _expected_projection(today)
 
     body = _business_body(database_url, "today")
@@ -2365,7 +2387,7 @@ async def test_the_business_route_refuses_anonymous_and_non_operator_callers(
 
 
 async def test_the_business_read_divides_the_bill_by_each_unit_of_value(
-    attributed_engine: AsyncEngine, database_url: str
+    attributed_engine: tuple[AsyncEngine, date], database_url: str
 ) -> None:
     """What one unit of value costs, derived per request rather than stored.
 
@@ -2384,7 +2406,7 @@ async def test_the_business_read_divides_the_bill_by_each_unit_of_value(
 
     Quoted decimals arrive as strings at the rate scale the other ratios use.
     """
-    del attributed_engine
+    _, _today = attributed_engine
     body = _business_body(database_url, "today")
 
     assert (body["completed_jobs"], body["failed_jobs"]) == (9, 1)
@@ -2396,7 +2418,7 @@ async def test_the_business_read_divides_the_bill_by_each_unit_of_value(
 
 
 async def test_the_business_read_reports_where_per_patient_spend_actually_sits(
-    attributed_engine: AsyncEngine, database_url: str
+    attributed_engine: tuple[AsyncEngine, date], database_url: str
 ) -> None:
     """Median, ninety-fifth percentile and maximum, because one outlier is not an average.
 
@@ -2410,30 +2432,44 @@ async def test_the_business_read_reports_where_per_patient_spend_actually_sits(
     over: widening to ``month_to_date`` adds a FOURTH, far lighter patient and the
     median moves, while the population total moves with it. A sample taken from the
     capped list beside them would not move at all.
-    """
-    del attributed_engine
-    today = _business_body(database_url, "today")
-    month = _business_body(database_url, "month_to_date")
 
-    assert today["patient_spend"]["actors"] == 3
-    assert today["patient_spend"]["median_spend_paise"] == "20000"
-    assert today["patient_spend"]["p95_spend_paise"] == "56000"
-    assert today["patient_spend"]["max_spend_paise"] == _TODAY_SPEND_PAISE - 30_000
+    On the 1st of the month, month_start == today so the month window equals today
+    and the assertions mirror today's figures (the fixture omits the month-start row
+    in that case).
+    """
+    _, today = attributed_engine
+    today_body = _business_body(database_url, "today")
+    month = _business_body(database_url, "month_to_date")
+    month_start, _ = _month_bounds(today)
+    month_start_is_today = month_start == today
+
+    assert today_body["patient_spend"]["actors"] == 3
+    assert today_body["patient_spend"]["median_spend_paise"] == "20000"
+    assert today_body["patient_spend"]["p95_spend_paise"] == "56000"
+    assert today_body["patient_spend"]["max_spend_paise"] == _TODAY_SPEND_PAISE - 30_000
     # The population total is the headline, so the capped list can be checked against
     # the whole without a second query.
-    assert today["patient_spend"]["total_spend_paise"] == _TODAY_SPEND_PAISE
+    assert today_body["patient_spend"]["total_spend_paise"] == _TODAY_SPEND_PAISE
 
-    # The extra 2,000-paise patient pulls the median off the 20,000 figure and moves
-    # the total - which a median sampled from the top ten could not do. Rank-interpolated
-    # between the 10,000 and 20,000 patients, because that is the estimator the rest of
-    # the observability surface reports percentiles with.
-    assert month["patient_spend"]["actors"] == 4
-    assert month["patient_spend"]["median_spend_paise"] == "15000"
-    assert month["patient_spend"]["total_spend_paise"] == _TODAY_SPEND_PAISE + _MONTH_SPEND_PAISE
+    if month_start_is_today:
+        # On the 1st, month == today - no extra row.
+        assert month["patient_spend"]["actors"] == 3
+        assert month["patient_spend"]["median_spend_paise"] == "20000"
+        assert month["patient_spend"]["total_spend_paise"] == _TODAY_SPEND_PAISE
+    else:
+        # The extra 2,000-paise patient pulls the median off the 20,000 figure and moves
+        # the total - which a median sampled from the top ten could not do. Rank-interpolated
+        # between the 10,000 and 20,000 patients, because that is the estimator the rest of
+        # the observability surface reports percentiles with.
+        assert month["patient_spend"]["actors"] == 4
+        assert month["patient_spend"]["median_spend_paise"] == "15000"
+        assert (
+            month["patient_spend"]["total_spend_paise"] == _TODAY_SPEND_PAISE + _MONTH_SPEND_PAISE
+        )
 
 
 async def test_the_business_read_names_the_doctor_each_patients_cost_was_attributed_to(
-    attributed_engine: AsyncEngine, database_url: str
+    attributed_engine: tuple[AsyncEngine, date], database_url: str
 ) -> None:
     """The recorded edge is what ties a patient's spend to a doctor.
 
@@ -2445,7 +2481,7 @@ async def test_the_business_read_names_the_doctor_each_patients_cost_was_attribu
     The keys are the one-way hashes, so what an operator gets is a pseudonym they can
     correlate across panels and nothing they can identify a human from.
     """
-    del attributed_engine
+    _, _today = attributed_engine
     body = _business_body(database_url, "today")
     rows = {row["patient_key"]: row for row in body["top_patients"]}
 
@@ -2463,7 +2499,7 @@ async def test_the_business_read_names_the_doctor_each_patients_cost_was_attribu
 
 
 async def test_per_patient_and_per_doctor_totals_reconcile_through_the_attribution_edge(
-    attributed_engine: AsyncEngine, database_url: str
+    attributed_engine: tuple[AsyncEngine, date], database_url: str
 ) -> None:
     """The reconciliation criterion, proved against real Postgres.
 
@@ -2477,7 +2513,7 @@ async def test_per_patient_and_per_doctor_totals_reconcile_through_the_attributi
     If the rollup ever stopped mirroring - or the read started attributing by joining
     across to the care schema - this is the test that fails.
     """
-    del attributed_engine
+    _, _today = attributed_engine
     body = _business_body(database_url, "today")
 
     patients = {row["patient_key"]: row for row in body["top_patients"]}
@@ -2498,7 +2534,7 @@ async def test_per_patient_and_per_doctor_totals_reconcile_through_the_attributi
 
 
 async def test_the_business_read_reports_margin_as_null_with_a_reason_and_never_a_zero(
-    attributed_engine: AsyncEngine, database_url: str
+    attributed_engine: tuple[AsyncEngine, date], database_url: str
 ) -> None:
     """No revenue captured, so every margin percentage is null AND says why.
 
@@ -2510,7 +2546,7 @@ async def test_the_business_read_reports_margin_as_null_with_a_reason_and_never_
     are reported as present-and-empty rather than omitted - which is what makes
     "turning monetization on is a data write, not a migration" checkable.
     """
-    del attributed_engine
+    _, _today = attributed_engine
     body = _business_body(database_url, "month_to_date")
 
     margin = body["margin"]
@@ -2528,7 +2564,7 @@ async def test_the_business_read_reports_margin_as_null_with_a_reason_and_never_
 
 
 async def test_the_business_read_reports_the_headline_month_cost_of_goods(
-    attributed_engine: AsyncEngine, database_url: str
+    attributed_engine: tuple[AsyncEngine, date], database_url: str
 ) -> None:
     """One figure a finance lead can put in front of the board, for the month.
 
@@ -2541,7 +2577,7 @@ async def test_the_business_read_reports_the_headline_month_cost_of_goods(
     It is the MONTH's figure even when the period asked for is a day, because a board
     number does not shrink when an operator opens the panel on "today".
     """
-    del attributed_engine
+    _, _today = attributed_engine
     month = _business_body(database_url, "month_to_date")
 
     assert month["margin"]["headline_month_cost_of_goods_paise"] == _BUSINESS_CONSUMED_PAISE

@@ -1,6 +1,6 @@
-﻿# Brief - FIX-6 Fix latency test to assert p95 < 50ms
+# Brief - FIX-6 Fix latency test to assert p95 < 50ms
 
-**Ticket:** #226 · **Parent:** #209 · **Refreshed:** 2026-08-25
+**Ticket:** #226 � **Parent:** #209 � **Refreshed:** 2026-08-25
 **Reading surface:** ~1K tokens (budget 10K) - within budget
 
 ## Scope
@@ -29,7 +29,7 @@ Latency NFR is actually verified: test asserts `p95 < 50` instead of `p50 < 100`
 
 - `npm run test:unit:backend` - verify current state (integration needs DB)
 
-## Done-verify (acceptance criteria → commands)
+## Done-verify (acceptance criteria ? commands)
 
 - `npm run test:integration` passes (if DB available)
 - `grep -n "p50 < 100" tests/integration/test_consent_check_gate.py` returns no matches

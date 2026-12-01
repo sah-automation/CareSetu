@@ -1,6 +1,6 @@
-﻿# Brief - 492 Final combined code-review pass
+# Brief - 492 Final combined code-review pass
 
-**Ticket:** #492 · **Parent:** #479 · **Refreshed:** 2026-09-19
+**Ticket:** #492 � **Parent:** #479 � **Refreshed:** 2026-09-19
 **Reading surface:** ~4K tokens (budget 10K) - within budget
 
 ## Scope
@@ -30,7 +30,7 @@ AC:
 - Full repo harness on the merged state: `npm run lint`, `npm run typecheck`, `npm run test:unit:backend`, `npm run test:unit:frontend`, `npm run migration-check`
 - Known pre-existing (unrelated, recorded at briefing): backend `test_app_shell` demo/OTP + `test_contract_check` fail under the local `DEFAULT_APP_ENVIRONMENT="dev"` override in `apps/backend/app/config.py`; frontend homepage parity fails on one Daltonganj string. `typecheck` + `migration-check` green.
 
-## Done-verify (acceptance criteria → commands)
+## Done-verify (acceptance criteria ? commands)
 
 - The harness commands above pass after review/fixes
 - Both code-review axes reported (Standards + Spec) with findings triaged

@@ -1,6 +1,6 @@
-﻿# Brief - T4 PHASE-8 review-close: facade-enforced doctor scope, one ownership guard, real machine handshake gate
+# Brief - T4 PHASE-8 review-close: facade-enforced doctor scope, one ownership guard, real machine handshake gate
 
-**Ticket:** #430 · **Parent:** #426 · **Refreshed:** 2026-09-15
+**Ticket:** #430 � **Parent:** #426 � **Refreshed:** 2026-09-15
 **Reading surface:** ~9.9K tokens (budget 10K) - within budget (facade body largely already loaded from T2/T3 context)
 
 ## Scope
@@ -36,7 +36,7 @@ Acceptance criteria (verbatim from ticket):
 
 Confirmed green on this tree (HEAD `a472db1`, 2026-09-15): `npm run test:unit:backend` (2076 passed), `npm run migration-check` (single head, no cross-schema FK), `npm run lint` (all hooks passed), `npm run typecheck:backend` (no issues).
 
-## Done-verify (acceptance criteria → commands)
+## Done-verify (acceptance criteria ? commands)
 
 - `npm run test:unit:backend` - new ownership tests (foreign doctor not-found on every case-scoped op incl. approved-read), claim-on-handshake test, real-machine-gate test, CFL-002 comment presence (comment, so review-only)
 - `npm run lint`

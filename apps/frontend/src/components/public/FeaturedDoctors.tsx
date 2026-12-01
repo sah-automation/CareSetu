@@ -39,7 +39,10 @@ import {
 } from "@/lib/directory/featured";
 import { directoryHref, providerProfileHref } from "@/lib/directory/links";
 import { specialtyLabel } from "@/lib/directory/specialtyLabel";
-import { usePartnerPhotoSource } from "@/lib/directory/usePartnerPhotoSource";
+import {
+  presencePhotoSource,
+  usePartnerPhotoSource,
+} from "@/lib/directory/usePartnerPhotoSource";
 import {
   getMockCardData,
   getMockRating,
@@ -118,7 +121,10 @@ function DoctorCard({
   // carried them; a card with neither simply has no fee cell text.
   const { lang } = useLang();
   const dir = STRINGS[lang].directory;
-  const photo = usePartnerPhotoSource(doctor.id, doctor.photo_ref ?? null);
+  const photo = usePartnerPhotoSource(
+    doctor.id,
+    presencePhotoSource(doctor.has_photo),
+  );
   const distance = Number(doctor.distance_km.toFixed(1));
   const feeRupees =
     doctor.consultation_fee === null

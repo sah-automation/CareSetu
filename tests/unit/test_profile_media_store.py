@@ -20,11 +20,12 @@ observable contract:
   network errors raise OSError (all retriable by the caller ladder).
 - read of tampered ciphertext raises InvalidTag (not OSError).
 - the factory selects local vs supabase, and supabase is fail-fast: missing
-  URL/service-role key raises ValueError.
+  AES key/URL/service-role key raises ValueError (no ephemeral remote key).
 """
 
 from __future__ import annotations
 
+import base64
 from collections.abc import Callable
 from pathlib import Path
 from unittest.mock import AsyncMock
@@ -52,6 +53,7 @@ from modules.profile_media.facade import (
 
 _FAKE_URL = "https://abc.supabase.co"
 _FAKE_ROLE_KEY = "test-service-role-key"
+_FAKE_MEDIA_KEY = base64.b64encode(bytes(range(32))).decode()
 
 
 def _retry_policy(
@@ -561,7 +563,7 @@ def test_build_local_returns_local_store() -> None:
 def test_build_supabase_returns_remote_store() -> None:
     store = build_profile_media_store(
         "var/profile-media",
-        "",
+        _FAKE_MEDIA_KEY,
         backend="supabase",
         supabase_url="https://abc.supabase.co",
         supabase_service_role_key="sb-test",
@@ -573,15 +575,24 @@ def test_build_supabase_returns_remote_store() -> None:
 
 
 def test_build_supabase_missing_creds_fails_fast() -> None:
-    with pytest.raises(ValueError, match="SUPABASE_URL"):
-        build_profile_media_store("var/profile-media", "", backend="supabase")
-
-    with pytest.raises(ValueError, match="SUPABASE_SERVICE_ROLE_KEY"):
+    with pytest.raises(ValueError, match="PROFILE_MEDIA_KEY"):
         build_profile_media_store(
             "var/profile-media",
             "",
             backend="supabase",
-            supabase_url="https://abc.supabase.co",
+            supabase_url=_FAKE_URL,
+            supabase_service_role_key=_FAKE_ROLE_KEY,
+        )
+
+    with pytest.raises(ValueError, match="SUPABASE_URL"):
+        build_profile_media_store("var/profile-media", _FAKE_MEDIA_KEY, backend="supabase")
+
+    with pytest.raises(ValueError, match="SUPABASE_SERVICE_ROLE_KEY"):
+        build_profile_media_store(
+            "var/profile-media",
+            _FAKE_MEDIA_KEY,
+            backend="supabase",
+            supabase_url=_FAKE_URL,
         )
 
 

@@ -1,6 +1,6 @@
-﻿# Brief - 368 T04 Server-side audio duration validation
+# Brief - 368 T04 Server-side audio duration validation
 
-**Ticket:** #368 Â· **Parent:** #364 Â· **Refreshed:** 2026-09-09
+**Ticket:** #368 · **Parent:** #364 · **Refreshed:** 2026-09-09
 **Reading surface:** ~4K tokens (budget 10K) - within budget
 
 ## Scope

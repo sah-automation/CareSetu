@@ -1,6 +1,6 @@
-﻿# Brief - FIX-8 Refactor test-seed endpoints to use facade layer
+# Brief - FIX-8 Refactor test-seed endpoints to use facade layer
 
-**Ticket:** #228 · **Parent:** #209 · **Refreshed:** 2026-08-25
+**Ticket:** #228 � **Parent:** #209 � **Refreshed:** 2026-08-25
 **Reading surface:** ~5K tokens (budget 10K) - within budget
 
 ## Scope
@@ -36,7 +36,7 @@ Test-seed endpoints (`/v1/test/seed` and `/v1/test/seed-egress`) call through fa
 - `grep -n "from modules.health.schema" apps/backend/app/main.py` - confirm raw imports exist
 - `grep -n "from modules.consent.schema" apps/backend/app/main.py` - confirm raw imports exist
 
-## Done-verify (acceptance criteria → commands)
+## Done-verify (acceptance criteria ? commands)
 
 - `npm run test:unit:backend` passes
 - `npm run typecheck` passes

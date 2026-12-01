@@ -1,6 +1,6 @@
-﻿# Brief - 447 BE: doctor review queue read
+# Brief - 447 BE: doctor review queue read
 
-**Ticket:** #447 · **Parent:** #438 · **Refreshed:** 2026-09-16
+**Ticket:** #447 � **Parent:** #438 � **Refreshed:** 2026-09-16
 **Reading surface:** ~2.2K tokens (budget 10K) - within budget
 
 ## Scope
@@ -30,7 +30,7 @@ AC:
 
 - `npm run test:unit:backend` - expect only the 3 known pre-existing dev-OTP env failures in `test_app_shell.py`/`test_seed_demo.py`.
 
-## Done-verify (acceptance criteria → commands)
+## Done-verify (acceptance criteria ? commands)
 
 - `npm run test:unit:backend` - new route tests: queue returns assigned-awaiting-review ordered low-confidence first with confidence flags; unassigned doctor and non-doctor rejected.
 

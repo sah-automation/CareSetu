@@ -31,16 +31,16 @@ PHASE-3  Record+Consent (FEAT-002) ┤    │
 PHASE-4  Audit+Access View (FEAT-003, 020) ─┐
 PHASE-5  Partner Onboarding (014, 015) ─────┤
 PHASE-6  Directory (004, 005) ──────────────┤
-PHASE-7  Intake+AI (006, 007) ◄─────────────┘  (needs Phase-0 gate)
-PHASE-8  Care+Rx (008, 009) ◄─ Phase-7 (pre-summary), Phase-3 (consented history)
-PHASE-8.1 Doctor console UI + pick-a-doctor (8.1) ◄─ Phase-8 (backend seams), Phase-6 (directory)
-PHASE-9  Diagnostics (010, 011) ◄─ Phase-5 (lab partner), Phase-3 (record)
-PHASE-10 Fulfillment (012, 013) ◄─ Phase-8 (approved rx)
-PHASE-11 Settlement (016, 017) ◄─ Phase-8/9 (order context)
-PHASE-12 Chronic Care (018) ◄─ Phase-3 (health schema)
-PHASE-13 Notifications (019) ◄─ Phase-8 (rx schedules), Phase-12 (follow-ups)
-PHASE-14A Observability + Monitoring ◄─ Phase-8 (loops in production), Phase-7 (AI metering)
-PHASE-14B E2E + Release Readiness    ◄─ all phases
+PHASE-7  Intake+AI (006, 007) �-�─────────────┘  (needs Phase-0 gate)
+PHASE-8  Care+Rx (008, 009) �-�─ Phase-7 (pre-summary), Phase-3 (consented history)
+PHASE-8.1 Doctor console UI + pick-a-doctor (8.1) �-�─ Phase-8 (backend seams), Phase-6 (directory)
+PHASE-9  Diagnostics (010, 011) �-�─ Phase-5 (lab partner), Phase-3 (record)
+PHASE-10 Fulfillment (012, 013) �-�─ Phase-8 (approved rx)
+PHASE-11 Settlement (016, 017) �-�─ Phase-8/9 (order context)
+PHASE-12 Chronic Care (018) �-�─ Phase-3 (health schema)
+PHASE-13 Notifications (019) �-�─ Phase-8 (rx schedules), Phase-12 (follow-ups)
+PHASE-14A Observability + Monitoring �-�─ Phase-8 (loops in production), Phase-7 (AI metering)
+PHASE-14B E2E + Release Readiness    �-�─ all phases
 ```
 
 ### 1.2 Phase Summary Mapping Table
@@ -493,7 +493,7 @@ Still no new PRD feature - resolved chassis anchored to `REQ-003` + `REQ-006`, g
 
 - **Phase ID:** `PHASE-7-INTAKE-AI`
 - **Phase Strategic Objective:** Capture symptoms by voice or text in English/Hindi and turn them into a structured, consent-gated, budget-metered clinical pre-summary that the doctor will review before consulting (`FEAT-006`, `FEAT-007`).
-- **Release Readiness Criteria:** Voice and text intake both captured (`intake.captured`), upload-resilient (auto-retry ×3, unusable audio prompts re-record via `intake.retry_requested`); AI pipeline transcribe→structure produces a pre-summary (`ai_job.completed`); low-confidence output is flagged "low confidence - verify" (`pre_summary.low_confidence`) and forces doctor review; `EXT-002` call timeouts ≤ 30 s and degrade gracefully (never block the loop, `ai_job.failed`); every LLM egress is consent-gated via `check_consent` + PHI-minimized (never the full record) and lands in audit (`ai_egress.recorded`); AI spend metered against `NFR-001`. See internal-modules.md §4.2 for the full event registry.
+- **Release Readiness Criteria:** Voice and text intake both captured (`intake.captured`), upload-resilient (auto-retry �-3, unusable audio prompts re-record via `intake.retry_requested`); AI pipeline transcribe→structure produces a pre-summary (`ai_job.completed`); low-confidence output is flagged "low confidence - verify" (`pre_summary.low_confidence`) and forces doctor review; `EXT-002` call timeouts ≤ 30 s and degrade gracefully (never block the loop, `ai_job.failed`); every LLM egress is consent-gated via `check_consent` + PHI-minimized (never the full record) and lands in audit (`ai_egress.recorded`); AI spend metered against `NFR-001`. See internal-modules.md §4.2 for the full event registry.
 
 #### 1. In-Scope Modules & Features
 

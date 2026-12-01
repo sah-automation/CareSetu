@@ -1,6 +1,6 @@
-﻿# Brief - 365 T01 Split adapters/**init**.py into composition root + pipeline module
+# Brief - 365 T01 Split adapters/**init**.py into composition root + pipeline module
 
-**Ticket:** #365 Â· **Parent:** #364 Â· **Refreshed:** 2026-09-09
+**Ticket:** #365 · **Parent:** #364 · **Refreshed:** 2026-09-09
 **Reading surface:** ~4K tokens (budget 10K) - within budget
 
 ## Scope
@@ -9,7 +9,7 @@ Pure extraction refactor: the 617-line `modules/intake/adapters/__init__.py` is 
 
 Acceptance criteria (from ticket):
 
-- [ ] `adapters/__init__.py` contains only handler registration (`register_handlers`, `_on_intake_captured`, `_on_intake_retry_requested`, constants) and is â‰¤ 120 lines
+- [ ] `adapters/__init__.py` contains only handler registration (`register_handlers`, `_on_intake_captured`, `_on_intake_retry_requested`, constants) and is ≤ 120 lines
 - [ ] `adapters/pipeline.py` contains: `_run_structuring_pipeline`, `_finalize_pipeline`, `_degrade_to_raw_review`, `_fail_job`, `_insert_ai_job`, `_failure_reason`, `_egress_context`, `_build_egress_gate`
 - [ ] `npm run test:unit:backend` passes with no changes to test files
 - [ ] `npm run typecheck:backend` passes (mypy strict)
@@ -39,7 +39,7 @@ Acceptance criteria (from ticket):
 - `npm run test:unit:backend` passes unchanged
 - `npm run typecheck` clean
 - `npm run lint` clean
-- `adapters/__init__.py` is â‰¤ 120 lines
+- `adapters/__init__.py` is ≤ 120 lines
 
 ## Handoff notes
 

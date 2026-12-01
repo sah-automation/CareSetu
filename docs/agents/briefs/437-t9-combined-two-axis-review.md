@@ -1,6 +1,6 @@
-﻿# Brief - T9 PHASE-8 review-close: combined two-axis review of the whole fix + bug fixes
+# Brief - T9 PHASE-8 review-close: combined two-axis review of the whole fix + bug fixes
 
-**Ticket:** #437 · **Parent:** #426 · **Refreshed:** 2026-09-15
+**Ticket:** #437 � **Parent:** #426 � **Refreshed:** 2026-09-15
 **Reading surface:** ~6.0K tokens (budget 10K) - within budget (builds on the ten prior briefs' loaded context)
 
 ## Scope
@@ -30,7 +30,7 @@ Acceptance criteria (verbatim from ticket):
 
 Full harness on the pre-review tree (all ten tickets merged): `npm run test:unit:backend`, `npm run lint`, `npm run typecheck`, `npm run migration-check`, `npm run scan` - all must be green before the review starts (each ticket's own briefs confirm their gates on the shared base).
 
-## Done-verify (acceptance criteria → commands)
+## Done-verify (acceptance criteria ? commands)
 
 - `npm run test:unit:backend`
 - `npm run lint`

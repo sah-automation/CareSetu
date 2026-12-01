@@ -41,6 +41,7 @@ import {
 } from "@/lib/doctor/dashboardGreeting";
 import { fetchReviewQueue, type ReviewQueueItem } from "@/lib/intake/api";
 import {
+  fetchDoctorPatientPhoto,
   fetchDoctorProfile,
   listDoctorCases,
   listDoctorPatients,
@@ -75,6 +76,7 @@ vi.mock("@/lib/doctor/api", async (importOriginal) => {
   const mod = await importOriginal<typeof import("@/lib/doctor/api")>();
   return {
     ...mod,
+    fetchDoctorPatientPhoto: vi.fn(),
     fetchDoctorProfile: vi.fn(),
     listDoctorCases: vi.fn(),
     listDoctorPatients: vi.fn(),
@@ -95,6 +97,7 @@ vi.mock("@/lib/auth/AuthContext", () => ({
 const t = STRINGS.en.doctorConsole;
 const hiT = STRINGS.hi.doctorConsole;
 const getQueue = vi.mocked(fetchReviewQueue);
+const getPhoto = vi.mocked(fetchDoctorPatientPhoto);
 const getCases = vi.mocked(listDoctorCases);
 const getProfile = vi.mocked(fetchDoctorProfile);
 const getPatients = vi.mocked(listDoctorPatients);
@@ -114,6 +117,8 @@ function queueItem(overrides: Partial<ReviewQueueItem> = {}): ReviewQueueItem {
   return {
     pre_summary_id: 9,
     intake_id: 42,
+    patient_id: 30,
+    has_photo: false,
     structuring_confidence: 0.54,
     low_confidence: true,
     review_state: "draft",
@@ -208,13 +213,27 @@ function LangFlipHost() {
   );
 }
 
+let originalCreate: typeof URL.createObjectURL;
+let originalRevoke: typeof URL.revokeObjectURL;
+let objectUrlCount: number;
+
 beforeEach(() => {
   testQueryClientRef.current = makeTestQueryClient();
   resolveLoaded();
+  getPhoto.mockResolvedValue(new Blob(["photo"], { type: "image/png" }));
+  objectUrlCount = 0;
+  originalCreate = URL.createObjectURL;
+  originalRevoke = URL.revokeObjectURL;
+  URL.createObjectURL = vi.fn(
+    () => `blob:http://localhost/doctor-${(objectUrlCount += 1)}`,
+  ) as typeof URL.createObjectURL;
+  URL.revokeObjectURL = vi.fn() as typeof URL.revokeObjectURL;
 });
 
 afterEach(() => {
   cleanup();
+  URL.createObjectURL = originalCreate;
+  URL.revokeObjectURL = originalRevoke;
   vi.clearAllMocks();
   __resetLangForTests();
 });
@@ -272,6 +291,72 @@ describe("DoctorDashboardPage review queue", () => {
     expect(screen.getByTestId("queue-item-waiting")).toHaveTextContent(
       t.waitingFor(""),
     );
+  });
+
+  it("shows the patient photo from the gated route on the queue card (#990)", async () => {
+    getQueue.mockResolvedValue([
+      queueItem({
+        patient_name: "Ravi Kumar",
+        patient_id: 30,
+        has_photo: true,
+      }),
+    ]);
+    render(<DoctorDashboardPage />);
+
+    await waitFor(() => screen.getByTestId("queue-item"));
+    await waitFor(() =>
+      expect(
+        within(screen.getByTestId("queue-item")).getByAltText(
+          t.photoAlt("Ravi Kumar"),
+        ),
+      ).toHaveAttribute("src", "blob:http://localhost/doctor-1"),
+    );
+    expect(getPhoto).toHaveBeenCalledWith(30);
+    expect(screen.getByTestId("queue-item-review")).toHaveAttribute(
+      "href",
+      "/doctor/review/42",
+    );
+  });
+
+  it("falls back to initials when the gated photo read is denied (#990)", async () => {
+    getQueue.mockResolvedValue([
+      queueItem({
+        patient_name: "Ravi Kumar",
+        patient_id: 30,
+        has_photo: true,
+      }),
+    ]);
+    getPhoto.mockRejectedValueOnce(
+      new ApiError({
+        code: "DOCTOR_CONSOLE_ACCESS_DENIED",
+        message: "no live grant",
+        trace_id: "trace-990",
+        details: {},
+      }),
+    );
+    render(<DoctorDashboardPage />);
+
+    await waitFor(() => screen.getByTestId("queue-item"));
+    expect(getPhoto).toHaveBeenCalledWith(30);
+    await waitFor(() =>
+      expect(
+        within(screen.getByTestId("queue-item")).queryByAltText(
+          t.photoAlt("Ravi Kumar"),
+        ),
+      ).not.toBeInTheDocument(),
+    );
+    expect(
+      document.querySelector("span[aria-hidden='true']"),
+    ).toHaveTextContent("R");
+    expect(screen.queryByTestId("error-banner")).not.toBeInTheDocument();
+  });
+
+  it("never asks for a photo when the queue row has no stored photo (#990)", async () => {
+    getQueue.mockResolvedValue([queueItem({ has_photo: false })]);
+    render(<DoctorDashboardPage />);
+
+    await waitFor(() => screen.getByTestId("queue-item"));
+    expect(getPhoto).not.toHaveBeenCalled();
   });
 
   it("falls back to the patient label when the profile is missing (#489)", async () => {

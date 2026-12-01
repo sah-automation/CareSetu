@@ -1,6 +1,6 @@
-﻿# Brief - 482 Patient profile persistence backend
+# Brief - 482 Patient profile persistence backend
 
-**Ticket:** #482 · **Parent:** #479 · **Refreshed:** 2026-09-19
+**Ticket:** #482 � **Parent:** #479 � **Refreshed:** 2026-09-19
 **Reading surface:** ~4K tokens (budget 10K) - within budget
 
 ## Scope
@@ -21,7 +21,7 @@ AC:
 2. `modules/iam/facade.py` + `modules/iam/identity_facade.py` - where the new `save_patient_profile`/`get_patient_profile` facade functions go (identity facade is the MOD-001 seam) (~600 tokens)
 3. `modules/iam/schema/models.py` + an iam alembic migration (`f28edd542d14...` pattern) - table + migration conventions, module isolation (no cross-schema FKs) (~800 tokens)
 4. `tests/unit/test_iam_register_route.py` + `tests/unit/test_care_routes.py` - the `create_app(settings=...)` + stub-facade-in-`app.state.*` route-test pattern and JWT `issue_token` helper (~700 tokens)
-5. `docs/architecture/internal-modules.md` MOD-001 §3 + coding-standards S2 module isolation + error-handling-observability envelope section (~500 tokens)
+5. `docs/architecture/internal-modules.md` MOD-001 �3 + coding-standards S2 module isolation + error-handling-observability envelope section (~500 tokens)
 
 ## Do NOT read
 
@@ -33,7 +33,7 @@ AC:
 - `npm run migration-check`
 - Known pre-existing (unrelated): `test_app_shell` demo/OTP + `test_contract_check` fail under the local `DEFAULT_APP_ENVIRONMENT="dev"` override in `apps/backend/app/config.py`; frontend homepage parity fails on one Daltonganj string.
 
-## Done-verify (acceptance criteria → commands)
+## Done-verify (acceptance criteria ? commands)
 
 - `npm run test:unit:backend` - profile PUT/GET contract, 401, identity isolation tests
 - `npm run migration-check` - single-head gate + profile schema lands clean

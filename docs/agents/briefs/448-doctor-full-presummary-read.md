@@ -1,6 +1,6 @@
-﻿# Brief - 448 BE: doctor full pre-summary read
+# Brief - 448 BE: doctor full pre-summary read
 
-**Ticket:** #448 · **Parent:** #438 · **Refreshed:** 2026-09-16
+**Ticket:** #448 � **Parent:** #438 � **Refreshed:** 2026-09-16
 **Reading surface:** ~2.2K tokens (budget 10K) - within budget
 
 ## Scope
@@ -30,7 +30,7 @@ AC:
 
 - `npm run test:unit:backend` - expect only the 3 known pre-existing dev-OTP env failures in `test_app_shell.py`/`test_seed_demo.py`.
 
-## Done-verify (acceptance criteria → commands)
+## Done-verify (acceptance criteria ? commands)
 
 - `npm run test:unit:backend` - new route tests: assigned doctor reads full content; other doctors and non-doctors rejected; patient-facing pre-summary read unchanged.
 

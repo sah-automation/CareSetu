@@ -19,8 +19,9 @@ import {
   useEffect,
   useRef,
   useState,
+  useSyncExternalStore,
 } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { QueryClientContext, type QueryClient } from "@tanstack/react-query";
 import { makeQueryClient } from "@/lib/queryClient";
 import {
@@ -87,6 +88,67 @@ interface RefreshResponse {
 
 function clearCookie(name: string): void {
   document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/`;
+}
+
+/**
+ * MOD-001 / FEAT-001 / #988: a one-way gate held from the moment sign-out
+ * starts until the login route commits. The route arrives asynchronously from
+ * router.replace, so the gate is released by usePathname rather than by the
+ * navigation call itself. An external store keeps the release out of an
+ * effect's setState path while still re-rendering the provider on the route
+ * change. Client-only: no cookie, CORS, proxy or server invalidation changes
+ * (ADR-0007).
+ */
+interface SignOutGateStore {
+  subscribe: (listener: () => void) => () => void;
+  getSnapshot: () => boolean;
+  getServerSnapshot: () => boolean;
+  begin: (targetPath: string) => void;
+  setPathname: (pathname: string) => void;
+}
+
+function pathnameOf(route: string): string {
+  // Operator login carries a role query; usePathname reports the path only.
+  const queryIndex = route.indexOf("?");
+  return queryIndex === -1 ? route : route.slice(0, queryIndex);
+}
+
+function createSignOutGateStore(): SignOutGateStore {
+  let targetPath: string | null = null;
+  let currentPathname = "/";
+  let active = false;
+  const listeners = new Set<() => void>();
+
+  function notify(): void {
+    for (const listener of listeners) listener();
+  }
+
+  return {
+    subscribe(listener) {
+      listeners.add(listener);
+      return () => {
+        listeners.delete(listener);
+      };
+    },
+    getSnapshot: () => active,
+    getServerSnapshot: () => false,
+    begin(nextTargetPath) {
+      if (active) return;
+      // Already on the login target means no protected subtree is mounted;
+      // gating there would leave the login page blank with no route change.
+      targetPath = currentPathname === nextTargetPath ? null : nextTargetPath;
+      active = targetPath !== null;
+      if (active) notify();
+    },
+    setPathname(nextPathname) {
+      currentPathname = nextPathname;
+      if (targetPath !== null && currentPathname === targetPath) {
+        targetPath = null;
+        active = false;
+        notify();
+      }
+    },
+  };
 }
 
 function applyMe(
@@ -170,6 +232,17 @@ export async function attemptRefresh(
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const router = useRouter();
+  const pathname = usePathname();
+  const [signOutGate] = useState(createSignOutGateStore);
+  const isSigningOut = useSyncExternalStore(
+    signOutGate.subscribe,
+    signOutGate.getSnapshot,
+    signOutGate.getServerSnapshot,
+  );
+
+  useEffect(() => {
+    signOutGate.setPathname(pathname);
+  }, [pathname, signOutGate]);
   // #904: the validate/resume/refresh flows are mount-time, not render-time.
   // The router object is not a stable identity on every surface that mounts
   // AuthProvider (tests hand it a fresh object per render), so the flows read
@@ -403,6 +476,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [queryClient]);
 
   function logout() {
+    if (signOutGate.getSnapshot()) return;
+
     // Determine the redirect target from the user's current role BEFORE
     // clearing the session, so we know which login surface to land on.
     // Prefer an explicit staff role carried by the session over the selected
@@ -420,6 +495,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             : null;
     const currentRole: Role = resolveRole(roleFromSession ?? selectedRole);
 
+    let target = "/login";
+    if (currentRole === "operator") {
+      target = "/staff/login?role=operator";
+    } else if (currentRole === "partner" || currentRole === "doctor") {
+      target = "/staff/login";
+    }
+
+    // #988: hide the protected subtree before any session state is cleared,
+    // so identity-keyed providers, pollers and record queries unmount while
+    // they still have their authorized context instead of remounting with no
+    // JWT during the soft navigation.
+    signOutGate.begin(pathnameOf(target));
+
     clearSession();
     clearSelectedRole();
     clearCachedSessionMe(queryClient);
@@ -431,12 +519,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setUser(null);
     setSelectedRole(null);
 
-    let target = "/login";
-    if (currentRole === "operator") {
-      target = "/staff/login?role=operator";
-    } else if (currentRole === "partner" || currentRole === "doctor") {
-      target = "/staff/login";
-    }
     router.replace(target);
   }
 
@@ -453,7 +535,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           resumeSession,
         }}
       >
-        {children}
+        {/* #988: a visually empty sign-out state, held until the login
+              route commits. No protected page is mounted in the gap. */}
+        {isSigningOut ? null : children}
       </AuthContext.Provider>
     </QueryClientContext.Provider>
   );

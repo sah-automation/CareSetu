@@ -28,7 +28,6 @@ import { STRINGS, type DoneScreenStrings } from "@/lib/i18n/dictionaries";
 import type { OtpFlow } from "./otpState";
 import { useOtpFlow } from "./otpState";
 import {
-  BrandHeader,
   CountdownRing,
   EditLinkButton,
   ErrorMessage,
@@ -82,7 +81,7 @@ function PhoneStep({ flow }: { flow: OtpFlow }) {
       }}
     >
       <section className={stylesB.section}>
-        <h1 className={stylesB.title}>{t.verify}</h1>
+        <h2 className={stylesB.title}>{t.verify}</h2>
         <ul className={stylesB.props}>
           <li>
             <span className={stylesB.propIcon}>
@@ -147,7 +146,7 @@ function OtpStep({ flow }: { flow: OtpFlow }) {
       }}
     >
       <section className={stylesB.section}>
-        <h1 className={stylesB.title}>{t.verify}</h1>
+        <h2 className={stylesB.title}>{t.verify}</h2>
         <div className={stylesB.center}>
           <div>
             <p className={stylesB.sub}>{t.codeExpires}</p>
@@ -235,7 +234,7 @@ export function PatientAuthWizard({
   const flow = useOtpFlow();
   // Locale is app-wide state now (PHASE-2.6 T03, #194): the wizard reads and
   // toggles it through LangContext instead of wizard-local state.
-  const { lang, setLang } = useLang();
+  const { lang } = useLang();
   const router = useRouter();
   // #496: the session-resume seam resolves the freshly-persisted login session
   // in-flow, so the post-login surface hydrates without a reload.
@@ -345,11 +344,11 @@ export function PatientAuthWizard({
 
   return (
     <div className={`${shared.otpProto} ${stylesB.root}`}>
-      <BrandHeader t={flow.t} lang={lang} onLang={setLang} />
       <nav aria-label={flow.t.stepProgress}>
         <StepDots flow={flow} />
       </nav>
       <main className={stylesB.main}>
+        <h1 className="sr-only">Patient authentication</h1>
         <div className={stylesB.card}>
           {flow.state.stage === "otp" && demoMode && demoOtp !== null && (
             <div className={stylesB.demoBanner} role="status">

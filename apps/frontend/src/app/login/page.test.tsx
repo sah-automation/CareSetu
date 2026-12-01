@@ -89,3 +89,24 @@ describe("LoginPage - return param handling", () => {
     });
   });
 });
+
+describe("LoginPage public chrome (#987)", () => {
+  it("composes the public header and footer around the unmodified wizard", () => {
+    searchParamsValue = new URLSearchParams({ return: "/patient/bookings" });
+    render(<LoginPage />);
+
+    const header = screen.getByTestId("section-header");
+    const wizard = screen.getByTestId("wizard");
+    const footer = screen.getByTestId("section-footer");
+
+    expect(
+      header.compareDocumentPosition(wizard) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(
+      wizard.compareDocumentPosition(footer) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(screen.getAllByRole("group", { name: "Language" })).toHaveLength(1);
+    expect(screen.getAllByText("CareSetu")).toHaveLength(1);
+    expect(wizard).toHaveAttribute("data-return-to", "/patient/bookings");
+  });
+});

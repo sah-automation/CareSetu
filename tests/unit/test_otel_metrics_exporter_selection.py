@@ -33,7 +33,8 @@ class _NoOpMetricReader(MetricReader):
         del metrics, timeout_millis
         return True
 
-    def shutdown(self) -> None:
+    def shutdown(self, timeout_millis: int = 30000, **kwargs) -> None:
+        del timeout_millis, kwargs
         return
 
 
@@ -321,4 +322,76 @@ def test_existing_otlp_only_deployment_still_works(
     assert init_metrics(settings) is True
 
     assert captured["exporter"] == "otlp"
+    assert otel._metrics_enabled is True
+
+
+# --- secret blob header path (issue #991) ------------------------------------
+
+
+@pytest.mark.parametrize(
+    "exporter_type,endpoint_attr,headers_attr,exporter_class,expected_headers",
+    [
+        (
+            "prometheus",
+            "prometheus_remote_write_endpoint",
+            "prometheus_remote_write_headers",
+            "opentelemetry.exporter.prometheus_remote_write.PrometheusRemoteWriteMetricsExporter",
+            {"Authorization": "Basic dGVzdA==", "x-api-key": "test-key"},
+        ),
+        (
+            "otlp",
+            "otel_exporter_otlp_endpoint",
+            "otel_exporter_otlp_headers",
+            "opentelemetry.exporter.otlp.proto.http.metric_exporter.OTLPMetricExporter",
+            {"Authorization": "Basic dGVzdA==", "x-api-key": "test-key"},
+        ),
+    ],
+)
+def test_secret_blob_headers_parsed_correctly_for_exporter(
+    otel_metrics_state: Any,
+    monkeypatch: pytest.MonkeyPatch,
+    exporter_type: str,
+    endpoint_attr: str,
+    headers_attr: str,
+    exporter_class: str,
+    expected_headers: dict[str, str],
+) -> None:
+    """Headers from APP_SECRETS_JSON are parsed and passed to the correct exporter."""
+    captured: dict[str, Any] = {}
+
+    class _FakeExporter:
+        def __init__(self, endpoint: str, headers: dict[str, str]) -> None:
+            captured["endpoint"] = endpoint
+            captured["headers"] = headers
+
+        def force_flush(self, timeout_millis: int | None = None) -> bool:
+            del timeout_millis
+            return True
+
+        def shutdown(self) -> None:
+            pass
+
+    monkeypatch.setattr(exporter_class, _FakeExporter)
+    monkeypatch.setattr(
+        "opentelemetry.sdk.metrics.export.PeriodicExportingMetricReader", _NoOpMetricReader
+    )
+    monkeypatch.setattr("opentelemetry.metrics.set_meter_provider", lambda provider: None)
+
+    # Simulate settings loaded via APP_SECRETS_JSON blob with CSV header string
+    settings_kwargs = {
+        "metrics_enabled": True,
+        "prometheus_remote_write_endpoint": "",
+        "otel_exporter_otlp_endpoint": "",
+        endpoint_attr: "https://prom.invalid/api/prom/push"
+        if exporter_type == "prometheus"
+        else "https://otlp.invalid/v1/metrics",
+        headers_attr: (
+            "Authorization=Basic dGVzdA==",
+            "x-api-key=test-key",
+        ),
+    }
+    settings = Settings(**settings_kwargs)
+    assert init_metrics(settings) is True
+
+    assert captured["headers"] == expected_headers
     assert otel._metrics_enabled is True

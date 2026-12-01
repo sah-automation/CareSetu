@@ -76,6 +76,31 @@ describe("DoctorListCard", () => {
     expect(document.querySelector("img")).toBeNull();
   });
 
+  it("renders a consent-gated photo source with its dictionary alt text (#990)", () => {
+    render(
+      card({
+        photoSrc: "blob:http://localhost/doctor-photo-1",
+        photoAlt: "Asha Devi's photo",
+      }),
+    );
+
+    const photo = screen.getByAltText("Asha Devi's photo");
+    expect(photo).toHaveAttribute(
+      "src",
+      "blob:http://localhost/doctor-photo-1",
+    );
+    expect(document.querySelector("span[aria-hidden='true']")).toBeNull();
+  });
+
+  it("keeps the initials fallback when no photo source resolves (#990)", () => {
+    render(card({ photoSrc: null, photoAlt: "Asha Devi's photo" }));
+
+    expect(screen.queryByAltText("Asha Devi's photo")).not.toBeInTheDocument();
+    expect(
+      document.querySelector("span[aria-hidden='true']"),
+    ).toHaveTextContent("A");
+  });
+
   it("is a single focus stop whose accessible name includes the patient (#651 AC-2)", () => {
     const { container } = render(card());
 

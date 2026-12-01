@@ -103,6 +103,7 @@ def test_search_answers_typed_view_with_items() -> None:
                 distance_km=1.2,
                 verified=True,
                 consultation_fee=50000,
+                has_photo=True,
             )
         ],
         fell_back=True,
@@ -123,6 +124,7 @@ def test_search_answers_typed_view_with_items() -> None:
                 "distance_km": 1.2,
                 "verified": True,
                 "consultation_fee": 50000,
+                "has_photo": True,
                 # #964: directory card widening fields with defaults.
                 "clinic_name": None,
                 "experience_years": None,
@@ -134,6 +136,34 @@ def test_search_answers_typed_view_with_items() -> None:
         "fell_back": True,
     }
     assert facade.called_with[0]["partner_type"] == "doctor"
+
+
+def test_search_exposes_photo_presence_without_a_storage_key() -> None:
+    facade = StubDirectoryFacade()
+    facade.view = DirectorySearchView(
+        items=[
+            DirectoryEntry(
+                partner_id=11,
+                practice_name="Shanti Clinic",
+                partner_type="doctor",
+                specialty="General Physician",
+                area=DEFAULT_SERVICE_AREA_NAME,
+                distance_km=1.2,
+                verified=True,
+                has_photo=True,
+            )
+        ],
+        fell_back=False,
+    )
+    client = _client_with(facade)
+
+    response = client.get("/v1/directory/search")
+
+    assert response.status_code == 200
+    assert response.json()["items"][0]["has_photo"] is True
+    raw = response.text
+    for forbidden in ("photo_ref", "object_key", "photo_url", "doctor/"):
+        assert forbidden.lower() not in raw.lower()
 
 
 def test_search_serializes_unset_fee_as_null() -> None:
@@ -149,6 +179,7 @@ def test_search_serializes_unset_fee_as_null() -> None:
                 area=DEFAULT_SERVICE_AREA_NAME,
                 distance_km=3.0,
                 verified=True,
+                has_photo=False,
             )
         ],
         fell_back=False,
@@ -177,6 +208,7 @@ def test_search_disallowed_fields_never_serialized() -> None:
                 area=DEFAULT_SERVICE_AREA_NAME,
                 distance_km=1.2,
                 verified=True,
+                has_photo=False,
             )
         ],
         fell_back=False,
@@ -191,6 +223,9 @@ def test_search_disallowed_fields_never_serialized() -> None:
     for forbidden in (
         "artifact_refs",
         "artifact",
+        "photo_ref",
+        "object_key",
+        "photo_url",
         "email",
         "phone",
         "identity_id",

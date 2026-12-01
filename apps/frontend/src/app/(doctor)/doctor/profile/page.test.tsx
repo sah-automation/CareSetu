@@ -558,35 +558,10 @@ describe("DoctorProfilePage shell (#615)", () => {
     const area = "Zzz-platform-seed-area";
     await renderReady(profile({ area }));
 
-    // Still absent from the WHOLE page, live preview included: the preview maps
-    // the declared locality onto the public projection's `area`, so a regression
-    // that reached for the platform seed would show this string.
+    // Still absent from the WHOLE page: the platform seed is never a label the
+    // doctor can see, in their own copy or anywhere else.
     expect(screen.queryByText(area)).toBeNull();
-
-    // #618 changed where the WORD lives, not what it may label. The doctor's own
-    // copy still never names a service area - but the live preview does, because
-    // the public profile labels the declared locality "Service area" and the whole
-    // point of the preview is that it says what the patient surface says. So the
-    // word's absence is asserted over the doctor's own copy, with the preview
-    // excluded rather than the assertion weakened.
-    const clone = document.body.cloneNode(true) as HTMLElement;
-    for (const node of clone.querySelectorAll(
-      '[data-testid="profile-live-preview"]',
-    )) {
-      node.remove();
-    }
-    expect(clone.textContent).not.toMatch(/area/i);
-
-    // And inside the preview it is the locality on the patient surface's own
-    // label - never the platform seed beside it. #619 moved that label from the
-    // solid-edged summary into the declared band, and this is the assertion for
-    // it: the patient surface says "Locality" now, so a preview still saying
-    // "Service area" would be showing the doctor a page we do not ship.
-    const preview = screen.getByTestId("profile-live-preview");
-    expect(preview).not.toHaveTextContent("Service area");
-    expect(
-      within(preview).getByTestId("profile-declared-address-locality"),
-    ).toHaveTextContent("Daltonganj");
+    expect(document.body.textContent).not.toMatch(/area/i);
   });
 });
 
@@ -2045,72 +2020,43 @@ describe("DoctorProfilePage axe (REQ)", () => {
   });
 });
 
-describe("DoctorProfilePage live preview (#618)", () => {
-  it("renders the public profile's renderer beside the form", async () => {
+describe("DoctorProfilePage without the live preview (#987)", () => {
+  it("hides the preview while keeping the form and section navigation", async () => {
     await renderReady();
 
-    // The preview is not a summary the page wrote: it is the same renderer the
-    // public route runs, which the no-drift suite in `components/public` pins.
-    expect(screen.getByTestId("profile-live-preview")).toBeInTheDocument();
-    expect(
-      within(screen.getByTestId("profile-live-preview")).getByTestId(
-        "profile-hero",
-      ),
-    ).toBeInTheDocument();
-    expect(screen.getByTestId("profile-live-preview")).toHaveTextContent(
-      t.livePreviewHelp,
-    );
+    expect(screen.queryByTestId("profile-live-preview")).toBeNull();
+    expect(screen.getByTestId("profile-section-index")).toBeInTheDocument();
+    expect(screen.getByTestId("profile-verified-band")).toBeInTheDocument();
+    expect(screen.getByTestId("profile-declared-band")).toBeInTheDocument();
+    for (const card of [
+      "profile-practice-card",
+      "profile-address-card",
+      "profile-about-card",
+      "profile-notification-card",
+    ]) {
+      expect(screen.getByTestId(card)).toBeInTheDocument();
+    }
+    expect(screen.getByTestId("profile-practice-name")).toBeInTheDocument();
   });
 
-  it("follows the practice name as the doctor types, with no save in between", async () => {
-    // The whole reason the preview exists: what the doctor is about to publish is
-    // visible while they are still deciding it.
+  it("keeps every saving card usable after the preview is hidden", async () => {
     await renderReady();
-
-    const preview = () => screen.getByTestId("profile-live-preview");
-    expect(preview()).toHaveTextContent("Sunrise Clinic");
 
     fireEvent.change(screen.getByTestId("profile-practice-name"), {
       target: { value: "Sunrise Clinic 4" },
     });
-
-    expect(within(preview()).getByTestId("profile-name")).toHaveTextContent(
+    expect(screen.getByTestId("profile-practice-name")).toHaveValue(
       "Sunrise Clinic 4",
     );
-  });
-
-  it("follows the declared locality as the doctor types it", async () => {
-    // The public projection serves the DECLARED locality, so the locality field is
-    // the one address input the preview can honestly show. The PIN, the street and
-    // the city are not on the public surface at all.
-    //
-    // #619: it now appears in the DECLARED band rather than the solid-edged
-    // summary, because that is where the public page renders it and a preview that
-    // put it somewhere else would teach the doctor a page we do not ship.
-    await renderReady();
-
-    fireEvent.change(screen.getByTestId("profile-address-locality"), {
-      target: { value: "Medininagar" },
-    });
-
+    expect(screen.getByTestId("profile-about-save")).toBeInTheDocument();
     expect(
-      within(screen.getByTestId("profile-live-preview")).getByTestId(
-        "profile-declared-address-locality",
-      ),
-    ).toHaveTextContent("Medininagar");
+      screen.getByTestId("profile-notifications-save"),
+    ).toBeInTheDocument();
   });
 
   it("leaves the page with exactly one h1", async () => {
-    // The preview renders the same name the public page shows as its heading, so
-    // the level is a prop: a second `h1` here would give a screen reader two
-    // titles and undo what the identity band was built to do.
     await renderReady();
 
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
-    expect(
-      within(screen.getByTestId("profile-live-preview")).getByTestId(
-        "profile-name",
-      ).tagName,
-    ).toBe("H2");
   });
 });

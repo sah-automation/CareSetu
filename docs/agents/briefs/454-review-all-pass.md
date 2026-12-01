@@ -1,6 +1,6 @@
-﻿# Brief - 454 Review-all pass (code-review + fix bugs)
+# Brief - 454 Review-all pass (code-review + fix bugs)
 
-**Ticket:** #454 · **Parent:** #438 · **Refreshed:** 2026-09-16
+**Ticket:** #454 � **Parent:** #438 � **Refreshed:** 2026-09-16
 **Reading surface:** ~6K tokens (budget 10K) - within budget
 
 ## Scope
@@ -29,7 +29,7 @@ AC:
 
 - `npm run test:unit` (expect only the 3 known pre-existing dev-OTP backend env failures), `npm run lint`, `npm run typecheck`.
 
-## Done-verify (acceptance criteria → commands)
+## Done-verify (acceptance criteria ? commands)
 
 - `npm run test:unit` (backend + frontend) green apart from the recorded pre-existing env failures; `npm run lint` and `npm run typecheck` clean; review report shows no open violations.
 
