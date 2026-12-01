@@ -759,7 +759,7 @@ def init_metrics(
     from opentelemetry import metrics
 
     existing_provider = metrics.get_meter_provider()
-    if existing_provider is not None:
+    if existing_provider is not None and hasattr(existing_provider, "shutdown"):
         try:
             existing_provider.shutdown()
         except Exception:
@@ -970,5 +970,5 @@ def flush_otel(timeout_millis: int = 5000) -> None:
         finally:
             # Prevent atexit handler from running shutdown again.
             with contextlib.suppress(Exception):
-                _meter_provider._atexit_handler = lambda: None  # type: ignore[attr-defined]
+                _meter_provider._atexit_handler = lambda: None
             _meter_provider = None
