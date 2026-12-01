@@ -44,6 +44,7 @@ from modules.iam.domain.exceptions import (
     OperatorProfilePhotoValidationError,
     OperatorSelfChangeError,
     PatientProfileNotSetError,
+    PatientProfilePhotoStoreUnavailableError,
     ProfilePhotoTransferError,
     ProfilePhotoValidationError,
     RefreshTokenExpiredError,
@@ -1022,6 +1023,15 @@ def register_error_handlers(app: FastAPI) -> None:
             request=request,
         )
 
+    async def _patient_photo_store_unavailable(request: Request, exc: Exception) -> JSONResponse:
+        return error_response(
+            status.HTTP_503_SERVICE_UNAVAILABLE,
+            "PATIENT_PROFILE_PHOTO_STORE_UNAVAILABLE",
+            str(exc),
+            log_tag="iam_upstream_failure",
+            request=request,
+        )
+
     app.add_exception_handler(InvalidPhoneError, _invalid_phone)
     app.add_exception_handler(SmsDeliveryError, _sms_failed)
     app.add_exception_handler(SessionIssuanceError, _session_refused)
@@ -1043,5 +1053,8 @@ def register_error_handlers(app: FastAPI) -> None:
     app.add_exception_handler(ProfilePhotoValidationError, _profile_photo_invalid)
     app.add_exception_handler(PatientProfileNotSetError, _profile_not_set)
     app.add_exception_handler(ProfilePhotoTransferError, _photo_transfer_failed)
+    app.add_exception_handler(
+        PatientProfilePhotoStoreUnavailableError, _patient_photo_store_unavailable
+    )
     app.add_exception_handler(IamError, _iam_failed)
     app.add_exception_handler(RequestValidationError, _validation_failed)

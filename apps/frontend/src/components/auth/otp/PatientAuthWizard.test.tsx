@@ -50,6 +50,7 @@ import {
 } from "@/lib/auth/api";
 import { PatientAuthWizard } from "./PatientAuthWizard";
 import { HANDOFF_MINIMUM_DWELL_MS } from "@/lib/auth/useHandoffNavigation";
+import { __resetLangForTests } from "@/lib/i18n/LangContext";
 
 // A span long enough to outlast any delay this screen could impose. The
 // negative assertions below advance past it to prove a clock decides nothing
@@ -232,6 +233,7 @@ async function startOtpFlowWithHeldResume(): Promise<() => void> {
 
 afterEach(() => {
   cleanup();
+  __resetLangForTests();
   vi.unstubAllEnvs();
   // #563: this suite declared mocks and cleared no call counts at all. Not the
   // cause of the two countdown failures (beforeEach already resets every mock),
@@ -241,6 +243,7 @@ afterEach(() => {
 
 beforeEach(() => {
   localStorage.clear();
+  __resetLangForTests();
   vi.mocked(registerPhone).mockReset();
   vi.mocked(verifyOtp).mockReset();
   vi.mocked(resendOtp).mockReset();
@@ -662,11 +665,16 @@ describe("PatientAuthWizard - success and session", () => {
     ).toBeInTheDocument();
     // #581 AC-6, this flow's half: the handoff brings its own h1, and it is
     // the only one on the page while it is up. Counted, not just found by name,
-    // so a leftover page heading cannot pass unnoticed.
+    // so a leftover page heading cannot pass unnoticed. The sr-only h1 in the
+    // wizard is for accessibility and does not count as a visible page heading.
     expect(
       screen.getByRole("heading", { level: 1, name: "Identity verified" }),
     ).toBeInTheDocument();
-    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+    const headings = screen.getAllByRole("heading", { level: 1 });
+    const visibleHeadings = headings.filter(
+      (h) => !h.classList.contains("sr-only"),
+    );
+    expect(visibleHeadings).toHaveLength(1);
 
     fakeHandoffClock();
     try {
@@ -966,15 +974,24 @@ describe("PatientAuthWizard - demo OTP banner", () => {
   });
 });
 
-describe("PatientAuthWizard - language toggle", () => {
-  it("switches to Hindi and back to English across steps", async () => {
+describe("PatientAuthWizard - public chrome ownership (#987)", () => {
+  it("leaves branding and the language control to the login surface", async () => {
     render(<PatientAuthWizard />);
     await screen.findByPlaceholderText("10-digit mobile number");
 
-    fireEvent.click(screen.getByRole("button", { name: "हिंदी" }));
     expect(
-      await screen.findByPlaceholderText("10 अंकों का मोबाइल नंबर"),
+      screen.queryByRole("group", { name: "Language" }),
+    ).not.toBeInTheDocument();
+    expect(screen.queryByText("CareSetu")).not.toBeInTheDocument();
+    expect(
+      screen.getByPlaceholderText("10-digit mobile number"),
     ).toBeInTheDocument();
+  });
+
+  it("still follows the app-wide language across steps", async () => {
+    localStorage.setItem("caresetu.lang", "hi");
+    render(<PatientAuthWizard />);
+    await screen.findByPlaceholderText("10 अंकों का मोबाइल नंबर");
 
     vi.mocked(registerPhone).mockResolvedValue(REGISTER_OK);
     fireEvent.change(screen.getByPlaceholderText("10 अंकों का मोबाइल नंबर"), {
@@ -983,11 +1000,7 @@ describe("PatientAuthWizard - language toggle", () => {
     fireEvent.click(
       screen.getByRole("button", { name: "वेरिफिकेशन कोड पाएँ" }),
     );
-    await screen.findByText(/SMS से भेजा गया 6 अंकों का कोड/);
 
-    fireEvent.click(screen.getByRole("button", { name: "EN" }));
-    expect(
-      screen.getByRole("button", { name: "Resend code" }),
-    ).toBeInTheDocument();
+    await screen.findByText(/SMS से भेजा गया 6 अंकों का कोड/);
   });
 });

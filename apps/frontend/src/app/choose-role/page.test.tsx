@@ -62,6 +62,7 @@ const stableRouter = { replace: mockReplace };
 
 vi.mock("next/navigation", () => ({
   useRouter: () => stableRouter,
+  usePathname: () => "/",
 }));
 
 // ---------------------------------------------------------------------------

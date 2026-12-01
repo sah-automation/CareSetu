@@ -410,6 +410,8 @@ describe("fetchReviewQueue", () => {
   const reviewQueueItem = {
     pre_summary_id: 9,
     intake_id: 42,
+    patient_id: 30,
+    has_photo: true,
     structuring_confidence: 0.54,
     low_confidence: true,
     review_state: "draft",
@@ -430,6 +432,21 @@ describe("fetchReviewQueue", () => {
     await expect(fetchReviewQueue()).resolves.toEqual([reviewQueueItem]);
     const [url] = fetchMock.mock.calls[0] as [string];
     expect(url).toBe("http://localhost:8000/v1/intake/review-queue");
+  });
+
+  it("rejects a queue row carrying a private photo storage key (#990)", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi
+        .fn()
+        .mockResolvedValue(
+          jsonResponse([
+            { ...reviewQueueItem, photo_ref: "patient/30/secret.enc" },
+          ]),
+        ),
+    );
+
+    await expect(fetchReviewQueue()).rejects.toBeInstanceOf(ApiError);
   });
 
   it("throws ApiError on a malformed queue shape", async () => {

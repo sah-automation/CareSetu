@@ -4,7 +4,13 @@
 // EN/Hindi switch re-renders public copy across every section while
 // <html lang> tracks the active locale.
 
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import MarketingHomepage from "./page";
@@ -83,6 +89,35 @@ describe("homepage ten ordered sections (blueprint \u00a73.1)", () => {
     );
     for (const id of ["doctors", "labs", "chemists"]) {
       expect(document.getElementById(id)).not.toBeNull();
+    }
+  });
+
+  it("points the footer find links at the same directory URLs as the header", () => {
+    renderHomepage();
+
+    const footer = within(screen.getByTestId("section-footer"));
+    const cases = [
+      [STRINGS.en.home.footer.findDoctors, "/directory?type=doctor"],
+      [STRINGS.en.home.footer.findLabs, "/directory?type=labs"],
+      [STRINGS.en.home.footer.findChemists, "/directory?type=chemists"],
+    ] as const;
+    for (const [label, href] of cases) {
+      expect(footer.getByText(label)).toHaveAttribute("href", href);
+    }
+  });
+
+  it("keeps the dictionary labels and directory targets through Hindi", () => {
+    renderHomepage();
+    fireEvent.click(screen.getByRole("button", { name: "\u0939\u093F\u0902" }));
+
+    const footer = within(screen.getByTestId("section-footer"));
+    const cases = [
+      [STRINGS.hi.home.footer.findDoctors, "/directory?type=doctor"],
+      [STRINGS.hi.home.footer.findLabs, "/directory?type=labs"],
+      [STRINGS.hi.home.footer.findChemists, "/directory?type=chemists"],
+    ] as const;
+    for (const [label, href] of cases) {
+      expect(footer.getByText(label)).toHaveAttribute("href", href);
     }
   });
 

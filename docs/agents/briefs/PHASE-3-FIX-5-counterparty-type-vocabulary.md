@@ -1,6 +1,6 @@
-﻿# Brief - FIX-5 Fix consent-log counterparty_type vocabulary
+# Brief - FIX-5 Fix consent-log counterparty_type vocabulary
 
-**Ticket:** #225 · **Parent:** #209 · **Refreshed:** 2026-08-25
+**Ticket:** #225 � **Parent:** #209 � **Refreshed:** 2026-08-25
 **Reading surface:** ~3K tokens (budget 10K) - within budget
 
 ## Scope
@@ -35,7 +35,7 @@
 - `npm run test:unit:backend` - verify current state
 - `grep -n "partner" apps/backend/modules/health/adapters/routes.py` - confirm hardcoded value
 
-## Done-verify (acceptance criteria → commands)
+## Done-verify (acceptance criteria ? commands)
 
 - `npm run test:unit:backend` passes
 - `grep -n "counterparty_type" apps/backend/modules/health/adapters/routes.py` shows the field in request model

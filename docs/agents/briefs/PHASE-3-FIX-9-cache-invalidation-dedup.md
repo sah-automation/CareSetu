@@ -1,6 +1,6 @@
-﻿# Brief - FIX-9 Deduplicate cache invalidation methods in ConsentFacade
+# Brief - FIX-9 Deduplicate cache invalidation methods in ConsentFacade
 
-**Ticket:** #229 · **Parent:** #209 · **Refreshed:** 2026-08-25
+**Ticket:** #229 � **Parent:** #209 � **Refreshed:** 2026-08-25
 **Reading surface:** ~2K tokens (budget 10K) - within budget
 
 ## Scope
@@ -33,7 +33,7 @@
 - `npm run test:unit:backend` - verify current state
 - `grep -n "_invalidate_cache_on" apps/backend/modules/consent/facade.py` - confirm both methods exist
 
-## Done-verify (acceptance criteria → commands)
+## Done-verify (acceptance criteria ? commands)
 
 - `npm run test:unit:backend` passes
 - `grep -n "_invalidate_cache_on" apps/backend/modules/consent/facade.py` returns no matches

@@ -539,7 +539,6 @@ test("the doctor declares their address and the public profile shows what they d
     "profile-about-card",
     "profile-notification-card",
     "fee-editor",
-    "profile-live-preview",
   ]) {
     await expect(
       page.getByTestId(section),

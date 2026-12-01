@@ -52,6 +52,7 @@ import {
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 
+import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { DoctorCaseCard } from "@/components/doctor/DoctorCaseCard";
@@ -69,6 +70,7 @@ import {
   type DoctorCaseRow,
   type DoctorProfileView,
 } from "@/lib/doctor/api";
+import { useDoctorPatientPhotoSource } from "@/lib/doctor/useDoctorPatientPhotoSource";
 
 export { doctorCasesQueryKey } from "@/lib/doctor/api";
 import {
@@ -773,6 +775,91 @@ function GettingStartedChecklist({ profile }: { profile: DoctorProfileView }) {
   );
 }
 
+function ReviewQueueRow({
+  item,
+  t,
+}: {
+  item: ReviewQueueItem;
+  t: Dictionary["doctorConsole"];
+}) {
+  const patient = item.patient_name ?? t.patientFallback;
+  const photo = useDoctorPatientPhotoSource(
+    item.patient_id ?? null,
+    item.has_photo ?? false,
+  );
+  return (
+    <li
+      data-testid="queue-item"
+      className="flex flex-col gap-3 min-[720px]:flex-row min-[720px]:items-center min-[720px]:justify-between border-t border-hairline-soft py-3 first:border-t-0 first:pt-0 last:pb-0"
+    >
+      <div className="flex min-w-0 flex-1 items-start gap-3">
+        <Avatar
+          name={patient}
+          photoRef={photo.src}
+          photoAlt={t.photoAlt(patient)}
+          className="h-9 w-9 shrink-0 bg-accent-soft text-sm font-medium text-accent-strong"
+        />
+        <div className="min-w-0 flex-1 space-y-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <span
+              className="text-sm font-medium text-txt"
+              data-testid="queue-item-title"
+            >
+              {patient}
+            </span>
+            {item.patient_age != null && (
+              <span
+                className="text-xs text-txt-muted"
+                data-testid="queue-item-age"
+              >
+                {t.patientAge(item.patient_age)}
+              </span>
+            )}
+            {item.low_confidence && (
+              <Badge data-testid="queue-item-verify" className={WARN_TONE}>
+                {t.verifyChip}
+              </Badge>
+            )}
+            <Badge
+              data-testid="queue-item-sections"
+              className="bg-accent-soft text-accent-strong"
+            >
+              {t.sectionsCount(item.section_count)}
+            </Badge>
+          </div>
+          {item.snippet != null && item.snippet.length > 0 && (
+            <p
+              data-testid="queue-item-snippet"
+              className="line-clamp-2 text-xs text-txt-muted"
+            >
+              {item.snippet}
+            </p>
+          )}
+          <div className="flex flex-wrap items-center gap-3 text-xs text-txt-muted">
+            <span data-testid="queue-item-intake">
+              {t.queueItemMeta(item.intake_id)}
+            </span>
+            <span data-testid="queue-item-confidence">
+              {t.confidenceLabel}:{" "}
+              {confidenceDisplay(item.structuring_confidence, t)}
+            </span>
+            <span data-testid="queue-item-waiting">
+              {t.waitingFor(waitingSince(item.created_at))}
+            </span>
+          </div>
+        </div>
+      </div>
+      <Link
+        href={`/doctor/review/${item.intake_id}`}
+        data-testid="queue-item-review"
+        className="inline-flex shrink-0 items-center justify-center w-full rounded-md border border-hairline bg-surface px-3 py-1.5 text-xs font-medium text-txt-sub transition-colors hover:border-accent-border hover:bg-accent-soft hover:text-accent-strong min-[720px]:w-auto"
+      >
+        {t.reviewAction}
+      </Link>
+    </li>
+  );
+}
+
 function ReviewQueueCard({
   sortedQueue,
   status,
@@ -826,71 +913,7 @@ function ReviewQueueCard({
       {queueReady && sortedQueue.length > 0 && (
         <ul className="mt-2" data-testid="queue-list">
           {sortedQueue.map((item) => (
-            <li
-              key={item.pre_summary_id}
-              data-testid="queue-item"
-              className="flex flex-col gap-3 min-[720px]:flex-row min-[720px]:items-center min-[720px]:justify-between border-t border-hairline-soft py-3 first:border-t-0 first:pt-0 last:pb-0"
-            >
-              <div className="min-w-0 flex-1 space-y-1">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span
-                    className="text-sm font-medium text-txt"
-                    data-testid="queue-item-title"
-                  >
-                    {item.patient_name ?? t.patientFallback}
-                  </span>
-                  {item.patient_age != null && (
-                    <span
-                      className="text-xs text-txt-muted"
-                      data-testid="queue-item-age"
-                    >
-                      {t.patientAge(item.patient_age)}
-                    </span>
-                  )}
-                  {item.low_confidence && (
-                    <Badge
-                      data-testid="queue-item-verify"
-                      className={WARN_TONE}
-                    >
-                      {t.verifyChip}
-                    </Badge>
-                  )}
-                  <Badge
-                    data-testid="queue-item-sections"
-                    className="bg-accent-soft text-accent-strong"
-                  >
-                    {t.sectionsCount(item.section_count)}
-                  </Badge>
-                </div>
-                {item.snippet != null && item.snippet.length > 0 && (
-                  <p
-                    data-testid="queue-item-snippet"
-                    className="line-clamp-2 text-xs text-txt-muted"
-                  >
-                    {item.snippet}
-                  </p>
-                )}
-                <div className="flex flex-wrap items-center gap-3 text-xs text-txt-muted">
-                  <span data-testid="queue-item-intake">
-                    {t.queueItemMeta(item.intake_id)}
-                  </span>
-                  <span data-testid="queue-item-confidence">
-                    {t.confidenceLabel}:{" "}
-                    {confidenceDisplay(item.structuring_confidence, t)}
-                  </span>
-                  <span data-testid="queue-item-waiting">
-                    {t.waitingFor(waitingSince(item.created_at))}
-                  </span>
-                </div>
-              </div>
-              <Link
-                href={`/doctor/review/${item.intake_id}`}
-                data-testid="queue-item-review"
-                className="inline-flex shrink-0 items-center justify-center w-full rounded-md border border-hairline bg-surface px-3 py-1.5 text-xs font-medium text-txt-sub transition-colors hover:border-accent-border hover:bg-accent-soft hover:text-accent-strong min-[720px]:w-auto"
-              >
-                {t.reviewAction}
-              </Link>
-            </li>
+            <ReviewQueueRow key={item.pre_summary_id} item={item} t={t} />
           ))}
         </ul>
       )}

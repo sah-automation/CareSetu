@@ -14,6 +14,8 @@ import { Suspense, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 
 import { PatientAuthWizard } from "@/components/auth/otp/PatientAuthWizard";
+import { PublicFooter } from "@/components/public/PublicFooter";
+import { PublicHeader } from "@/components/public/PublicHeader";
 import { RETURN_PARAM, sanitizeReturnTarget } from "@/lib/auth/return-url";
 import { useAuth } from "@/lib/auth/AuthContext";
 
@@ -37,7 +39,9 @@ export default function LoginPage() {
   // the wizard gates its own hydration so a null fallback never flashes UI.
   return (
     <Suspense fallback={null}>
+      <PublicHeader />
       <LoginView />
+      <PublicFooter />
     </Suspense>
   );
 }

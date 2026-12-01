@@ -1,6 +1,6 @@
-﻿# Brief - 489 Review-queue enrichment
+# Brief - 489 Review-queue enrichment
 
-**Ticket:** #489 · **Parent:** #479 · **Refreshed:** 2026-09-19
+**Ticket:** #489 � **Parent:** #479 � **Refreshed:** 2026-09-19
 **Reading surface:** ~4.5K tokens (budget 10K) - within budget
 
 ## Scope
@@ -34,7 +34,7 @@ AC:
 - `npm run test:unit:frontend`
 - Known pre-existing (unrelated): backend `test_app_shell` demo/OTP + `test_contract_check` fail under the local `DEFAULT_APP_ENVIRONMENT="dev"` override in `apps/backend/app/config.py`; frontend homepage parity fails on one Daltonganj string.
 
-## Done-verify (acceptance criteria → commands)
+## Done-verify (acceptance criteria ? commands)
 
 - `npm run test:unit:backend` + `npm run test:unit:frontend` - enriched payload route test + cards render test
 - `npm run typecheck`

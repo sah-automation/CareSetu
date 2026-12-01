@@ -222,3 +222,7 @@ class OperatorProfilePhotoTransferError(IamError):
 
 class OperatorProfilePhotoStoreUnavailableError(IamError):
     """The operator profile media store is unavailable or returned bad data."""
+
+
+class PatientProfilePhotoStoreUnavailableError(IamError):
+    """The patient profile media store is unavailable or returned bad data."""

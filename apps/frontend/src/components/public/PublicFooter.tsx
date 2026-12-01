@@ -7,7 +7,7 @@
 import Link from "next/link";
 
 import {
-  directoryHref,
+  PUBLIC_DIRECTORY_LINKS,
   providerRegisterHref,
   type ProviderType,
 } from "@/lib/directory/links";
@@ -18,6 +18,12 @@ import { useAuth } from "@/lib/auth/AuthContext";
 // The three find-a-X / register-a-X links mirror the tiles' ProviderType
 // presets.
 const PROVIDER_TYPES: ProviderType[] = ["doctor", "lab", "chemist"];
+
+const findLinkKey: Record<ProviderType, keyof typeof PUBLIC_DIRECTORY_LINKS> = {
+  doctor: "doctors",
+  lab: "labs",
+  chemist: "chemists",
+};
 
 export function PublicFooter() {
   const { lang } = useLang();
@@ -51,7 +57,10 @@ export function PublicFooter() {
           <ul className="mt-3 space-y-2 text-sm text-txt-sub">
             {PROVIDER_TYPES.map((type) => (
               <li key={type}>
-                <a className="hover:text-accent" href={directoryHref(type)}>
+                <a
+                  className="hover:text-accent"
+                  href={PUBLIC_DIRECTORY_LINKS[findLinkKey[type]]}
+                >
                   {findLabels[type]}
                 </a>
               </li>

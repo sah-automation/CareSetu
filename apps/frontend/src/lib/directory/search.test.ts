@@ -15,34 +15,38 @@ function jsonResponse(body: unknown, status = 200): Response {
   });
 }
 
+function directoryItem(overrides: Record<string, unknown> = {}) {
+  return {
+    partner_id: 1,
+    practice_name: "Dr. A. Kumar",
+    partner_type: "doctor",
+    specialty: "General Physician",
+    area: "Medininagar Rd",
+    distance_km: 1.2,
+    verified: true,
+    consultation_fee: 50000,
+    has_photo: false,
+    clinic_name: null,
+    experience_years: null,
+    languages: [],
+    address_line: null,
+    city: null,
+    ...overrides,
+  };
+}
+
+function viewWith(items: unknown[]) {
+  return { fell_back: false, items };
+}
+
 afterEach(() => {
   vi.unstubAllGlobals();
 });
 
 describe("searchDirectory", () => {
   it("GETs the search path with the given filters and resolves the view", async () => {
-    const fetchMock = vi.fn().mockResolvedValue(
-      jsonResponse({
-        fell_back: false,
-        items: [
-          {
-            partner_id: 1,
-            practice_name: "Dr. A. Kumar",
-            partner_type: "doctor",
-            specialty: "General Physician",
-            area: "Medininagar Rd",
-            distance_km: 1.2,
-            verified: true,
-            consultation_fee: 50000,
-            clinic_name: null,
-            experience_years: null,
-            languages: [],
-            address_line: null,
-            city: null,
-          },
-        ],
-      }),
-    );
+    const item = directoryItem();
+    const fetchMock = vi.fn().mockResolvedValue(jsonResponse(viewWith([item])));
     vi.stubGlobal("fetch", fetchMock);
 
     await expect(
@@ -51,26 +55,7 @@ describe("searchDirectory", () => {
         partnerType: "doctor",
         specialty: "General Physician",
       }),
-    ).resolves.toEqual({
-      fell_back: false,
-      items: [
-        {
-          partner_id: 1,
-          practice_name: "Dr. A. Kumar",
-          partner_type: "doctor",
-          specialty: "General Physician",
-          area: "Medininagar Rd",
-          distance_km: 1.2,
-          verified: true,
-          consultation_fee: 50000,
-          clinic_name: null,
-          experience_years: null,
-          languages: [],
-          address_line: null,
-          city: null,
-        },
-      ],
-    });
+    ).resolves.toEqual(viewWith([item]));
 
     const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
     expect(url).toBe(
@@ -81,9 +66,7 @@ describe("searchDirectory", () => {
   });
 
   it("omits empty filters and trims the free-text query", async () => {
-    const fetchMock = vi
-      .fn()
-      .mockResolvedValue(jsonResponse({ fell_back: false, items: [] }));
+    const fetchMock = vi.fn().mockResolvedValue(jsonResponse(viewWith([])));
     vi.stubGlobal("fetch", fetchMock);
 
     await searchDirectory({ q: "   ", partnerType: null, specialty: null });
@@ -133,31 +116,44 @@ describe("searchDirectory", () => {
     await expect(searchDirectory({})).rejects.toBeInstanceOf(ApiError);
   });
 
+  it("rejects a photo presence flag that is not a boolean", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi
+        .fn()
+        .mockResolvedValue(
+          jsonResponse(
+            viewWith([directoryItem({ has_photo: "doctor/1/photo.jpg" })]),
+          ),
+        ),
+    );
+
+    await expect(searchDirectory({})).rejects.toBeInstanceOf(ApiError);
+  });
+
+  it("rejects an entry that leaks a photo_ref", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi
+        .fn()
+        .mockResolvedValue(
+          jsonResponse(
+            viewWith([directoryItem({ photo_ref: "doctor/1/photo.jpg" })]),
+          ),
+        ),
+    );
+
+    await expect(searchDirectory({})).rejects.toBeInstanceOf(ApiError);
+  });
+
   it("rejects an entry that is not a valid provider type", async () => {
     vi.stubGlobal(
       "fetch",
-      vi.fn().mockResolvedValue(
-        jsonResponse({
-          fell_back: false,
-          items: [
-            {
-              partner_id: 1,
-              practice_name: "Bad",
-              partner_type: "nurse",
-              specialty: null,
-              area: null,
-              distance_km: 1,
-              verified: true,
-              consultation_fee: null,
-              clinic_name: null,
-              experience_years: null,
-              languages: [],
-              address_line: null,
-              city: null,
-            },
-          ],
-        }),
-      ),
+      vi
+        .fn()
+        .mockResolvedValue(
+          jsonResponse(viewWith([directoryItem({ partner_type: "nurse" })])),
+        ),
     );
 
     await expect(searchDirectory({})).rejects.toBeInstanceOf(ApiError);

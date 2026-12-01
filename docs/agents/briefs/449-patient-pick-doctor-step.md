@@ -1,11 +1,11 @@
-﻿# Brief - 449 FE: patient pick-a-doctor step
+# Brief - 449 FE: patient pick-a-doctor step
 
-**Ticket:** #449 · **Parent:** #438 · **Refreshed:** 2026-09-16
+**Ticket:** #449 � **Parent:** #438 � **Refreshed:** 2026-09-16
 **Reading surface:** ~3.5K tokens (budget 10K) - within budget
 
 ## Scope
 
-The pre-summary continuation becomes a patient-authed pick step: a verified-doctor selection defaulted to presetType doctor and pre-filtered by a suggested specialty derived from symptoms (child → Pediatrician, pregnancy/menstrual → Gynecologist, dental → Dentist, otherwise General Physician) shown as a start-here filter, not a verdict. Cards show verified tick, practice, specialty, distance, fee (or fee-not-set), credentials summary, and link to the verified profile. Booking opens a plain-language consent sheet; Allow records pick + consent and shows a confirmation with what happens next. Low-confidence patients can edit symptoms before choosing.
+The pre-summary continuation becomes a patient-authed pick step: a verified-doctor selection defaulted to presetType doctor and pre-filtered by a suggested specialty derived from symptoms (child ? Pediatrician, pregnancy/menstrual ? Gynecologist, dental ? Dentist, otherwise General Physician) shown as a start-here filter, not a verdict. Cards show verified tick, practice, specialty, distance, fee (or fee-not-set), credentials summary, and link to the verified profile. Booking opens a plain-language consent sheet; Allow records pick + consent and shows a confirmation with what happens next. Low-confidence patients can edit symptoms before choosing.
 
 AC:
 
@@ -33,7 +33,7 @@ AC:
 
 - `npm run test:unit:frontend` - currently green (71 files, 801 tests).
 
-## Done-verify (acceptance criteria → commands)
+## Done-verify (acceptance criteria ? commands)
 
 - `npm run test:unit:frontend` - page + component tests: suggestion derivation + filter, card fields incl. fee-not-set, consent sheet flow, one-step pick + confirmation, low-confidence edit link; parity test passes.
 

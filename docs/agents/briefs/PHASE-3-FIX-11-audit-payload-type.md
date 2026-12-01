@@ -1,6 +1,6 @@
-﻿# Brief - FIX-11 Type ConsentAuditPayload.action as Literal
+# Brief - FIX-11 Type ConsentAuditPayload.action as Literal
 
-**Ticket:** #231 · **Parent:** #209 · **Refreshed:** 2026-08-25
+**Ticket:** #231 � **Parent:** #209 � **Refreshed:** 2026-08-25
 **Reading surface:** ~2K tokens (budget 10K) - within budget
 
 ## Scope
@@ -32,7 +32,7 @@
 - `npm run typecheck` - verify current state
 - `grep -rn "ConsentAuditPayload" apps/backend/modules/` - confirm all call sites
 
-## Done-verify (acceptance criteria → commands)
+## Done-verify (acceptance criteria ? commands)
 
 - `npm run typecheck` passes
 - `npm run test:unit:backend` passes

@@ -2,15 +2,15 @@
 // doctor lists render (the patients list adopts it here; the cases list follows
 // in #652). Composed from the token-bridged Card, Badge, and Avatar primitives
 // so elevation, radius, and surface stay token-owned rather than hand-rolled.
-// Anatomy: avatar (initials branch - a photo reference never crosses the wire,
-// US-71/decision), name, age, chip row, stage chip, meta line, and a single
-// whole-card link.
+// Anatomy: avatar (consent-gated photo source or initials; a private storage
+// key never crosses the wire, ADR-0020), name, age, chip row, stage chip, meta
+// line, and a single whole-card link.
 //
 // The whole card is one focus stop: the link is an overlay stretched across
 // the card, carrying an accessible name that includes the patient (US-66), so
-// tabbing through a list is one stop per card (US-67). The avatar is
-// decorative (aria-hidden inside the primitive) and must not carry the name -
-// that would double-announce.
+// tabbing through a list is one stop per card (US-67). The initials avatar is
+// decorative (aria-hidden inside the primitive); a displayed photo uses the
+// caller's dictionary alt text.
 
 import type { ReactNode } from "react";
 
@@ -35,6 +35,10 @@ export interface DoctorListCardProps {
   name: string;
   /** Pre-formatted age line (caller-localised), e.g. "45 yrs". */
   ageText?: string | null;
+  /** Resolvable photo source from the consent-gated doctor patient photo route. */
+  photoSrc?: string | null;
+  /** Dictionary-provided alt text for the photo, kept alongside the link name. */
+  photoAlt?: string;
   chips?: DoctorCardChip[];
   /** The stage chip - a worded label, so an absent stage reads as words. */
   stage: { label: string; tone: string };
@@ -52,6 +56,8 @@ export function DoctorListCard({
   href,
   name,
   ageText,
+  photoSrc,
+  photoAlt,
   chips = [],
   stage,
   stageTestId,
@@ -63,9 +69,10 @@ export function DoctorListCard({
   return (
     <Card className="relative flex h-full min-w-0 flex-col p-4 transition-colors hover:border-accent-border">
       <div className="flex items-start gap-3">
-        {/* Initials branch only: has_photo stays on the row, never a ref. */}
         <Avatar
           name={name}
+          photoRef={photoSrc}
+          photoAlt={photoAlt}
           className="h-9 w-9 shrink-0 bg-accent-soft text-sm font-medium text-accent-strong"
         />
         <div className="min-w-0 flex-1">

@@ -144,6 +144,7 @@ def _entry_row(
     languages: list[str] | None = None,
     address_line: str | None = None,
     city: str | None = None,
+    photo_ref: str | None = None,
 ) -> _Row:
     return _Row(
         partner_id=partner_id,
@@ -164,6 +165,7 @@ def _entry_row(
         languages=languages or [],
         address_line=address_line,
         address_city=city,
+        has_photo=photo_ref is not None,
     )
 
 
@@ -190,6 +192,7 @@ def _cached_entry(partner_id: int) -> dict[str, Any]:
         "languages": [],
         "address_line": None,
         "city": None,
+        "has_photo": False,
     }
 
 
@@ -277,6 +280,31 @@ async def test_search_directory_projects_directory_card_widening_fields() -> Non
 
 
 @pytest.mark.asyncio
+async def test_search_directory_derives_photo_presence_without_the_storage_key() -> None:
+    connection = _connection(
+        [
+            _FakeResult(
+                rows=[
+                    _entry_row(partner_id=1, photo_ref="doctor/7/photo-1.enc"),
+                    _entry_row(partner_id=2, photo_ref=None),
+                ]
+            ),
+            _FakeResult(),  # directory.search analytics outbox write
+        ]
+    )
+    facade = _facade(connection)
+
+    view = await facade.search_directory()
+
+    first, second = view.items
+    assert first.has_photo is True
+    assert second.has_photo is False
+    assert "photo_ref" not in first.model_dump()
+    assert not hasattr(first, "photo_ref")
+    assert "doctor/7/photo-1.enc" not in str(first.model_dump())
+
+
+@pytest.mark.asyncio
 async def test_search_directory_flags_the_wider_area_fallback() -> None:
     """An empty peri-urban pass relaxes only the location constraint and labels fell_back."""
     connection = _connection(
@@ -333,6 +361,26 @@ async def test_search_directory_serves_a_valid_cache_hit_without_rescan() -> Non
     # rewritten to the cache.
     assert len(_executed(connection)) == 2
     assert cache.writes == []
+
+
+@pytest.mark.asyncio
+async def test_search_directory_reads_a_legacy_cache_item_without_photo_flag() -> None:
+    """A pre-#989 cache row still hydrates; absence degrades to no photo."""
+    legacy = _cached_entry(11)
+    legacy.pop("has_photo")
+    cache = _FakeCache({False: ([legacy], False)})
+    connection = _connection(
+        [
+            _FakeResult(scalar=1),  # validity count: the cached id still passes
+            _FakeResult(),  # directory.search analytics outbox write
+        ]
+    )
+    facade = _facade(connection, ttl_seconds=60, cache=cache)
+
+    view = await facade.search_directory()
+
+    assert [entry.partner_id for entry in view.items] == [11]
+    assert view.items[0].has_photo is False
 
 
 @pytest.mark.asyncio

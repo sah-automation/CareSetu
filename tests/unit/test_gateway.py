@@ -1247,9 +1247,10 @@ def test_settings_profile_media_backend_defaults_to_local() -> None:
 def test_settings_profile_media_backend_reads_from_environment(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
+    monkeypatch.setenv("APP_ENVIRONMENT", "test")
     monkeypatch.setenv("PROFILE_MEDIA_BACKEND", "supabase")
     monkeypatch.setenv("PROFILE_MEDIA_ROOT", "var/uploaded-photos")
-    monkeypatch.setenv("PROFILE_MEDIA_KEY", "cGFzc3dvcmQ=")
+    monkeypatch.setenv("PROFILE_MEDIA_KEY", base64.b64encode(bytes(range(32))).decode())
     monkeypatch.setenv("PROFILE_MEDIA_MAX_ATTEMPTS", "4")
     monkeypatch.setenv("PROFILE_MEDIA_BACKOFF_SECONDS", "0.75")
     monkeypatch.setenv("PROFILE_MEDIA_JITTER_FRACTION", "0.4")
@@ -1264,7 +1265,7 @@ def test_settings_profile_media_backend_reads_from_environment(
 
     assert settings.profile_media_backend == "supabase"
     assert settings.profile_media_root == "var/uploaded-photos"
-    assert settings.profile_media_key == "cGFzc3dvcmQ="
+    assert settings.profile_media_key == base64.b64encode(bytes(range(32))).decode()
     assert settings.profile_media_max_attempts == 4
     assert settings.profile_media_backoff_seconds == 0.75
     assert settings.profile_media_jitter_fraction == 0.4

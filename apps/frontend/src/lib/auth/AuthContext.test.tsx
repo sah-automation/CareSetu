@@ -1,9 +1,9 @@
 import { act, render, screen, waitFor, cleanup } from "@testing-library/react";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import type { ReactNode } from "react";
+import { useEffect, useSyncExternalStore, type ReactNode } from "react";
 
 import { AuthProvider, useAuth, type AuthContextValue } from "./AuthContext";
-import type { StoredSession } from "./session";
+import { HINT_COOKIE, type StoredSession } from "./session";
 import {
   ACCESS_TOKEN_TTL_SECONDS,
   PROACTIVE_REFRESH_RATIO,
@@ -79,8 +79,47 @@ async function advance(ms: number) {
 const mockReplace = vi.fn();
 const stableRouter = { replace: mockReplace };
 
+let mockPathname = "/";
+const pathnameListeners = new Set<() => void>();
+
+function subscribePathname(listener: () => void): () => void {
+  pathnameListeners.add(listener);
+  return () => {
+    pathnameListeners.delete(listener);
+  };
+}
+
+function getPathnameSnapshot(): string {
+  return mockPathname;
+}
+
+function useMockPathname(): string {
+  return useSyncExternalStore(
+    subscribePathname,
+    getPathnameSnapshot,
+    getPathnameSnapshot,
+  );
+}
+
+function setMockPathname(next: string): void {
+  mockPathname = next;
+  for (const listener of pathnameListeners) listener();
+}
+
+function holdNavigation(): () => void {
+  let release!: () => void;
+  mockReplace.mockImplementation(
+    () =>
+      new Promise<void>((resolve) => {
+        release = resolve;
+      }),
+  );
+  return () => release();
+}
+
 vi.mock("next/navigation", () => ({
   useRouter: () => stableRouter,
+  usePathname: () => useMockPathname(),
 }));
 
 // ---------------------------------------------------------------------------
@@ -91,6 +130,7 @@ beforeEach(() => {
   vi.restoreAllMocks();
   localStorage.clear();
   mockReplace.mockReset();
+  setMockPathname("/");
   document.cookie =
     "caresetu_authed=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
 });
@@ -260,8 +300,15 @@ describe("AuthProvider", () => {
     await waitFor(() => {
       expect(localStorage.getItem("caresetu.session")).toBeNull();
       expect(localStorage.getItem("caresetu.access_jwt")).toBeNull();
-      expect(screen.getByTestId("is-authenticated").textContent).toBe("false");
       expect(mockReplace).toHaveBeenCalledWith("/staff/login");
+    });
+
+    await act(async () => {
+      setMockPathname("/staff/login");
+    });
+
+    await waitFor(() => {
+      expect(screen.getByTestId("is-authenticated").textContent).toBe("false");
     });
   });
 
@@ -638,5 +685,123 @@ describe("AuthProvider as app-wide root context", () => {
       "false",
     );
     expect(fetchSpy).not.toHaveBeenCalled();
+  });
+});
+
+// ---------------------------------------------------------------------------
+// MOD-001 / FEAT-001 / #988 sign-out gate
+//
+// The regression is a transient frame: clearing the identity before soft
+// navigation remounts identity-keyed protected subtrees with no JWT, so they
+// issue unauthenticated reads and paint a backend-data error. The held
+// navigation below makes that frame stable enough to assert.
+// ---------------------------------------------------------------------------
+
+function IdentityScopedRead() {
+  const auth = useAuth();
+  const identityId = auth.user?.id ?? "anon";
+
+  useEffect(() => {
+    if (identityId !== "anon") return;
+    void fetch("http://localhost:8000/v1/patient/records");
+  }, [identityId]);
+
+  if (identityId === "anon") {
+    return <div role="alert">Failed to load backend data</div>;
+  }
+  return (
+    <div data-testid="protected-child">Dashboard for identity {identityId}</div>
+  );
+}
+
+function IdentityScopedSubtree() {
+  const auth = useAuth();
+  return (
+    <>
+      <IdentityScopedRead key={auth.user?.id ?? "anon"} />
+      <button onClick={auth.logout}>logout</button>
+    </>
+  );
+}
+
+describe("AuthProvider sign-out gate (#988)", () => {
+  it("hides the protected subtree through held navigation until the login route commits", async () => {
+    setStoredSession(VALID_SESSION);
+    document.cookie = `${HINT_COOKIE}=1; path=/`;
+
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    fetchSpy.mockImplementation((input) =>
+      Promise.resolve(
+        new Response(
+          JSON.stringify(String(input).endsWith("/v1/me") ? ME_RESPONSE : {}),
+          { status: 200 },
+        ),
+      ),
+    );
+    const releaseNavigation = holdNavigation();
+
+    const view = renderWithAuth(<IdentityScopedSubtree />);
+
+    await waitFor(() => {
+      expect(screen.getByTestId("protected-child")).toBeInTheDocument();
+    });
+    fetchSpy.mockClear();
+
+    act(() => {
+      screen.getByText("logout").click();
+    });
+
+    expect(screen.queryByTestId("protected-child")).toBeNull();
+    expect(screen.queryByRole("alert")).toBeNull();
+    expect(fetchSpy).not.toHaveBeenCalled();
+    expect(mockReplace).toHaveBeenCalledWith("/staff/login");
+    expect(localStorage.getItem("caresetu.session")).toBeNull();
+    expect(localStorage.getItem("caresetu.access_jwt")).toBeNull();
+    expect(localStorage.getItem("caresetu.refresh_token")).toBeNull();
+    expect(localStorage.getItem("caresetu.selected_role")).toBeNull();
+    expect(document.cookie).not.toContain(`${HINT_COOKIE}=1`);
+
+    await act(async () => {
+      await Promise.resolve();
+    });
+    expect(screen.queryByTestId("protected-child")).toBeNull();
+    expect(screen.queryByRole("alert")).toBeNull();
+
+    await act(async () => {
+      setMockPathname("/staff/login");
+      releaseNavigation();
+      view.rerender(
+        <AuthProvider>
+          <div data-testid="login-surface" />
+        </AuthProvider>,
+      );
+    });
+
+    expect(screen.getByTestId("login-surface")).toBeInTheDocument();
+    expect(screen.queryByRole("alert")).toBeNull();
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
+  it("ignores repeated logout clicks while the gate is held open", async () => {
+    setStoredSession(VALID_SESSION);
+
+    vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
+      new Response(JSON.stringify(ME_RESPONSE), { status: 200 }),
+    );
+    holdNavigation();
+
+    renderWithAuth();
+
+    await waitFor(() => {
+      expect(screen.getByTestId("is-authenticated").textContent).toBe("true");
+    });
+
+    const logoutButton = screen.getByText("logout");
+    act(() => {
+      logoutButton.click();
+      logoutButton.click();
+    });
+
+    expect(mockReplace).toHaveBeenCalledTimes(1);
   });
 });

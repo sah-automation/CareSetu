@@ -1219,6 +1219,11 @@ class IntakeFacade:
         and a missing ``iam_facade`` (unit seams) yields the same fallback,
         never a crash.
 
+        (#990) each row also carries the patient identity key and a presence
+        flag derived from the profile's private media reference, so the console
+        can resolve the photo through the consent-gated doctor patient photo
+        route without ever receiving the storage key.
+
         ``doctor_id`` is the partner identity of the calling doctor (RBAC
         enforced at the route seam). The scoping predicate lives in the JOIN
         WHERE (data minimization, security standards §2): an unassigned doctor
@@ -1283,11 +1288,13 @@ class IntakeFacade:
                 ReviewQueueItem(
                     pre_summary_id=int(row.id),
                     intake_id=int(row.intake_id),
+                    patient_id=int(row.patient_id),
                     structuring_confidence=row.structuring_confidence,
                     low_confidence=row.low_confidence,
                     review_state=row.review_state,
                     patient_name=profile.name if profile is not None else None,
                     patient_age=profile.age if profile is not None else None,
+                    has_photo=bool(profile is not None and profile.photo_ref),
                     snippet=_review_queue_snippet(row.structured_fields),
                     section_count=_review_queue_section_count(row.structured_fields),
                     created_at=row.created_at,

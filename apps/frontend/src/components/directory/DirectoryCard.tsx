@@ -16,13 +16,18 @@
 
 "use client";
 
+import { useEffect, useState } from "react";
+
 import Link from "next/link";
 import { BadgeCheck, MapPin, Video } from "lucide-react";
 
 import { emitPartnerSelected } from "@/lib/directory/emit";
 import { providerProfileHref } from "@/lib/directory/links";
 import type { DirectoryEntry } from "@/lib/directory/search";
-import { usePartnerPhotoSource } from "@/lib/directory/usePartnerPhotoSource";
+import {
+  presencePhotoSource,
+  usePartnerPhotoSource,
+} from "@/lib/directory/usePartnerPhotoSource";
 import { getMockCardData, getMockRating } from "@/lib/directory/mockDisplay";
 import { AvailabilityDateGrid } from "./AvailabilityDateGrid";
 import { STRINGS } from "@/lib/i18n/dictionaries";
@@ -72,10 +77,15 @@ export function DirectoryCard({
   const name = entry.practice_name ?? "CareSetu provider";
   const photo = usePartnerPhotoSource(
     entry.partner_id,
-    entry.photo_ref ?? null,
+    presencePhotoSource(entry.has_photo),
   );
+  const [imageFailed, setImageFailed] = useState(false);
   const mock = getMockCardData(entry.partner_id, entry.partner_type);
   const rating = getMockRating(entry.partner_id);
+
+  useEffect(() => {
+    setImageFailed(false);
+  }, [photo.src]);
 
   // Defensive second gate on the one shared derivation: a row the backend
   // marks unverified must not surface a card ("tick gone = card gone").
@@ -141,10 +151,11 @@ export function DirectoryCard({
             data-testid="directory-card-avatar-wrap"
             className="relative shrink-0 w-[72px] h-[72px] [@media_(max-width:720px)]:w-16 [@media_(max-width:720px)]:h-16 [@media_(max-width:480px)]:w-16 [@media_(max-width:480px)]:h-16"
           >
-            {photo.src ? (
+            {photo.src && !imageFailed ? (
               <img
                 src={photo.src}
-                alt={name}
+                alt={t.photoAlt(name)}
+                onError={() => setImageFailed(true)}
                 className="w-full h-full rounded-full border-2 border-accent-border object-cover"
               />
             ) : (

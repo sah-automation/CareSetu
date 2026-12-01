@@ -1,6 +1,6 @@
-﻿# Brief - 458 Backfill migration for already-approved Active partners (verified + directory index)
+# Brief - 458 Backfill migration for already-approved Active partners (verified + directory index)
 
-**Ticket:** #458 · **Parent:** #455 · **Refreshed:** 2026-09-17
+**Ticket:** #458 � **Parent:** #455 � **Refreshed:** 2026-09-17
 **Reading surface:** ~5K tokens (budget 10K) - within budget
 
 ## Scope

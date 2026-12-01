@@ -33,16 +33,17 @@ seam (coding-standards A-S3, adapter has no policy) - authorization (own photo
 for the patient surface, consent-gated photos for the doctor surface) is the
 caller facade's job.
 
-The key is a base64 32-byte value from the environment (``PROFILE_MEDIA_KEY``),
-required in production and never committed. For local-dev/test where no key is
-configured, the store derives an ephemeral per-process key so the encrypted
-write path is exercised (same convention as the intake media store).
+The key is a base64 32-byte value from the consolidated secret blob in
+production (``profile_media_key`` in ``APP_SECRETS_JSON``), never committed.
+The remote backend refuses an empty key; only the local dev/test backend may
+derive an ephemeral per-process key so the encrypted write path is exercised.
 """
 
 from __future__ import annotations
 
 import asyncio
 import base64
+import hashlib
 import logging
 import math
 import random
@@ -82,7 +83,29 @@ _STORAGE_OBJECT_ENDPOINT = "storage/v1/object"
 
 logger = logging.getLogger(__name__)
 
+_FINGERPRINT_LENGTH = 12
+
 _ResultT = TypeVar("_ResultT")
+
+
+def bytes_fingerprint(data: bytes) -> str:
+    """PHI-free short fingerprint used to compare keys without logging them."""
+    return hashlib.sha256(data).hexdigest()[:_FINGERPRINT_LENGTH]
+
+
+def secret_fingerprint(value: str) -> str:
+    """Fingerprint an opaque secret string; never returns any part of the value."""
+    return bytes_fingerprint(value.encode("utf-8"))
+
+
+def profile_media_key_fingerprint(b64_key: str) -> str:
+    """Fingerprint the decoded AES key, or a sentinel when it is unusable."""
+    if not b64_key.strip():
+        return "none"
+    try:
+        return bytes_fingerprint(decode_key(b64_key.strip()))
+    except ValueError:
+        return "invalid"
 
 
 def _retryable_http_status(status_code: int) -> bool:
@@ -136,10 +159,12 @@ class _ProfileMediaCircuit:
         policy: ProfileMediaRetryPolicy,
         monotonic_clock: Callable[[], float],
         enabled: bool = True,
+        key_fingerprint: str = "unavailable",
     ) -> None:
         self._policy = policy
         self._monotonic_clock = monotonic_clock
         self._enabled = bool(enabled)
+        self._key_fingerprint = key_fingerprint
         self._state = "closed"
         self._consecutive_failures = 0
         self._opened_at = 0.0
@@ -164,32 +189,64 @@ class _ProfileMediaCircuit:
             self._probe_in_flight = True
         return True
 
-    def record_success(self) -> None:
+    def record_success(self, *, operation: str = "unknown", status_code: int | None = None) -> None:
         if not self._enabled:
             return
         if self._state == "half_open":
-            logger.info("profile media circuit recovered")
+            logger.info(
+                "profile media circuit recovered operation=%s status_code=%s",
+                operation,
+                status_code,
+                extra={
+                    "operation": operation,
+                    "status_code": status_code,
+                    "retryable": False,
+                    "key_fingerprint": self._key_fingerprint,
+                },
+            )
         self._state = "closed"
         self._consecutive_failures = 0
         self._opened_at = 0.0
         self._probe_in_flight = False
 
-    def record_failure(self) -> None:
+    def record_failure(self, *, operation: str = "unknown", status_code: int | None = None) -> None:
         if not self._enabled:
             return
         self._probe_in_flight = False
         if self._state == "half_open":
             self._state = "open"
             self._opened_at = self._monotonic_clock()
-            logger.warning("profile media circuit reopened")
+            logger.warning(
+                "profile media circuit reopened operation=%s status_code=%s key_fingerprint=%s",
+                operation,
+                status_code,
+                self._key_fingerprint,
+                extra={
+                    "operation": operation,
+                    "status_code": status_code,
+                    "key_fingerprint": self._key_fingerprint,
+                    "retryable": False,
+                },
+            )
             return
         self._consecutive_failures += 1
         if self._consecutive_failures >= self._policy.circuit_breaker_threshold:
             self._state = "open"
             self._opened_at = self._monotonic_clock()
             logger.warning(
-                "profile media circuit opened failures=%d",
+                "profile media circuit opened operation=%s status_code=%s "
+                "failures=%d key_fingerprint=%s",
+                operation,
+                status_code,
                 self._consecutive_failures,
+                self._key_fingerprint,
+                extra={
+                    "operation": operation,
+                    "status_code": status_code,
+                    "failures": self._consecutive_failures,
+                    "key_fingerprint": self._key_fingerprint,
+                    "retryable": False,
+                },
             )
 
 
@@ -209,15 +266,22 @@ class ResilientProfileMediaStore:
         self._sleep = sleep
         self._random_value = random_value
         self._enabled = True if enabled is None else bool(enabled)
+        self._key_fingerprint = getattr(backend, "key_fingerprint", "unavailable")
         self._circuit = _ProfileMediaCircuit(
             policy,
             monotonic_clock,
             enabled=self._enabled,
+            key_fingerprint=self._key_fingerprint,
         )
 
     @property
     def enabled(self) -> bool:
         return self._enabled
+
+    @property
+    def key_fingerprint(self) -> str:
+        """The active key's PHI-free fingerprint, shared with the wrapper logs."""
+        return self._key_fingerprint
 
     async def _run(
         self,
@@ -227,7 +291,19 @@ class ResilientProfileMediaStore:
         if not self._enabled:
             return await call()
         if not self._circuit.allow_request():
-            logger.warning("profile media circuit open operation=%s", operation)
+            logger.warning(
+                "profile media circuit open operation=%s status_code=%s key_fingerprint=%s",
+                operation,
+                503,
+                self._key_fingerprint,
+                extra={
+                    "operation": operation,
+                    "status_code": 503,
+                    "retryable": False,
+                    "circuit_open": True,
+                    "key_fingerprint": self._key_fingerprint,
+                },
+            )
             raise ProfileMediaStoreError(
                 "profile media store circuit is open",
                 retryable=False,
@@ -244,33 +320,63 @@ class ResilientProfileMediaStore:
                 if not exc.retryable:
                     logger.warning(
                         "profile media operation rejected operation=%s "
-                        "status_code=%s error_type=%s",
+                        "status_code=%s error_type=%s key_fingerprint=%s",
                         operation,
                         exc.status_code,
                         type(exc).__name__,
+                        self._key_fingerprint,
+                        extra={
+                            "operation": operation,
+                            "status_code": exc.status_code,
+                            "retryable": False,
+                            "key_fingerprint": self._key_fingerprint,
+                        },
                     )
-                    self._circuit.record_success()
+                    self._circuit.record_success(operation=operation, status_code=exc.status_code)
                     raise
                 if attempt >= self._policy.max_attempts:
                     exc.retries_exhausted = True
-                    self._circuit.record_failure()
+                    self._circuit.record_failure(operation=operation, status_code=exc.status_code)
                     logger.warning(
-                        "profile media retry exhausted operation=%s attempts=%d",
+                        "profile media retry exhausted operation=%s attempts=%d "
+                        "status_code=%s key_fingerprint=%s",
                         operation,
                         attempt,
+                        exc.status_code,
+                        self._key_fingerprint,
+                        extra={
+                            "operation": operation,
+                            "attempts": attempt,
+                            "status_code": exc.status_code,
+                            "retryable": True,
+                            "key_fingerprint": self._key_fingerprint,
+                        },
                     )
                     raise
                 logger.warning(
-                    "profile media retry operation=%s attempt=%d error_type=%s",
+                    "profile media retry operation=%s attempt=%d error_type=%s "
+                    "status_code=%s key_fingerprint=%s",
                     operation,
                     attempt,
                     type(exc).__name__,
+                    exc.status_code,
+                    self._key_fingerprint,
+                    extra={
+                        "operation": operation,
+                        "attempt": attempt,
+                        "status_code": exc.status_code,
+                        "retryable": True,
+                        "key_fingerprint": self._key_fingerprint,
+                    },
                 )
-            except (FileNotFoundError, InvalidTag):
-                self._circuit.record_success()
+            except FileNotFoundError:
+                self._circuit.record_success(operation=operation, status_code=404)
+                raise
+            except InvalidTag:
+                self._circuit.record_success(operation=operation, status_code=500)
                 raise
             else:
-                self._circuit.record_success()
+                self._circuit.record_success(operation=operation, status_code=200)
                 return result
         raise ProfileMediaStoreError(
             "profile media operation exhausted unexpectedly",
@@ -358,6 +464,25 @@ def _decrypt(key: bytes, payload: bytes) -> bytes:
     return AESGCM(key).decrypt(nonce, ciphertext, None)
 
 
+def _decrypt_with_telemetry(key: bytes, payload: bytes, key_fingerprint: str) -> bytes:
+    """Decrypt and log an integrity failure without the object key or bytes."""
+    try:
+        return _decrypt(key, payload)
+    except InvalidTag:
+        logger.critical(
+            "profile media integrity failure operation=read status_code=200 "
+            "retryable=false key_fingerprint=%s",
+            key_fingerprint,
+            extra={
+                "operation": "read",
+                "status_code": 200,
+                "retryable": False,
+                "key_fingerprint": key_fingerprint,
+            },
+        )
+        raise
+
+
 def _validate_object_key(object_key: str) -> Path:
     """Refuse an object key outside the ``patient/`` / ``doctor/`` prefixes (3 path parts)."""
     rel_path = Path(object_key)
@@ -429,6 +554,12 @@ class LocalFilesystemProfileMediaStore:
         if len(key_bytes) != 32:
             raise ValueError("ProfileMediaStore requires a 32-byte AES-256 key")
         self._key = key_bytes
+        self._key_fingerprint = bytes_fingerprint(key_bytes)
+
+    @property
+    def key_fingerprint(self) -> str:
+        """PHI-free fingerprint of the key currently decrypting this store."""
+        return self._key_fingerprint
 
     async def save(
         self,
@@ -471,7 +602,7 @@ class LocalFilesystemProfileMediaStore:
         or the ciphertext is not authentic.
         """
         path = self._root / _validate_object_key(object_key)
-        return _decrypt(self._key, path.read_bytes())
+        return _decrypt_with_telemetry(self._key, path.read_bytes(), self._key_fingerprint)
 
     async def delete(self, *, object_key: str) -> None:
         """Remove the photo filed under ``object_key``.
@@ -538,8 +669,14 @@ class SupabaseStorageProfileMediaStore:
         if not math.isfinite(timeout_seconds) or timeout_seconds <= 0:
             raise ValueError("timeout_seconds must be finite and positive")
         self._key = key_bytes
+        self._key_fingerprint = bytes_fingerprint(key_bytes)
         self._owns_client = client is None
         self._client = client or httpx.AsyncClient(timeout=httpx.Timeout(timeout_seconds))
+
+    @property
+    def key_fingerprint(self) -> str:
+        """PHI-free fingerprint of the key currently decrypting this store."""
+        return self._key_fingerprint
 
     def _headers(self) -> dict[str, str]:
         return {"Authorization": f"Bearer {self._service_role_key}"}
@@ -617,7 +754,7 @@ class SupabaseStorageProfileMediaStore:
                 retryable=_retryable_http_status(status_code),
                 status_code=status_code,
             )
-        return _decrypt(self._key, response.content)
+        return _decrypt_with_telemetry(self._key, response.content, self._key_fingerprint)
 
     async def delete(self, *, object_key: str) -> None:
         """Remove the ciphertext under ``object_key`` from the bucket.
@@ -692,11 +829,17 @@ def build_profile_media_store(
     (``httpx.MockTransport``); production lets the store own its client.
 
     ``root`` may be relative to the CWD (e.g. ``var/profile-media``), which
-    ``create_app`` resolves to an absolute path. The no-key path derives an
-    ephemeral dev/test key that still exercises the encrypted write path.
+    ``create_app`` resolves to an absolute path. Only the local backend may
+    derive an ephemeral dev/test key; the remote backend requires the configured
+    AES-256 key so a restart cannot silently re-key every stored photo.
     """
     key_bytes = decode_key(b64_key) if b64_key else None
     if backend.strip().lower() == "supabase":
+        if not b64_key.strip():
+            raise ValueError(
+                "profile_media_backend='supabase' requires PROFILE_MEDIA_KEY; "
+                "an ephemeral key is only allowed for the local backend"
+            )
         if not supabase_url.strip() or not supabase_service_role_key.strip():
             raise ValueError(
                 "profile_media_backend='supabase' requires both SUPABASE_URL and "

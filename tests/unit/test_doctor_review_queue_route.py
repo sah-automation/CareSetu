@@ -33,6 +33,8 @@ _DOCTOR_IDENTITY = 30
 _QUEUE_ITEM_1 = ReviewQueueItem(
     pre_summary_id=2,
     intake_id=20,
+    patient_id=30,
+    has_photo=True,
     structuring_confidence=0.55,
     low_confidence=True,
     review_state="draft",
@@ -47,6 +49,8 @@ _QUEUE_ITEM_1 = ReviewQueueItem(
 _QUEUE_ITEM_2 = ReviewQueueItem(
     pre_summary_id=1,
     intake_id=10,
+    patient_id=31,
+    has_photo=False,
     structuring_confidence=0.82,
     low_confidence=False,
     review_state="draft",
@@ -133,12 +137,18 @@ def test_review_queue_returns_assigned_awaiting_review_with_confidence_flags() -
     assert body[0]["structuring_confidence"] == 0.55
     assert body[0]["patient_name"] == "Ravi Kumar"
     assert body[0]["patient_age"] == 32
+    assert body[0]["patient_id"] == 30
+    assert body[0]["has_photo"] is True
+    assert "photo_ref" not in body[0]
     assert body[0]["snippet"] == "Fever for three days, cough"
     assert body[0]["section_count"] == 2
     assert body[1]["low_confidence"] is False
     assert body[1]["structuring_confidence"] == 0.82
     assert body[1]["patient_name"] is None
     assert body[1]["patient_age"] is None
+    assert body[1]["patient_id"] == 31
+    assert body[1]["has_photo"] is False
+    assert "photo_ref" not in body[1]
     assert body[1]["snippet"] is None
     assert body[1]["section_count"] == 0
 

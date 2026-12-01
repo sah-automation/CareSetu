@@ -88,7 +88,11 @@ class _StubIamFacade:
         return self._profiles.get(identity_id)
 
 
-def _profile(name: str = "Ravi Kumar", age: int = 32) -> PatientProfile:
+def _profile(
+    name: str = "Ravi Kumar",
+    age: int = 32,
+    photo_ref: str | None = None,
+) -> PatientProfile:
     return PatientProfile(
         name=name,
         age=age,
@@ -96,7 +100,7 @@ def _profile(name: str = "Ravi Kumar", age: int = 32) -> PatientProfile:
         preferred_language="en",
         area=None,
         emergency_contact=None,
-        photo_ref=None,
+        photo_ref=photo_ref,
     )
 
 
@@ -207,6 +211,30 @@ async def test_list_review_queue_resolves_patient_profiles_via_iam_seam() -> Non
 
 
 @pytest.mark.asyncio
+async def test_list_review_queue_carries_identity_and_presence_without_storage_key() -> None:
+    rows = [
+        _queue_row(ps_id=2, intake_id=20, patient_id=30),
+        _queue_row(ps_id=3, intake_id=30, patient_id=30),
+        _queue_row(ps_id=1, intake_id=10, patient_id=31),
+    ]
+    connection = _connection([_FakeResult(rows=rows)])
+    iam = _StubIamFacade(
+        {
+            30: _profile(photo_ref="patient/30/secret.enc"),
+            31: _profile(name="Asha Verma", age=45),
+        }
+    )
+    facade = _facade(connection, iam_facade=iam)
+
+    results = await facade.list_review_queue(doctor_id=42)
+
+    assert [row.patient_id for row in results] == [30, 30, 31]
+    assert [row.has_photo for row in results] == [True, True, False]
+    assert "photo_ref" not in results[0].model_dump()
+    assert "patient/30/secret.enc" not in str(results[0].model_dump())
+
+
+@pytest.mark.asyncio
 async def test_list_review_queue_without_iam_facade_degrades_gracefully() -> None:
     connection = _connection([_FakeResult(rows=[_queue_row(patient_id=30)])])
     facade = _facade(connection)
@@ -215,6 +243,8 @@ async def test_list_review_queue_without_iam_facade_degrades_gracefully() -> Non
 
     assert results[0].patient_name is None
     assert results[0].patient_age is None
+    assert results[0].has_photo is False
+    assert results[0].patient_id == 30
 
 
 @pytest.mark.asyncio
@@ -233,6 +263,7 @@ async def test_list_review_queue_degrades_when_profile_resolution_fails() -> Non
     assert len(results) == 1
     assert results[0].patient_name is None
     assert results[0].patient_age is None
+    assert results[0].has_photo is False
 
 
 @pytest.mark.asyncio

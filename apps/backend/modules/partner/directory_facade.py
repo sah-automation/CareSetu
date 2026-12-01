@@ -311,6 +311,7 @@ class DirectoryFacade:
                 partner_profiles.c.languages,
                 partner_profiles.c.address_line,
                 partner_profiles.c.address_city,
+                partner_profiles.c.photo_ref.is_not(None).label("has_photo"),
             ).join(
                 partner_profiles,
                 partner_profiles.c.id == partner_directory_index.c.partner_id,
@@ -381,6 +382,7 @@ class DirectoryFacade:
                     languages=known_selection(row.languages, ConsultLanguage),
                     address_line=row.address_line,
                     city=row.address_city,
+                    has_photo=bool(row.has_photo),
                 )
                 for row in rows
             ],
@@ -671,7 +673,7 @@ class DirectoryFacade:
             )
         return DirectorySearchView(
             fell_back=fell_back,
-            items=[DirectoryEntry(**item) for item in raw_items],
+            items=[DirectoryEntry(**{"has_photo": False, **item}) for item in raw_items],
         )
 
     async def _cached_ids_still_valid(

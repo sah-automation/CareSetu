@@ -1,6 +1,6 @@
-﻿# Brief - 452 FE: case workspace - draft and edit prescription
+# Brief - 452 FE: case workspace - draft and edit prescription
 
-**Ticket:** #452 · **Parent:** #438 · **Refreshed:** 2026-09-16
+**Ticket:** #452 � **Parent:** #438 � **Refreshed:** 2026-09-16
 **Reading surface:** ~3.4K tokens (budget 10K) - within budget
 
 ## Scope
@@ -32,7 +32,7 @@ AC:
 
 - `npm run test:unit:frontend` - currently green (71 files, 801 tests).
 
-## Done-verify (acceptance criteria → commands)
+## Done-verify (acceptance criteria ? commands)
 
 - `npm run test:unit:frontend` - workspace and client tests: draft request, item edit, revision save, refresh-reload shows in-progress work, idempotency header asserted on care mutations; parity test passes.
 

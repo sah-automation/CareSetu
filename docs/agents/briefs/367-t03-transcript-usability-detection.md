@@ -1,6 +1,6 @@
-﻿# Brief - 367 T03 Implement transcript usability detection (critical pipeline fix)
+# Brief - 367 T03 Implement transcript usability detection (critical pipeline fix)
 
-**Ticket:** #367 Â· **Parent:** #364 Â· **Refreshed:** 2026-09-09
+**Ticket:** #367 · **Parent:** #364 · **Refreshed:** 2026-09-09
 **Reading surface:** ~7K tokens (budget 10K) - within budget
 
 ## Scope

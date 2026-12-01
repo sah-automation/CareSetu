@@ -1,6 +1,6 @@
-﻿# Brief - 459 Integration fixtures drive the real activation seam (drop hand-built SQL rows)
+# Brief - 459 Integration fixtures drive the real activation seam (drop hand-built SQL rows)
 
-**Ticket:** #459 · **Parent:** #455 · **Refreshed:** 2026-09-17
+**Ticket:** #459 � **Parent:** #455 � **Refreshed:** 2026-09-17
 **Reading surface:** ~6K tokens (budget 10K) - within budget
 
 ## Scope

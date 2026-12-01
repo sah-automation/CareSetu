@@ -101,6 +101,8 @@ export type ClinicalEdits = Record<string, string | string[]>;
 export interface ReviewQueueItem {
   pre_summary_id: number;
   intake_id: number;
+  /** Patient identity key for the consent-gated photo read (#990). */
+  patient_id: number;
   structuring_confidence: number | null;
   low_confidence: boolean;
   review_state: string;
@@ -111,6 +113,8 @@ export interface ReviewQueueItem {
   snippet: string | null;
   /** Number of populated structured sections on the card (#489). */
   section_count: number;
+  /** Presence only: the private profile media reference never crosses the wire (#990). */
+  has_photo: boolean;
   created_at: string;
   updated_at: string;
 }
@@ -229,6 +233,8 @@ function isReviewQueueItem(value: unknown): value is ReviewQueueItem {
     value !== null &&
     "pre_summary_id" in value &&
     "intake_id" in value &&
+    "patient_id" in value &&
+    typeof (value as ReviewQueueItem).patient_id === "number" &&
     "structuring_confidence" in value &&
     "low_confidence" in value &&
     "review_state" in value &&
@@ -237,6 +243,9 @@ function isReviewQueueItem(value: unknown): value is ReviewQueueItem {
     "snippet" in value &&
     "section_count" in value &&
     typeof (value as ReviewQueueItem).section_count === "number" &&
+    "has_photo" in value &&
+    typeof (value as ReviewQueueItem).has_photo === "boolean" &&
+    !("photo_ref" in value) &&
     "created_at" in value &&
     "updated_at" in value
   );

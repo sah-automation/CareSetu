@@ -1,6 +1,6 @@
-﻿# Brief - FIX-3 Fix Redis cache logging and error handling
+# Brief - FIX-3 Fix Redis cache logging and error handling
 
-**Ticket:** #223 · **Parent:** #209 · **Refreshed:** 2026-08-25
+**Ticket:** #223 � **Parent:** #209 � **Refreshed:** 2026-08-25
 **Reading surface:** ~2K tokens (budget 10K) - within budget
 
 ## Scope
@@ -31,7 +31,7 @@ Redis connection URL is no longer logged at INFO level, and cache read/write fai
 
 - `npm run test:unit:backend` - current state: timed out in session, may need longer timeout
 
-## Done-verify (acceptance criteria → commands)
+## Done-verify (acceptance criteria ? commands)
 
 - `npm run test:unit:backend` passes
 - `grep -n "split.*@" apps/backend/modules/consent/redis_cache.py` returns no matches
