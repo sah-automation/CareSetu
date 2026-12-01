@@ -1063,15 +1063,23 @@ export default function DoctorDashboardPage() {
   // read the same verified/fee/about/clinic-name fields the profile-status
   // card uses, from the one request (#674).
   useEffect(() => {
+    let active = true;
     setFeeLoadStatus("loading");
     fetchDoctorProfile()
       .then((fetched: DoctorProfileView) => {
-        setProfile(fetched);
-        setFeeLoadStatus("ready");
+        if (active) {
+          setProfile(fetched);
+          setFeeLoadStatus("ready");
+        }
       })
       .catch(() => {
-        setFeeLoadStatus("error");
+        if (active) {
+          setFeeLoadStatus("error");
+        }
       });
+    return () => {
+      active = false;
+    };
   }, []);
 
   // #681: best-effort patients-count read. Its failure is deliberately silent to
