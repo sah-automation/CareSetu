@@ -348,7 +348,7 @@ export function PatientAuthWizard({
         <StepDots flow={flow} />
       </nav>
       <main className={stylesB.main}>
-        <h1 className="sr-only">{flow.t.verify}</h1>
+        <h1 className="sr-only">Patient authentication</h1>
         <div className={stylesB.card}>
           {flow.state.stage === "otp" && demoMode && demoOtp !== null && (
             <div className={stylesB.demoBanner} role="status">
