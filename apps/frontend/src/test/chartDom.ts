@@ -2,11 +2,12 @@
 // draw, imported by the chart tests and by nothing else.
 //
 // recharts' `ResponsiveContainer` (which the shared `ChartContainer` wraps)
-// measures its parent with `ResizeObserver` + `getBoundingClientRect`. jsdom
-// implements neither: without these, the container measures 0x0, every chart
-// renders nothing at all, and a test asserting "the chart drew" would pass
-// against an empty div - the exact failure this ticket's chart-render
-// assertions exist to catch.
+// measures its parent with `ResizeObserver` + `getBoundingClientRect`. Since
+// recharts 3.11 it also reads `clientWidth`/`clientHeight` and
+// `window.getComputedStyle`. jsdom implements none of these for layout: without
+// these, the container measures 0x0, every chart renders nothing at all, and a
+// test asserting "the chart drew" would pass against an empty div - the exact
+// failure this ticket's chart-render assertions exist to catch.
 //
 // Scoped to the importing test file rather than put in vitest.setup.ts: the
 // rest of the suite stubs `ResizeObserver` as a no-op for Radix poppers, and a
@@ -19,6 +20,15 @@ import { expect, vi } from "vitest";
 /** The box the chart itself is measured at. Any non-zero size renders. */
 const CHART_WIDTH = 640;
 const CHART_HEIGHT = 360;
+
+/**
+ * Check whether `element` is the chart's responsive container - the one
+ * element that should report a non-zero layout size. All other elements
+ * (legend, axes, etc.) must report 0 so they don't steal plot space.
+ */
+function isChartContainer(element: Element | null | undefined): boolean {
+  return element?.classList?.contains("recharts-responsive-container") ?? false;
+}
 
 /**
  * The box one element reports.
@@ -34,8 +44,7 @@ const CHART_HEIGHT = 360;
 function rectFor(this: Element): DOMRect {
   // recharts calls getBoundingClientRect() detached in at least one place, so
   // `this` can be undefined; treat that as "not the chart container".
-  const isChart =
-    this?.classList?.contains("recharts-responsive-container") ?? false;
+  const isChart = isChartContainer(this);
   const width = CHART_WIDTH;
   const height = isChart ? CHART_HEIGHT : 0;
   return {
@@ -98,6 +107,55 @@ export function useChartDom() {
   vi.spyOn(SVGElement.prototype, "getBoundingClientRect").mockImplementation(
     rectFor,
   );
+  // recharts 3.11+ measures via clientWidth/clientHeight instead of
+  // getBoundingClientRect. Stub these too, but only for the chart container
+  // element so legends/axes don't steal space.
+  Object.defineProperty(HTMLElement.prototype, "clientWidth", {
+    configurable: true,
+    get(this: HTMLElement) {
+      return isChartContainer(this) ? CHART_WIDTH : 0;
+    },
+  });
+  Object.defineProperty(HTMLElement.prototype, "clientHeight", {
+    configurable: true,
+    get(this: HTMLElement) {
+      return isChartContainer(this) ? CHART_HEIGHT : 0;
+    },
+  });
+  // Border-box measurement (for legend) falls back to offsetWidth/Height
+  // in jsdom; keep them 0 for non-chart elements.
+  Object.defineProperty(HTMLElement.prototype, "offsetWidth", {
+    configurable: true,
+    get(this: HTMLElement) {
+      return isChartContainer(this) ? CHART_WIDTH : 0;
+    },
+  });
+  Object.defineProperty(HTMLElement.prototype, "offsetHeight", {
+    configurable: true,
+    get(this: HTMLElement) {
+      return isChartContainer(this) ? CHART_HEIGHT : 0;
+    },
+  });
+  // recharts 3.11+ also reads window.getComputedStyle for the chart container.
+  // jsdom's getComputedStyle returns empty values, so stub it for the chart
+  // container to report the plot size.
+  const originalGetComputedStyle = window.getComputedStyle;
+  window.getComputedStyle = (element: Element, pseudoElt?: string) => {
+    if (isChartContainer(element)) {
+      return {
+        getPropertyValue: (prop: string) => {
+          if (prop === "width") return `${CHART_WIDTH}px`;
+          if (prop === "height") return `${CHART_HEIGHT}px`;
+          return originalGetComputedStyle(element, pseudoElt).getPropertyValue(
+            prop,
+          );
+        },
+        width: `${CHART_WIDTH}px`,
+        height: `${CHART_HEIGHT}px`,
+      } as CSSStyleDeclaration;
+    }
+    return originalGetComputedStyle(element, pseudoElt);
+  };
 }
 
 /**
