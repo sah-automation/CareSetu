@@ -100,12 +100,10 @@ jobs:
         working-directory: apps/backend
         run: uv run python -m scripts.verify_profile_media_secret
       - name: Sync APP_SECRETS_JSON to Secret Manager
+        # Secret must be pre-created once by an admin (infra fix for
+        # secretmanager.secrets.create IAM). This step only adds a version.
         run: |
-          if gcloud secrets describe APP_SECRETS_JSON --project="${GCP_PROJECT_ID}" >/dev/null 2>&1; then
-            printf '%s' "$APP_SECRETS_JSON" | gcloud secrets versions add APP_SECRETS_JSON --data-file=- --project="${GCP_PROJECT_ID}"
-          else
-            printf '%s' "$APP_SECRETS_JSON" | gcloud secrets create APP_SECRETS_JSON --data-file=- --project="${GCP_PROJECT_ID}" --replication-policy=automatic
-          fi
+          printf '%s' "$APP_SECRETS_JSON" | gcloud secrets versions add APP_SECRETS_JSON --data-file=- --project="${GCP_PROJECT_ID}"
       - name: Build and deploy backend to Cloud Run
         run: |
           gcloud run deploy caresetu-backend \
