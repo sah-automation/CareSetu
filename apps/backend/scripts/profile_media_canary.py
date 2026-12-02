@@ -12,10 +12,19 @@ import asyncio
 import os
 import sys
 
-from app.config import parse_secret_blob
+from app.config import (
+    DEFAULT_PROFILE_MEDIA_BACKOFF_SECONDS,
+    DEFAULT_PROFILE_MEDIA_CIRCUIT_BREAKER_COOLDOWN_SECONDS,
+    DEFAULT_PROFILE_MEDIA_CIRCUIT_BREAKER_THRESHOLD,
+    DEFAULT_PROFILE_MEDIA_JITTER_FRACTION,
+    DEFAULT_PROFILE_MEDIA_MAX_ATTEMPTS,
+    DEFAULT_PROFILE_MEDIA_TIMEOUT_SECONDS,
+    parse_secret_blob,
+)
 from modules.profile_media.facade import (
     DOCTOR_PREFIX,
     MEDIA_BUCKET,
+    ProfileMediaRetryPolicy,
     build_profile_media_store,
     profile_media_key_fingerprint,
 )
@@ -30,6 +39,16 @@ async def _canary(b64_key: str, service_role_key: str, supabase_url: str) -> Non
         backend="supabase",
         supabase_url=supabase_url,
         supabase_service_role_key=service_role_key,
+        retry_policy=ProfileMediaRetryPolicy(
+            max_attempts=DEFAULT_PROFILE_MEDIA_MAX_ATTEMPTS,
+            backoff_seconds=DEFAULT_PROFILE_MEDIA_BACKOFF_SECONDS,
+            jitter_fraction=DEFAULT_PROFILE_MEDIA_JITTER_FRACTION,
+            circuit_breaker_threshold=DEFAULT_PROFILE_MEDIA_CIRCUIT_BREAKER_THRESHOLD,
+            circuit_breaker_cooldown_seconds=(
+                DEFAULT_PROFILE_MEDIA_CIRCUIT_BREAKER_COOLDOWN_SECONDS
+            ),
+        ),
+        timeout_seconds=DEFAULT_PROFILE_MEDIA_TIMEOUT_SECONDS,
     )
     try:
         object_key = await store.save(data=_CANARY_BYTES, subject_id=0, prefix=DOCTOR_PREFIX)
