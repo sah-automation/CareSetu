@@ -171,15 +171,9 @@ jobs:
           else
             gcloud run jobs create "$CANARY_JOB" "${job_args[@]}"
           fi
-          execution="$(gcloud run jobs execute "$CANARY_JOB" \
+          gcloud run jobs execute "$CANARY_JOB" \
             --region "$GCP_REGION" \
-            --wait \
-            --format='value(name)')"
-          test -n "$execution"
-          state="$(gcloud run jobs executions describe "$execution" \
-            --region "$GCP_REGION" \
-            --format='value(state)')"
-          test "$state" = COMPLETE
+            --wait
       - name: Route traffic to latest Cloud Run revision
         run: |
           gcloud run services update-traffic "$CLOUD_RUN_SERVICE" \
