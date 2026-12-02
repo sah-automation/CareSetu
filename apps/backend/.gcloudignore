@@ -1,0 +1,16 @@
+# gcloud reads this file from the --source root (apps/backend), not the repo
+# root, so this is where the .venv created by `uv run` in the deploy job would
+# otherwise be uploaded and overwrite the image's builder venv (see the
+# `uvicorn: not found` startup failure). Keep the runtime image's venv pristine.
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+var/
+.env
+.env.*
