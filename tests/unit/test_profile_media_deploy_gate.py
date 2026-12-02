@@ -90,6 +90,7 @@ def test_canary_and_binding_assertions_precede_traffic_shift() -> None:
     assert ".status.latestCreatedRevisionName" in binding_check
     assert ".valueFrom.secretKeyRef.name" in binding_check
     assert ".valueSource.secretKeyRef.name" not in binding_check
+    assert "gcloud secrets versions access latest --secret={} --format=json" not in binding_check
     canary_run = next(
         step["run"]
         for step in named_steps
