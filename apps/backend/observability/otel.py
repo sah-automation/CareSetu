@@ -192,6 +192,13 @@ _metrics_enabled = False
 _meter_provider: Any | None = None
 _instruments: dict[tuple[str, str], Any] = {}
 
+# Logs state (A3c), gated by ``OTEL_LOGS_EXPORTER=otlp``. Independent of
+# ``OTEL_ENABLED`` so a logs-only deployment still exports; mirrors the
+# ``METRICS_ENABLED`` discipline.
+_logs_configured = False
+_logs_enabled = False
+_log_provider: Any | None = None
+
 
 class OtelSettings(Protocol):
     """The ``Settings`` slice OTel reads, typed structurally for test fakes."""
@@ -210,6 +217,9 @@ class OtelSettings(Protocol):
 
     @property
     def otel_exporter_otlp_traces_endpoint(self) -> str: ...
+
+    @property
+    def otel_exporter_otlp_logs_endpoint(self) -> str: ...
 
     @property
     def otel_traces_sampler_ratio(self) -> float: ...
@@ -249,6 +259,7 @@ def parse_otlp_headers(headers: Sequence[str]) -> dict[str, str]:
 # configured (mirrors the SDK's own resolution rules for its env vars).
 OTLP_METRICS_SIGNAL_PATH = "v1/metrics"
 OTLP_TRACES_SIGNAL_PATH = "v1/traces"
+OTLP_LOGS_SIGNAL_PATH = "v1/logs"
 
 
 def _normalize_otlp_endpoint(base: str = "", explicit: str = "", signal_path: str = "") -> str:
@@ -307,6 +318,24 @@ def resolve_otlp_traces_endpoint(
         base if base is not None else "",
         explicit if explicit is not None else "",
         OTLP_TRACES_SIGNAL_PATH,
+    )
+
+
+def resolve_otlp_logs_endpoint(
+    settings: OtelSettings | None = None,
+    *,
+    base: str | None = None,
+    explicit: str | None = None,
+) -> str:
+    """Resolve the OTLP logs export URL for ``settings`` (or the given base)."""
+    if base is None and settings is not None:
+        base = getattr(settings, "otel_exporter_otlp_endpoint", "")
+    if explicit is None and settings is not None:
+        explicit = getattr(settings, "otel_exporter_otlp_logs_endpoint", "")
+    return _normalize_otlp_endpoint(
+        base if base is not None else "",
+        explicit if explicit is not None else "",
+        OTLP_LOGS_SIGNAL_PATH,
     )
 
 
@@ -864,6 +893,75 @@ def init_metrics(
     return True
 
 
+def init_logs(
+    settings: OtelSettings,
+    *,
+    service: str = SERVICE_NAME,
+    log_exporter: Any | None = None,
+) -> bool:
+    """Initialise OTel logs once per process; never raises, never blocks boot.
+
+    Gated by ``OTEL_LOGS_EXPORTER=otlp``: when the gate is off (or no
+    endpoint is configured) it returns immediately - no SDK import, no exporter,
+    no global logger-provider mutation - so the off path is inert.
+
+    ``log_exporter`` overrides the OTLP log exporter (a test seam) so a test
+    can export into an in-memory exporter. Any SDK failure is logged and swallowed.
+    """
+    global _logs_configured, _logs_enabled, _log_provider
+
+    if _logs_configured:
+        return _logs_enabled
+    _logs_configured = True
+
+    logs_exporter = getattr(settings, "otel_logs_exporter", "").strip().lower()
+    if logs_exporter != "otlp":
+        log.info("otel logs exporter not set to 'otlp'; logs export off")
+        return False
+
+    endpoint = resolve_otlp_logs_endpoint(settings)
+    if not endpoint:
+        log.info("otel logs endpoint unset; logs export off")
+        return False
+
+    try:
+        from opentelemetry import _logs
+        from opentelemetry.exporter.otlp.proto.http._log_exporter import OTLPLogExporter
+        from opentelemetry.sdk._logs import LoggerProvider
+        from opentelemetry.sdk._logs.export import BatchLogRecordProcessor
+
+        exporter = (
+            log_exporter
+            if log_exporter is not None
+            else OTLPLogExporter(
+                endpoint=endpoint,
+                headers=parse_otlp_headers(settings.otel_exporter_otlp_headers),
+            )
+        )
+        provider = LoggerProvider(
+            resource=_build_resource(settings, service),
+        )
+        processor = BatchLogRecordProcessor(exporter)
+        provider.add_log_record_processor(processor)
+        _logs.set_logger_provider(provider)
+
+    except Exception:
+        log.warning("otel logs init failed; logs export disabled", exc_info=True)
+        _log_provider = None
+        _logs_enabled = False
+        return False
+
+    _log_provider = provider
+    _logs_enabled = True
+    log.info(
+        "otel logs initialised (service=%s, env=%s, endpoint=%s)",
+        service,
+        settings.app_environment,
+        endpoint,
+    )
+    return True
+
+
 def init_otel(
     settings: OtelSettings,
     *,
@@ -887,6 +985,11 @@ def init_otel(
     if _configured:
         return _enabled
     _configured = True
+
+    # A3c: logs are gated independently of tracing and metrics. Wire them first
+    # so a logs-only deployment (OTEL_LOGS_EXPORTER=otlp) still exports.
+    if getattr(settings, "otel_logs_exporter", "").strip().lower() == "otlp":
+        init_logs(settings, service=service)
 
     # A3b: metrics are gated independently of tracing. Wire them first so a
     # metrics-only deployment (METRICS_ENABLED on, OTEL_ENABLED off) still
@@ -938,14 +1041,14 @@ def init_otel(
 
 
 def flush_otel(timeout_millis: int = 5000) -> None:
-    """Force-flush then shut down the trace + metric exporters; no-op when off.
+    """Force-flush then shut down the trace + metric + log exporters; no-op when off.
 
     Called at both composition roots during shutdown (same discipline as the
     Sentry flush) so a Render spin-down or restart does not drop buffered
-    telemetry. Each provider is flushed independently, so a metrics-only
-    deployment still flushes; a flush/shutdown failure is logged and swallowed.
+    telemetry. Each provider is flushed independently, so a metrics-only or
+    logs-only deployment still flushes; a flush/shutdown failure is logged and swallowed.
     """
-    global _provider, _meter_provider
+    global _provider, _meter_provider, _log_provider
 
     if _provider is not None:
         try:
@@ -972,3 +1075,12 @@ def flush_otel(timeout_millis: int = 5000) -> None:
             with contextlib.suppress(Exception):
                 _meter_provider._atexit_handler = lambda: None
             _meter_provider = None
+
+    if _log_provider is not None:
+        try:
+            _log_provider.force_flush(timeout_millis)
+            _log_provider.shutdown()
+        except Exception:
+            log.warning("otel logs flush failed", exc_info=True)
+        finally:
+            _log_provider = None

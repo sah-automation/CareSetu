@@ -791,8 +791,10 @@ class Settings:
     # Optional explicit full signal endpoints (override the derived URLs above).
     otel_exporter_otlp_metrics_endpoint: str = ""
     otel_exporter_otlp_traces_endpoint: str = ""
+    otel_exporter_otlp_logs_endpoint: str = ""
     otel_traces_sampler_ratio: float = DEFAULT_OTEL_TRACES_SAMPLER_RATIO
     otel_service_version: str = ""
+    otel_logs_exporter: str = ""
     metrics_enabled: bool = False
     # Prometheus remote-write metrics export (METRICS #916): when set, the
     # Prometheus remote-write exporter takes priority over the OTLP metric
@@ -1942,10 +1944,12 @@ def get_settings() -> Settings:
             "OTEL_EXPORTER_OTLP_METRICS_ENDPOINT", ""
         ),
         otel_exporter_otlp_traces_endpoint=os.environ.get("OTEL_EXPORTER_OTLP_TRACES_ENDPOINT", ""),
+        otel_exporter_otlp_logs_endpoint=os.environ.get("OTEL_EXPORTER_OTLP_LOGS_ENDPOINT", ""),
         otel_traces_sampler_ratio=_env_float(
             "OTEL_TRACES_SAMPLER_RATIO", DEFAULT_OTEL_TRACES_SAMPLER_RATIO
         ),
         otel_service_version=os.environ.get("OTEL_SERVICE_VERSION", ""),
+        otel_logs_exporter=os.environ.get("OTEL_LOGS_EXPORTER", ""),
         grafana_url=os.environ.get("GRAFANA_URL", ""),
         metrics_enabled=_env_bool("METRICS_ENABLED", False),
         # Prometheus remote-write metrics export (METRICS #916)

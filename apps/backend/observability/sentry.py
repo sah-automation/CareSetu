@@ -139,9 +139,25 @@ def init_sentry(settings: SentrySettings) -> bool:
             release=resolve_release(settings),
             traces_sample_rate=settings.sentry_traces_sample_rate,
             before_send=scrub_event,
-            before_send_transaction=scrub_event,
-            send_default_pii=False,
-        )  # type: ignore[call-arg]
+        )
+
+        # 2. Define the transaction scrubbing processor - wraps scrub_event to match
+        # the event processor signature (dict, dict) -> dict | None
+        def filter_transactions(
+            event: dict[str, Any], hint: dict[str, Any]
+        ) -> dict[str, Any] | None:
+            if event.get("type") == "transaction":
+                # Reuses the existing robust PHI-scrubbing logic
+                # scrub_event expects Event/Hint but works with dict at runtime
+                scrubbed = scrub_event(event, hint)  # type: ignore[arg-type]
+                if scrubbed is None:
+                    return None
+                return dict(scrubbed)
+            return event
+
+        # 3. Register the event processor globally using the modern v2/v3 Scope API
+        sentry_sdk.get_global_scope().add_event_processor(filter_transactions)  # type: ignore[arg-type]
+
     except Exception:
         log.warning("sentry init failed; error tracking disabled", exc_info=True)
         _enabled = False

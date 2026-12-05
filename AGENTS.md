@@ -45,3 +45,4 @@ Standards set **top-level rules only** and never override the plan - see `docs/s
 - `error-handling-observability.md` - error taxonomy, structured logging, no-PHI, cost-aware telemetry
 - `security-phii-standards.md` - encryption, consent gating, secrets, uploads, audit
 - `ai-engineering-standards.md` - product AI pipeline safety/cost AND agent-assisted development conventions
+- `deployment-standards.md` - Cloud Run source hygiene, v1 API paths, Secret Manager access, canary jobs, traffic promotion
