@@ -92,3 +92,17 @@ repos:
         additional_dependencies: []
         pass_filenames: false
         always_run: true
+      - id: check-gcloudignore
+        name: gcloudignore at --source directories
+        entry: python apps/backend/scripts/check_gcloudignore.py
+        language: python
+        additional_dependencies: [pyyaml>=6]
+        pass_filenames: false
+        always_run: true
+      - id: check-deploy-yaml
+        name: deploy.yml Cloud Run v1 paths & secrets access
+        entry: python apps/backend/scripts/check_deploy_yaml.py
+        language: python
+        additional_dependencies: []
+        pass_filenames: false
+        always_run: true

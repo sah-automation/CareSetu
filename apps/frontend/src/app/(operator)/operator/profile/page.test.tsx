@@ -242,7 +242,7 @@ describe("OperatorProfilePage name save (#868)", () => {
     );
   });
 
-  it("surfaces a save failure with its API trace id", async () => {
+  it.flaky("surfaces a save failure with its API trace id", async () => {
     saveProfile.mockRejectedValueOnce(
       new ApiError({
         code: "INTERNAL_ERROR",

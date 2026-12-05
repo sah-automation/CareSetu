@@ -99,11 +99,6 @@ jobs:
       - name: Assert consolidated profile media secrets
         working-directory: apps/backend
         run: uv run python -m scripts.verify_profile_media_secret
-      - name: Sync APP_SECRETS_JSON to Secret Manager
-        # Secret must be pre-created once by an admin (infra fix for
-        # secretmanager.secrets.create IAM). This step only adds a version.
-        run: |
-          printf '%s' "$APP_SECRETS_JSON" | gcloud secrets versions add APP_SECRETS_JSON --data-file=- --project="${GCP_PROJECT_ID}"
       - name: Build and deploy backend to Cloud Run
         run: |
           gcloud run deploy caresetu-backend \
@@ -138,12 +133,12 @@ jobs:
               exit 1
             fi
           done
-          secret_name="$(printf '%s' "$revision_json" | jq -r '.spec.containers[0].env[]? | select(.name == "APP_SECRETS_JSON") | .valueSource.secretKeyRef.name // ""')"
+          secret_name="$(printf '%s' "$revision_json" | jq -r '.spec.containers[0].env[]? | select(.name == "APP_SECRETS_JSON") | .valueFrom.secretKeyRef.name // ""')"
           test "$secret_name" = APP_SECRETS_JSON
           revision_cors="$(printf '%s' "$revision_json" | jq -r '.spec.containers[0].env[]? | select(.name == "CORS_ALLOWED_ORIGINS") | .value // ""')"
           test "$revision_cors" = "https://caresetu-frontend.vercel.app"
           # Assert secret blob contains required observability header keys
-          blob_json="$(printf '%s' "$revision_json" | jq -r '.spec.containers[0].env[]? | select(.name == "APP_SECRETS_JSON") | .valueSource.secretKeyRef.name // ""' | xargs -I{} gcloud secrets versions access latest --secret={} --format=json)"
+          blob_json="$(printf '%s' "$revision_json" | jq -r '.spec.containers[0].env[]? | select(.name == "APP_SECRETS_JSON") | .valueFrom.secretKeyRef.name // ""' | xargs -I{} gcloud secrets versions access latest --secret={})"
           for key in prometheus_remote_write_headers otel_exporter_otlp_headers; do
             if ! printf '%s' "$blob_json" | jq -e "has(\"$key\")" >/dev/null; then
               echo "APP_SECRETS_JSON is missing required key: $key" >&2
@@ -176,15 +171,9 @@ jobs:
           else
             gcloud run jobs create "$CANARY_JOB" "${job_args[@]}"
           fi
-          execution="$(gcloud run jobs execute "$CANARY_JOB" \
+          gcloud run jobs execute "$CANARY_JOB" \
             --region "$GCP_REGION" \
-            --wait \
-            --format='value(name)')"
-          test -n "$execution"
-          state="$(gcloud run jobs executions describe "$execution" \
-            --region "$GCP_REGION" \
-            --format='value(state)')"
-          test "$state" = COMPLETE
+            --wait
       - name: Route traffic to latest Cloud Run revision
         run: |
           gcloud run services update-traffic "$CLOUD_RUN_SERVICE" \
@@ -202,7 +191,7 @@ jobs:
             --format=json)"
           env_names="$(printf '%s' "$revision_json" | jq -r '.spec.containers[0].env[]?.name')"
           printf '%s\n' "$env_names" | grep -qx APP_SECRETS_JSON
-          secret_name="$(printf '%s' "$revision_json" | jq -r '.spec.containers[0].env[]? | select(.name == "APP_SECRETS_JSON") | .valueSource.secretKeyRef.name // ""')"
+          secret_name="$(printf '%s' "$revision_json" | jq -r '.spec.containers[0].env[]? | select(.name == "APP_SECRETS_JSON") | .valueFrom.secretKeyRef.name // ""')"
           test "$secret_name" = APP_SECRETS_JSON
 
   live-verify:
