@@ -60,6 +60,39 @@ def test_secret_gate_rejects_unusable_blob(blob: str, expected: str) -> None:
         verify(blob)
 
 
+class _FakeCanaryStore:
+    async def save(self, *, data: bytes, subject_id: int, prefix: str) -> str:
+        return "doctor/0/canary"
+
+    async def read(self, *, object_key: str) -> bytes:
+        return profile_media_canary._CANARY_BYTES
+
+    async def delete(self, *, object_key: str) -> None:
+        return None
+
+    async def close(self) -> None:
+        return None
+
+
+def test_canary_builds_supabase_store_with_retry_and_timeout(monkeypatch: Any) -> None:
+    captured: dict[str, Any] = {}
+
+    def fake_build(root: str, b64_key: str, **kwargs: Any) -> _FakeCanaryStore:
+        captured["root"] = root
+        captured["b64_key"] = b64_key
+        captured.update(kwargs)
+        return _FakeCanaryStore()
+
+    monkeypatch.setattr(profile_media_canary, "build_profile_media_store", fake_build)
+    asyncio.run(
+        profile_media_canary._canary(_MEDIA_KEY, _SERVICE_ROLE_KEY, "https://example.supabase.co")
+    )
+
+    assert captured["backend"] == "supabase"
+    assert captured["retry_policy"] is not None
+    assert captured["timeout_seconds"] is not None
+
+
 def test_canary_and_binding_assertions_precede_traffic_shift() -> None:
     job = _workflow()["jobs"]["deploy-cloudrun"]
     steps = job["steps"]
@@ -91,6 +124,9 @@ def test_canary_and_binding_assertions_precede_traffic_shift() -> None:
         if step["name"] == "Assert candidate Cloud Run env and secret bindings"
     )
     assert ".status.latestCreatedRevisionName" in binding_check
+    assert ".valueFrom.secretKeyRef.name" in binding_check
+    assert ".valueSource.secretKeyRef.name" not in binding_check
+    assert "gcloud secrets versions access latest --secret={} --format=json" not in binding_check
     canary_run = next(
         step["run"]
         for step in named_steps
