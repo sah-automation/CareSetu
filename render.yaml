@@ -116,6 +116,7 @@ services:
         value: "1.0"
       - key: OTEL_SERVICE_VERSION
         sync: false
+      # OTEL_LOGS_EXPORTER: opt-in via Render Dashboard (default off per gate discipline)
       - key: METRICS_ENABLED
         value: "false"
       - key: OBSERVABILITY_ENABLED

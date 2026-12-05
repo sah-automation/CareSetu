@@ -35,8 +35,10 @@ from observability.otel import (
     ALLOWED_SPAN_ATTRIBUTES,
     AllowListSpanProcessor,
     flush_otel,
+    init_logs,
     init_otel,
     parse_otlp_headers,
+    resolve_otlp_logs_endpoint,
 )
 
 _PHONE = "+919876543210"
@@ -48,6 +50,9 @@ def otel_state(monkeypatch: pytest.MonkeyPatch) -> Any:
     monkeypatch.setattr(otel, "_configured", False)
     monkeypatch.setattr(otel, "_enabled", False)
     monkeypatch.setattr(otel, "_provider", None)
+    monkeypatch.setattr(otel, "_logs_configured", False)
+    monkeypatch.setattr(otel, "_logs_enabled", False)
+    monkeypatch.setattr(otel, "_log_provider", None)
     yield
     HTTPXClientInstrumentor().uninstrument()
 
@@ -377,5 +382,188 @@ def test_flush_otel_never_raises(otel_state: Any, monkeypatch: pytest.MonkeyPatc
 
     monkeypatch.setattr(otel, "_enabled", True)
     monkeypatch.setattr(otel, "_provider", _Boom())
+
+    flush_otel()
+
+
+# --- logs (A3c) --------------------------------------------------------------
+
+
+def test_init_logs_is_inert_when_disabled(otel_state: Any) -> None:
+    settings = SimpleNamespace(
+        otel_logs_exporter="none",
+        otel_exporter_otlp_endpoint="https://otlp.invalid/v1/logs",
+        otel_exporter_otlp_headers=(),
+        app_environment="production",
+    )
+
+    assert init_logs(settings) is False
+    assert otel._logs_enabled is False
+    assert otel._log_provider is None
+
+
+def test_init_logs_is_inert_when_endpoint_blank(otel_state: Any) -> None:
+    settings = SimpleNamespace(
+        otel_logs_exporter="otlp",
+        otel_exporter_otlp_endpoint="   ",
+        otel_exporter_otlp_headers=(),
+        app_environment="production",
+    )
+
+    assert init_logs(settings) is False
+    assert otel._logs_enabled is False
+    assert otel._log_provider is None
+
+
+def test_init_logs_wires_logger_provider_with_resource(
+    otel_state: Any, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    captured: dict[str, Any] = {}
+
+    class _FakeExporter:
+        def __init__(self, endpoint: str, headers: dict[str, str]) -> None:
+            captured["endpoint"] = endpoint
+            captured["headers"] = headers
+
+        def export(self, records: Any) -> None:
+            del records
+
+        def shutdown(self) -> None:
+            pass
+
+        def force_flush(self, timeout_millis: int = 30000) -> bool:
+            del timeout_millis
+            return True
+
+    monkeypatch.setattr(
+        "opentelemetry.exporter.otlp.proto.http._log_exporter.OTLPLogExporter", _FakeExporter
+    )
+    monkeypatch.setattr(
+        "opentelemetry._logs.set_logger_provider",
+        lambda prov: captured.setdefault("provider", prov),
+    )
+
+    settings = SimpleNamespace(
+        otel_logs_exporter="otlp",
+        otel_exporter_otlp_endpoint="https://otlp.invalid/v1/logs",
+        otel_exporter_otlp_headers=("Authorization=Basic dGVzdA==", "x-api-key=k"),
+        otel_service_version="abc1234",
+        app_environment="staging",
+    )
+
+    assert init_logs(settings, service="caresetu-api") is True
+
+    assert otel._logs_enabled is True
+    assert otel._log_provider is not None
+
+    provider = captured["provider"]
+    assert otel._log_provider is provider
+
+    resource = dict(provider.resource.attributes)
+    assert resource["service.name"] == "caresetu-api"
+    assert resource["deployment.environment"] == "staging"
+    assert resource["service.version"] == "abc1234"
+
+    assert captured["endpoint"] == "https://otlp.invalid/v1/logs"
+    assert captured["headers"] == {"Authorization": "Basic dGVzdA==", "x-api-key": "k"}
+
+    # Tear down the batch processor thread the real provider started.
+    flush_otel()
+
+
+def test_init_logs_never_raises_on_vendor_failure(
+    otel_state: Any, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    class _Boom:
+        def __init__(self, *args: Any, **kwargs: Any) -> None:
+            del args, kwargs
+            raise RuntimeError("vendor transport exploded")
+
+    monkeypatch.setattr(
+        "opentelemetry.exporter.otlp.proto.http._log_exporter.OTLPLogExporter", _Boom
+    )
+
+    settings = SimpleNamespace(
+        otel_logs_exporter="otlp",
+        otel_exporter_otlp_endpoint="https://otlp.invalid/v1/logs",
+        otel_exporter_otlp_headers=(),
+        app_environment="production",
+    )
+
+    assert init_logs(settings) is False
+    assert otel._logs_enabled is False
+    assert otel._log_provider is None
+
+
+def test_resolve_otlp_logs_endpoint_uses_explicit_over_base() -> None:
+    settings = SimpleNamespace(
+        otel_exporter_otlp_endpoint="https://base.invalid/otlp",
+        otel_exporter_otlp_logs_endpoint="https://explicit.invalid/v1/logs",
+    )
+    assert resolve_otlp_logs_endpoint(settings) == "https://explicit.invalid/v1/logs"
+
+
+def test_resolve_otlp_logs_endpoint_appends_signal_path() -> None:
+    settings = SimpleNamespace(
+        otel_exporter_otlp_endpoint="https://otlp-gateway.example/otlp",
+        otel_exporter_otlp_logs_endpoint="",
+    )
+    assert resolve_otlp_logs_endpoint(settings) == "https://otlp-gateway.example/otlp/v1/logs"
+
+
+def test_resolve_otlp_logs_endpoint_base_already_has_path() -> None:
+    settings = SimpleNamespace(
+        otel_exporter_otlp_endpoint="https://otlp-gateway.example/otlp/v1/logs",
+        otel_exporter_otlp_logs_endpoint="",
+    )
+    assert resolve_otlp_logs_endpoint(settings) == "https://otlp-gateway.example/otlp/v1/logs"
+
+
+def test_resolve_otlp_logs_endpoint_no_base_no_explicit() -> None:
+    settings = SimpleNamespace(
+        otel_exporter_otlp_endpoint="",
+        otel_exporter_otlp_logs_endpoint="",
+    )
+    assert resolve_otlp_logs_endpoint(settings) == ""
+
+
+def test_flush_otel_flushes_logs_when_enabled(
+    otel_state: Any, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    class _RecordingProvider:
+        def __init__(self) -> None:
+            self.flushed: list[int] = []
+            self.shutdown_called = False
+
+        def force_flush(self, timeout_millis: int) -> bool:
+            self.flushed.append(timeout_millis)
+            return True
+
+        def shutdown(self) -> None:
+            self.shutdown_called = True
+
+    provider = _RecordingProvider()
+    monkeypatch.setattr(otel, "_logs_enabled", True)
+    monkeypatch.setattr(otel, "_log_provider", provider)
+
+    flush_otel(timeout_millis=1234)
+
+    assert provider.flushed == [1234]
+    assert provider.shutdown_called is True
+
+
+def test_flush_otel_never_raises_on_logs_failure(
+    otel_state: Any, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    class _Boom:
+        def force_flush(self, timeout_millis: int) -> bool:
+            del timeout_millis
+            raise RuntimeError("flush exploded")
+
+        def shutdown(self) -> None:
+            pass
+
+    monkeypatch.setattr(otel, "_logs_enabled", True)
+    monkeypatch.setattr(otel, "_log_provider", _Boom())
 
     flush_otel()

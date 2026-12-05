@@ -42,9 +42,11 @@ import sys
 import uuid
 from collections.abc import Mapping
 from contextvars import ContextVar, Token
+from datetime import datetime
 from typing import IO, Any, Protocol
 
 import structlog
+from opentelemetry._logs import SeverityNumber, get_logger
 from structlog.typing import EventDict, Processor
 
 # Rendering the standard field set needs the caller's module name
@@ -242,6 +244,155 @@ def _service_processor(service: str) -> Processor:
     return add_service
 
 
+# Logger name prefixes that are allowed to be exported via OTel logs.
+# Keeps the Loki volume bounded to app code only (INFO+).
+_OTEL_LOG_ALLOWED_PREFIXES = ("app.", "worker.", "observability.", "scripts.")
+
+# Attribute keys allowed to be exported as structured OTel log attributes.
+# Only pseudonymous identifiers and safe metadata - no PHI, no real PKs.
+# (error-handling-observability.md §5: "Pseudonymous ids only (NFR-SEC-006)")
+_OTEL_LOG_ALLOWED_ATTRIBUTES = {
+    "service",
+    "module",
+    "level",
+    "logger",
+    "trace_id",
+    "span_id",
+    "timestamp",
+    "event",
+    "message",
+}
+
+
+def _severity_from_level(level: str | int) -> tuple[int, str]:
+    """Map a Python log level to OTel severity number and text."""
+    if isinstance(level, int):
+        if level >= logging.CRITICAL:
+            return 21, "FATAL"
+        if level >= logging.ERROR:
+            return 17, "ERROR"
+        if level >= logging.WARNING:
+            return 13, "WARN"
+        if level >= logging.INFO:
+            return 9, "INFO"
+        if level >= logging.DEBUG:
+            return 5, "DEBUG"
+        return 1, "TRACE"
+    lvl = str(level).lower()
+    if lvl == "critical":
+        return 21, "FATAL"
+    if lvl == "error":
+        return 17, "ERROR"
+    if lvl in ("warn", "warning"):
+        return 13, "WARN"
+    if lvl == "info":
+        return 9, "INFO"
+    if lvl == "debug":
+        return 5, "DEBUG"
+    return 1, "TRACE"
+
+
+def _iso_to_nanos(iso_ts: str) -> int | None:
+    """Convert ISO timestamp string to nanoseconds since epoch.
+
+    structlog's TimeStamper(fmt="iso") produces strings like
+    "2026-12-05T10:30:00.123456+00:00". OTel expects nanoseconds since epoch.
+    """
+    try:
+        dt = datetime.fromisoformat(iso_ts.replace("Z", "+00:00"))
+        return int(dt.timestamp() * 1_000_000_000)
+    except Exception:
+        return None
+
+
+def _build_otel_attributes(event_dict: EventDict) -> dict[str, Any]:
+    """Extract allowed attributes from event_dict for OTel log record.
+
+    Only keys in _OTEL_LOG_ALLOWED_ATTRIBUTES are exported as structured
+    attributes. All other keys go into the body as a concise message.
+    """
+    attrs = {}
+    for key in _OTEL_LOG_ALLOWED_ATTRIBUTES:
+        if key in event_dict:
+            attrs[key] = event_dict[key]
+    return attrs
+
+
+def otel_log_processor(logger: Any, method_name: str, event_dict: EventDict) -> EventDict:
+    """Emit the already-redacted event dict to the OTel logs API.
+
+    Runs after ``redact_processor`` so the exported body is PHI-safe.
+    No-ops when logs are not enabled, for ``opentelemetry.*`` loggers,
+    or for loggers outside the allowed app prefixes / below INFO level.
+    """
+    # Lazy import to avoid circular deps and keep the off-path cheap.
+    from observability import otel
+
+    if not otel._logs_enabled or otel._log_provider is None:
+        return event_dict
+
+    # Skip OTel's own loggers to avoid exporter-error feedback loops.
+    logger_name = str(event_dict.get("logger", ""))
+    if logger_name.startswith("opentelemetry."):
+        return event_dict
+
+    # Scope: app loggers at INFO+ only (bounds free-tier ingest).
+    if not any(logger_name.startswith(p) for p in _OTEL_LOG_ALLOWED_PREFIXES):
+        return event_dict
+
+    # Level gate: only INFO and above (event_dict already has 'level' from add_log_level).
+    level = event_dict.get("level", "info")
+    severity_num, severity_text = _severity_from_level(level)
+    if severity_num < 9:  # below INFO
+        return event_dict
+
+    # Build structured attributes (allow-listed keys only).
+    attributes = _build_otel_attributes(event_dict)
+
+    # Build a concise body message - prefer "event" or "message", fall back to logger name.
+    body = event_dict.get("event") or event_dict.get("message") or logger_name
+
+    # Convert ISO timestamp to nanoseconds since epoch.
+    timestamp_ns = _iso_to_nanos(str(event_dict.get("timestamp", "")))
+
+    # Emit via OTel logs API with current trace context.
+    try:
+        from opentelemetry import trace
+        from opentelemetry.trace import set_span_in_context
+        from opentelemetry.trace.span import SpanContext
+
+        # Extract trace context if available.
+        span = trace.get_current_span()
+        ctx = span.get_span_context()
+        if ctx.is_valid:
+            span_ctx = SpanContext(
+                trace_id=ctx.trace_id,
+                span_id=ctx.span_id,
+                is_remote=True,
+                trace_flags=ctx.trace_flags,
+            )
+            otel_ctx = set_span_in_context(trace.NonRecordingSpan(span_ctx))
+        else:
+            otel_ctx = None
+
+        # Emit via the provider's default logger (scope name "caresetu").
+        log_logger = get_logger("caresetu")
+        log_logger.emit(
+            timestamp=timestamp_ns,
+            severity_number=SeverityNumber(severity_num),
+            severity_text=severity_text,
+            body=body,
+            attributes=attributes,
+            context=otel_ctx,
+        )
+    except Exception as e:
+        # Log the emission failure but never break the logging pipeline.
+        # Use bare stdlib logging to avoid recursion through structlog processors.
+        logging.getLogger(__name__).warning("otel log emission failed: %s", e)
+
+    return event_dict
+
+
 def _build_processors(service: str) -> list[Processor]:
     """The shared processor chain, run for both structlog and stdlib records."""
     return [
@@ -253,6 +404,7 @@ def _build_processors(service: str) -> list[Processor]:
         _service_processor(service),
         add_trace_id,
         redact_processor,
+        otel_log_processor,
     ]
 
 

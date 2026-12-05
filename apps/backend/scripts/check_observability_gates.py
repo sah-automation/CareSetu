@@ -33,18 +33,25 @@ from fastapi.testclient import TestClient
 
 from app.config import Settings
 from app.main import app
-from observability.otel import resolve_otlp_metrics_endpoint, resolve_otlp_traces_endpoint
+from observability.otel import (
+    resolve_otlp_logs_endpoint,
+    resolve_otlp_metrics_endpoint,
+    resolve_otlp_traces_endpoint,
+)
 
 
 def _gate_posture(settings: Settings) -> dict[str, object]:
     """The resolved on/off state of each gate, for the CI log."""
     traces_endpoint = resolve_otlp_traces_endpoint(settings)
     metrics_endpoint = resolve_otlp_metrics_endpoint(settings)
+    logs_endpoint = resolve_otlp_logs_endpoint(settings)
+    logs_exporter = getattr(settings, "otel_logs_exporter", "").strip().lower()
     return {
         "log_format": settings.log_format,
         "sentry": bool(settings.sentry_dsn.strip()),
         "otel_traces": settings.otel_enabled and bool(traces_endpoint),
         "otel_metrics": settings.metrics_enabled and bool(metrics_endpoint),
+        "otel_logs": logs_exporter == "otlp" and bool(logs_endpoint),
         "langfuse": bool(settings.langfuse_public_key.strip()),
         "observability": settings.observability_enabled,
         "error_capture": settings.error_capture_enabled,
