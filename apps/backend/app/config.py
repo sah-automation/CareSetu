@@ -791,6 +791,7 @@ class Settings:
     # Optional explicit full signal endpoints (override the derived URLs above).
     otel_exporter_otlp_metrics_endpoint: str = ""
     otel_exporter_otlp_traces_endpoint: str = ""
+    otel_exporter_otlp_logs_endpoint: str = ""
     otel_traces_sampler_ratio: float = DEFAULT_OTEL_TRACES_SAMPLER_RATIO
     otel_service_version: str = ""
     otel_logs_exporter: str = ""
@@ -1943,6 +1944,7 @@ def get_settings() -> Settings:
             "OTEL_EXPORTER_OTLP_METRICS_ENDPOINT", ""
         ),
         otel_exporter_otlp_traces_endpoint=os.environ.get("OTEL_EXPORTER_OTLP_TRACES_ENDPOINT", ""),
+        otel_exporter_otlp_logs_endpoint=os.environ.get("OTEL_EXPORTER_OTLP_LOGS_ENDPOINT", ""),
         otel_traces_sampler_ratio=_env_float(
             "OTEL_TRACES_SAMPLER_RATIO", DEFAULT_OTEL_TRACES_SAMPLER_RATIO
         ),
