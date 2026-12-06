@@ -9,7 +9,7 @@
 
 import type { QueryClient } from "@tanstack/react-query";
 
-import { API_BASE_URL } from "@/lib/api-base";
+import { API_BASE_URL, tagTraceIdFromResponse } from "@/lib/api-base";
 import {
   ACCESS_TOKEN_TTL_SECONDS,
   PROACTIVE_REFRESH_RATIO,
@@ -30,6 +30,7 @@ export async function fetchMe(jwt: string): Promise<MeResponse> {
     // every other authed call in the app.
     credentials: "include",
   });
+  await tagTraceIdFromResponse(res);
   if (!res.ok) {
     throw new Error(`GET /v1/me returned ${res.status}`);
   }

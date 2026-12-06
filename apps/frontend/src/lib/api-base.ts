@@ -1,8 +1,14 @@
-// Single source for the CareSetu API origin (coding-standards §9.2): every
+// Single source for the CareSetu API origin (coding-standards section 9.2): every
 // frontend HTTP client resolves the base URL through this module instead of
 // re-deriving it per file.
-export const API_BASE_URL: string =
-  process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000";
+import {
+  readTraceIdFromResponse,
+  tagSentryTraceId,
+} from "@/lib/observability/sentry";
+
+import { API_BASE_URL } from "@/lib/api-origin";
+
+export { API_BASE_URL };
 
 const JWT_KEY = "caresetu.access_jwt";
 
@@ -11,11 +17,17 @@ export function getAccessToken(): string | null {
   return localStorage.getItem(JWT_KEY);
 }
 
+export async function tagTraceIdFromResponse(
+  response: Response,
+): Promise<void> {
+  await tagSentryTraceId(readTraceIdFromResponse(response));
+}
+
 /**
  * Fetch wrapper that injects `Authorization: Bearer <jwt>` and sends
  * credentials for cookie transport on split-origin deploys (ADR-0005).
- * Throws the same `ApiError` shape as the existing module-level wrappers
- * on network failure.
+ * It also tags Sentry with the backend trace id when present so frontend
+ * errors can be correlated to backend traces/logs (PHASE-14A #1009).
  */
 export async function authedFetch(
   input: RequestInfo | URL,
@@ -26,5 +38,11 @@ export async function authedFetch(
   if (jwt) {
     headers.set("Authorization", `Bearer ${jwt}`);
   }
-  return fetch(input, { ...init, headers, credentials: "include" });
+  const response = await fetch(input, {
+    ...init,
+    headers,
+    credentials: "include",
+  });
+  await tagTraceIdFromResponse(response);
+  return response;
 }

@@ -3,6 +3,8 @@
 // GET /v1/me session read (PHASE-2.6 T05, #196); the response shapes mirror
 // the facade result models in modules/iam/facade.py and app/main.py exactly.
 
+import { tagTraceIdFromResponse } from "@/lib/api-base";
+
 export interface RegisterResult {
   outcome: "sent" | "cooldown" | "locked" | "suspended";
   phone_e164: string;
@@ -116,6 +118,7 @@ async function post<T>(
       details: {},
     });
   }
+  await tagTraceIdFromResponse(response);
 
   if (!response.ok) {
     let envelope: ErrorEnvelope;
@@ -125,7 +128,7 @@ async function post<T>(
       throw new AuthApiError({
         code: "UNEXPECTED_ERROR",
         message: "The API answered with an unreadable response",
-        trace_id: "",
+        trace_id: response.headers.get("x-trace-id") ?? "",
         details: {},
       });
     }
