@@ -839,6 +839,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         allow_origins=allow_origins,
         allow_methods=["*"],
         allow_headers=["*"],
+        expose_headers=["x-trace-id"],
         allow_credentials=True,
         # Issue #902: a LONG preflight cache - on the split-origin demo (ADR-0007)
         # every un-cached preflight is one full cross-site round trip, so the

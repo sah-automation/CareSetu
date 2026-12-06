@@ -8,12 +8,15 @@ import {
   initSentry,
   isSentryActive,
   readSentryConfig,
+  readTraceIdFromResponse,
   redactValue,
   REDACTED_VALUE,
   resolveSentryIngestOrigin,
+  resolveTracePropagationTargets,
   resetSentryInitForTests,
   scrubEvent,
   scrubTransaction,
+  tagSentryTraceId,
   type SentryConfig,
   type SentrySdkLike,
 } from "./sentry";
@@ -219,6 +222,59 @@ describe("resolveSentryIngestOrigin", () => {
   });
 });
 
+describe("trace propagation targets", () => {
+  it("limits propagation to same-origin and configured API origin", () => {
+    const targets = resolveTracePropagationTargets(
+      "https://api.caresetu.test/v1",
+    );
+
+    expect(targets[0]).toEqual(/^\//);
+    expect(
+      (targets[1] as RegExp).test("https://api.caresetu.test/v1/auth/login"),
+    ).toBe(true);
+    expect(
+      (targets[1] as RegExp).test(
+        "https://evil.example/https://api.caresetu.test",
+      ),
+    ).toBe(false);
+    expect((targets[1] as RegExp).test("https://other.example/v1")).toBe(false);
+  });
+
+  it("keeps same-origin target when API base URL is invalid", () => {
+    expect(resolveTracePropagationTargets("not-a-url")).toEqual([/^\//]);
+  });
+});
+
+describe("trace id tagging", () => {
+  it("reads x-trace-id response header", () => {
+    const response = new Response(null, {
+      headers: { "x-trace-id": "trace-123" },
+    });
+    expect(readTraceIdFromResponse(response)).toBe("trace-123");
+  });
+
+  it("tags the active Sentry scope when a trace id exists", async () => {
+    vi.stubEnv("NEXT_PUBLIC_SENTRY_DSN", DSN);
+    const scope = { setTag: vi.fn() };
+    const sdk = { ...fakeSdk(), getCurrentScope: () => scope };
+
+    await initSentry(activeConfig(), "client", async () => sdk);
+    await tagSentryTraceId("trace-123");
+
+    expect(scope.setTag).toHaveBeenCalledWith("trace_id", "trace-123");
+  });
+
+  it("does nothing when trace id is missing or Sentry is inactive", async () => {
+    vi.stubEnv("NEXT_PUBLIC_SENTRY_DSN", "");
+    const sdk = { ...fakeSdk(), getCurrentScope: () => ({ setTag: vi.fn() }) };
+
+    await tagSentryTraceId(null);
+    await tagSentryTraceId("trace-123");
+
+    expect(sdk.getCurrentScope().setTag).not.toHaveBeenCalled();
+  });
+});
+
 describe("PHI scrubber", () => {
   it("redacts denylisted keys at any nesting depth", () => {
     const redacted = redactValue(sampleEvent()) as unknown as ScrubbedEvent;
@@ -299,6 +355,7 @@ describe("PHI scrubber", () => {
 
 describe("buildSentryOptions", () => {
   it("wires release, environment and sampling, with PII disabled and both send hooks", () => {
+    vi.stubEnv("NEXT_PUBLIC_API_BASE_URL", "https://api.caresetu.test");
     const sdk = fakeSdk();
 
     const options = buildSentryOptions(activeConfig(), "client", sdk);
@@ -313,6 +370,12 @@ describe("buildSentryOptions", () => {
     expect(options.sendDefaultPii).toBe(false);
     expect(options.beforeSend).toBe(scrubEvent);
     expect(options.beforeSendTransaction).toBe(scrubTransaction);
+    const targets = options.tracePropagationTargets ?? [];
+    expect((targets[0] as RegExp).test("/v1/me")).toBe(true);
+    expect((targets[1] as RegExp).test("https://api.caresetu.test/v1/me")).toBe(
+      true,
+    );
+    expect((targets[1] as RegExp).test("https://evil.example")).toBe(false);
   });
 
   it("adds browser tracing (web vitals/INP) and masked replay on the client", () => {

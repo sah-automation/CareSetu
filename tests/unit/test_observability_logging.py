@@ -255,7 +255,9 @@ def test_configure_logging_is_first_call_wins(isolated_logging: Any) -> None:
     assert payload["service"] == SERVICE_API
 
 
-def test_trace_middleware_binds_request_trace_id(isolated_logging: Any) -> None:
+def test_trace_middleware_binds_request_trace_id_and_sets_response_header(
+    isolated_logging: Any,
+) -> None:
     seen: dict[str, str | None] = {}
 
     async def endpoint(request: Any) -> PlainTextResponse:
@@ -265,10 +267,36 @@ def test_trace_middleware_binds_request_trace_id(isolated_logging: Any) -> None:
     inner = Starlette(routes=[Route("/", endpoint)])
     client = TestClient(TraceMiddleware(inner))
 
-    client.get("/", headers={"X-Request-Id": "client-trace"})
+    response = client.get("/", headers={"X-Request-Id": "client-trace"})
     assert seen["trace_id"] == "client-trace"
+    assert response.headers["x-trace-id"] == "client-trace"
 
     seen.pop("trace_id")
-    client.get("/")
+    generated = client.get("/")
     assert seen["trace_id"]
     assert seen["trace_id"] != "client-trace"
+    assert generated.headers["x-trace-id"] == seen["trace_id"]
+
+
+def test_trace_middleware_prefers_traceparent_then_x_trace_id(isolated_logging: Any) -> None:
+    seen: dict[str, str | None] = {}
+
+    async def endpoint(request: Any) -> PlainTextResponse:
+        seen["trace_id"] = get_trace_id()
+        return PlainTextResponse("ok")
+
+    inner = Starlette(routes=[Route("/", endpoint)])
+    client = TestClient(TraceMiddleware(inner))
+
+    traceparent = "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01"
+    response = client.get(
+        "/",
+        headers={
+            "traceparent": traceparent,
+            "X-Trace-Id": "other-trace-id",
+            "X-Request-Id": "legacy-id",
+        },
+    )
+
+    assert seen["trace_id"] == "4bf92f3577b34da6a3ce929d0e0e4736"
+    assert response.headers["x-trace-id"] == "4bf92f3577b34da6a3ce929d0e0e4736"

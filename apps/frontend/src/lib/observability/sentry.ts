@@ -1,4 +1,4 @@
-// Frontend Sentry RUM seam (issue #1008).
+﻿// Frontend Sentry RUM seam (issue #1008).
 //
 // The one boundary that decides whether browser monitoring is on, how much it
 // samples, how session replay is masked, and how an event is scrubbed before it
@@ -9,6 +9,8 @@
 // Every event and transaction is walked with the shared PHI/secret denylist and
 // has its raw request body/query string replaced before export (NFR-SEC-006,
 // error-handling-observability). The scrubber never throws.
+
+import { API_BASE_URL } from "@/lib/api-origin";
 
 export const REDACTED_VALUE = "[redacted]";
 
@@ -194,6 +196,28 @@ function resolveRelease(): string {
   return commit || "unknown";
 }
 
+export const TRACE_ID_HEADER = "x-trace-id";
+
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+// First-party only: propagate trace headers to same-origin calls and the
+// configured CareSetu API origin. Third-party endpoints never receive them.
+export function resolveTracePropagationTargets(
+  apiBaseUrl: string = API_BASE_URL,
+): Array<string | RegExp> {
+  const targets: Array<string | RegExp> = [/^\//];
+  const trimmed = apiBaseUrl.trim();
+  if (!trimmed) return targets;
+  try {
+    targets.push(new RegExp(`^${escapeRegExp(new URL(trimmed).origin)}`));
+  } catch {
+    return targets;
+  }
+  return targets;
+}
+
 // Conservative free-tier defaults: sample a fraction of traces/errors, keep
 // full-session replay off, and capture replay only around errors.
 export function readSentryConfig(): SentryConfig {
@@ -258,6 +282,7 @@ export interface SentryInitOptions {
   environment: string;
   release: string;
   tracesSampleRate: number;
+  tracePropagationTargets?: Array<string | RegExp>;
   replaysSessionSampleRate: number;
   replaysOnErrorSampleRate: number;
   sendDefaultPii: boolean;
@@ -280,6 +305,7 @@ export function buildSentryOptions(
     environment: config.environment,
     release: config.release,
     tracesSampleRate: config.tracesSampleRate,
+    tracePropagationTargets: resolveTracePropagationTargets(),
     replaysSessionSampleRate: config.replaySessionSampleRate,
     replaysOnErrorSampleRate: config.replayErrorSampleRate,
     // Never let the SDK attach IPs, cookies or request bodies itself.
@@ -308,10 +334,12 @@ export function buildSentryOptions(
 
 let initialized = false;
 let initPromise: Promise<boolean> | null = null;
+let sentrySdk: SentrySdkLike | null = null;
 
 export function resetSentryInitForTests(): void {
   initialized = false;
   initPromise = null;
+  sentrySdk = null;
 }
 
 type SentryLoader = () => Promise<SentrySdkLike>;
@@ -333,6 +361,7 @@ export async function initSentry(
     try {
       const sdk = await loadSdk();
       sdk.init(buildSentryOptions(config, runtime, sdk));
+      sentrySdk = sdk;
       initialized = true;
       return true;
     } catch {
@@ -390,4 +419,31 @@ export async function captureServerRequestError(
     (sdk) => sdk.captureRequestError?.(error, request, errorContext),
     loadSdk,
   );
+}
+
+export async function tagSentryTraceId(traceId: string | null): Promise<void> {
+  const normalized = traceId?.trim();
+  if (!normalized) return;
+  const sdk = sentrySdk;
+  if (!sdk || !isSentryActive(readSentryConfig())) return;
+  try {
+    const scoped = sdk as SentrySdkLike & {
+      getCurrentScope?: () => {
+        setTag?: (key: string, value: string) => unknown;
+      };
+      setTag?: (key: string, value: string) => unknown;
+    };
+    if (typeof scoped.getCurrentScope === "function") {
+      scoped.getCurrentScope()?.setTag?.("trace_id", normalized);
+      return;
+    }
+    scoped.setTag?.("trace_id", normalized);
+  } catch {
+    // Observability never breaks the app.
+  }
+}
+
+export function readTraceIdFromResponse(response: Response): string | null {
+  const value = response.headers.get(TRACE_ID_HEADER)?.trim();
+  return value ? value : null;
 }
