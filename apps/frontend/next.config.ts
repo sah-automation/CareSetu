@@ -1,5 +1,11 @@
 import type { NextConfig } from "next";
 
+import {
+  isSentryActive,
+  readSentryConfig,
+  resolveSentryIngestOrigin,
+} from "./src/lib/observability/sentry";
+
 // Fail the Vercel production build loudly if the backend base URL is missing,
 // instead of shipping a site that silently falls back to http://localhost:8000
 // (deployment plan section 7.1, POST-DEPLOY-OPTS). VERCEL is set by Vercel
@@ -22,13 +28,26 @@ const apiOrigin =
   process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000";
 const cspReportUri = process.env.NEXT_PUBLIC_CSP_REPORT_URI;
 
+// Frontend RUM (issue #1008): allow the Sentry ingest origin in connect-src
+// only when reporting is actually configured, keeping the policy narrow.
+const sentryConfig = readSentryConfig();
+const sentryIngestOrigin = isSentryActive(sentryConfig)
+  ? resolveSentryIngestOrigin(sentryConfig.dsn)
+  : null;
+const connectSources = [
+  "'self'",
+  apiOrigin,
+  ...(sentryIngestOrigin ? [sentryIngestOrigin] : []),
+].join(" ");
+
 const cspDirectives = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline' 'unsafe-eval' ${apiOrigin}`,
   `style-src 'self' 'unsafe-inline' ${apiOrigin}`,
   "img-src 'self' data: blob:",
   "font-src 'self'",
-  `connect-src 'self' ${apiOrigin}`,
+  `connect-src ${connectSources}`,
+  ...(sentryIngestOrigin ? ["worker-src 'self' blob:"] : []),
   "frame-ancestors 'none'",
   "object-src 'none'",
   "base-uri 'self'",
