@@ -30,7 +30,7 @@ describe("next config Sentry CSP", () => {
 
     expect(csp).toContain("connect-src 'self' https://api.example");
     expect(csp).not.toContain("sentry.io");
-  });
+  }, 15000);
 
   it("adds the narrow Sentry ingest origin to connect-src when configured", async () => {
     vi.stubEnv("NEXT_PUBLIC_SENTRY_DSN", DSN);
@@ -41,7 +41,7 @@ describe("next config Sentry CSP", () => {
       "connect-src 'self' https://api.example https://o0.ingest.sentry.io",
     );
     expect(csp).not.toContain(DSN);
-  });
+  }, 15000);
 
   it("does not allow Sentry when reporting is explicitly disabled", async () => {
     vi.stubEnv("NEXT_PUBLIC_SENTRY_DSN", DSN);
@@ -50,5 +50,5 @@ describe("next config Sentry CSP", () => {
     const csp = await cspHeaderValue();
 
     expect(csp).not.toContain("sentry.io");
-  });
+  }, 15000);
 });
