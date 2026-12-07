@@ -1,10 +1,16 @@
 import type { NextConfig } from "next";
 
+import { withSentryConfig } from "@sentry/nextjs/config";
+
 import {
   isSentryActive,
   readSentryConfig,
   resolveSentryIngestOrigin,
 } from "./src/lib/observability/sentry";
+import {
+  buildSentryWrapperOptions,
+  readSentryBuildConfig,
+} from "./src/lib/observability/sentry-build";
 
 // Fail the Vercel production build loudly if the backend base URL is missing,
 // instead of shipping a site that silently falls back to http://localhost:8000
@@ -86,4 +92,13 @@ const nextConfig: NextConfig = {
   ],
 };
 
-export default nextConfig;
+// Source maps + release (issue #1010): only wrap the config when the Sentry
+// auth token, org and project are all configured. Without them the export is
+// the exact same object as before, so local builds, forks and tests never load
+// the uploader or attempt a network call.
+const sentryBuildConfig = readSentryBuildConfig();
+const exportedConfig = sentryBuildConfig.uploadEnabled
+  ? withSentryConfig(nextConfig, buildSentryWrapperOptions(sentryBuildConfig))
+  : nextConfig;
+
+export default exportedConfig;
