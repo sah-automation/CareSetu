@@ -276,6 +276,11 @@ describe("trace id tagging", () => {
     expect(readTraceIdFromResponse(response)).toBe("trace-123");
   });
 
+  it("reads no trace id from a response that carries no headers", () => {
+    const response = { ok: true } as unknown as Response;
+    expect(readTraceIdFromResponse(response)).toBeNull();
+  });
+
   it("tags the active Sentry scope when a trace id exists", async () => {
     vi.stubEnv("NEXT_PUBLIC_SENTRY_DSN", DSN);
     const scope = { setTag: vi.fn() };

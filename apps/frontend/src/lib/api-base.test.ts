@@ -41,4 +41,18 @@ describe("authedFetch trace correlation", () => {
 
     expect(sentry.tagSentryTraceId).toHaveBeenCalledWith(null);
   });
+
+  it("still returns the response when the trace id read throws", async () => {
+    const response = new Response(null);
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(response));
+    sentry.readTraceIdFromResponse.mockImplementation(() => {
+      throw new TypeError("no headers on the response");
+    });
+
+    const { authedFetch } = await import("./api-base");
+
+    await expect(authedFetch("https://api.example.test/v1/me")).resolves.toBe(
+      response,
+    );
+  });
 });

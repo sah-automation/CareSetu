@@ -521,6 +521,7 @@ export async function tagSentryTraceId(traceId: string | null): Promise<void> {
 }
 
 export function readTraceIdFromResponse(response: Response): string | null {
-  const value = response.headers.get(TRACE_ID_HEADER)?.trim();
+  const headers = response.headers as Headers | undefined;
+  const value = headers?.get(TRACE_ID_HEADER)?.trim();
   return value ? value : null;
 }

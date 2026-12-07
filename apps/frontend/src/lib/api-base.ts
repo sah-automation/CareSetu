@@ -20,7 +20,11 @@ export function getAccessToken(): string | null {
 export async function tagTraceIdFromResponse(
   response: Response,
 ): Promise<void> {
-  await tagSentryTraceId(readTraceIdFromResponse(response));
+  try {
+    await tagSentryTraceId(readTraceIdFromResponse(response));
+  } catch {
+    // Observability never breaks the app.
+  }
 }
 
 /**
