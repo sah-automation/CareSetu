@@ -3,17 +3,21 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   buildSentryOptions,
   captureFrontendException,
+  captureFrontendFeedback,
   captureRouterTransition,
   captureServerRequestError,
   initSentry,
   isSentryActive,
+  isSentryFeedbackEnabled,
   readSentryConfig,
   readTraceIdFromResponse,
   redactValue,
   REDACTED_VALUE,
+  resolveCurrentRoute,
   resolveSentryIngestOrigin,
   resolveTracePropagationTargets,
   resetSentryInitForTests,
+  sanitizeFeedback,
   scrubEvent,
   scrubTransaction,
   tagSentryTraceId,
@@ -31,6 +35,7 @@ function activeConfig(overrides: Partial<SentryConfig> = {}): SentryConfig {
   return {
     dsn: DSN,
     enabled: true,
+    feedbackEnabled: false,
     environment: "test",
     release: "abc1234",
     tracesSampleRate: 0.1,
@@ -45,6 +50,7 @@ function fakeSdk(): SentrySdkLike & {
   browserTracingIntegration: ReturnType<typeof vi.fn>;
   replayIntegration: ReturnType<typeof vi.fn>;
   captureException: ReturnType<typeof vi.fn>;
+  captureFeedback: ReturnType<typeof vi.fn>;
   captureRouterTransitionStart: ReturnType<typeof vi.fn>;
   captureRequestError: ReturnType<typeof vi.fn>;
 } {
@@ -56,6 +62,7 @@ function fakeSdk(): SentrySdkLike & {
       options,
     })),
     captureException: vi.fn(),
+    captureFeedback: vi.fn(),
     captureRouterTransitionStart: vi.fn(),
     captureRequestError: vi.fn(),
   };
@@ -158,6 +165,22 @@ describe("readSentryConfig", () => {
     vi.stubEnv("NEXT_PUBLIC_SENTRY_ENABLED", "false");
 
     expect(isSentryActive(readSentryConfig())).toBe(false);
+  });
+
+  it("keeps user feedback off unless explicitly enabled with a DSN", () => {
+    vi.stubEnv("NEXT_PUBLIC_SENTRY_DSN", DSN);
+    vi.stubEnv("NEXT_PUBLIC_SENTRY_FEEDBACK_ENABLED", undefined);
+
+    expect(readSentryConfig().feedbackEnabled).toBe(false);
+    expect(isSentryFeedbackEnabled(readSentryConfig())).toBe(false);
+
+    vi.stubEnv("NEXT_PUBLIC_SENTRY_FEEDBACK_ENABLED", "true");
+    const enabled = readSentryConfig();
+    expect(enabled.feedbackEnabled).toBe(true);
+    expect(isSentryFeedbackEnabled(enabled)).toBe(true);
+
+    vi.stubEnv("NEXT_PUBLIC_SENTRY_DSN", "");
+    expect(isSentryFeedbackEnabled(readSentryConfig())).toBe(false);
   });
 
   it("uses conservative sampling defaults", () => {
@@ -456,6 +479,81 @@ describe("initSentry", () => {
   });
 });
 
+describe("user feedback", () => {
+  it("scrubs free-text PHI patterns and forwards only a safe payload", () => {
+    // Extra fields a caller might pass (name/email) are structurally ignored.
+    const feedback = {
+      message:
+        "Called +91 98765 43210 or 9876543210, email asha@example.com about 123456",
+      route: "/patient?phone=9876543210",
+      name: PATIENT_NAME,
+      email: "asha@example.com",
+    };
+    const sanitized = sanitizeFeedback(feedback);
+
+    const serialized = JSON.stringify(sanitized);
+    expect(serialized).not.toContain("98765");
+    expect(serialized).not.toContain("9876543210");
+    expect(serialized).not.toContain("asha@example.com");
+    expect(serialized).not.toContain("123456");
+    expect(serialized).not.toContain(PATIENT_NAME);
+    expect(sanitized.message).toContain(REDACTED_VALUE);
+    expect(sanitized.tags).toEqual({ route: "/patient" });
+  });
+
+  it("no-ops when feedback is disabled and never loads the SDK", async () => {
+    vi.stubEnv("NEXT_PUBLIC_SENTRY_DSN", DSN);
+    vi.stubEnv("NEXT_PUBLIC_SENTRY_FEEDBACK_ENABLED", "false");
+    const loadSdk = vi.fn();
+
+    await expect(
+      captureFrontendFeedback({ message: "help" }, loadSdk),
+    ).resolves.toBe(false);
+    expect(loadSdk).not.toHaveBeenCalled();
+  });
+
+  it("forwards scrubbed feedback to the SDK when enabled", async () => {
+    vi.stubEnv("NEXT_PUBLIC_SENTRY_DSN", DSN);
+    vi.stubEnv("NEXT_PUBLIC_SENTRY_FEEDBACK_ENABLED", "true");
+    const sdk = fakeSdk();
+    const loadSdk = vi.fn(async () => sdk);
+
+    const saved = await captureFrontendFeedback(
+      { message: "phone 9876543210", route: "/patient?phone=9876543210" },
+      loadSdk,
+    );
+
+    expect(saved).toBe(true);
+    expect(sdk.captureFeedback).toHaveBeenCalledTimes(1);
+    const payload = sdk.captureFeedback.mock.calls[0][0];
+    expect(JSON.stringify(payload)).not.toContain("9876543210");
+    expect(payload.tags).toEqual({ route: "/patient" });
+  });
+
+  it("returns false when the SDK lacks feedback support or throws", async () => {
+    vi.stubEnv("NEXT_PUBLIC_SENTRY_DSN", DSN);
+    vi.stubEnv("NEXT_PUBLIC_SENTRY_FEEDBACK_ENABLED", "true");
+
+    await expect(
+      captureFrontendFeedback({ message: "help" }, async () => ({
+        init: vi.fn(),
+      })),
+    ).resolves.toBe(false);
+
+    await expect(
+      captureFrontendFeedback({ message: "help" }, async () => {
+        throw new Error("vendor down");
+      }),
+    ).resolves.toBe(false);
+  });
+});
+
+describe("resolveCurrentRoute", () => {
+  it("returns the pathname without query or hash", () => {
+    expect(resolveCurrentRoute()).toBe("/");
+  });
+});
+
 describe("capture helpers", () => {
   it("no-op when Sentry is unconfigured", async () => {
     vi.stubEnv("NEXT_PUBLIC_SENTRY_DSN", undefined);
@@ -484,7 +582,7 @@ describe("capture helpers", () => {
     );
 
     expect(sdk.captureException).toHaveBeenCalledWith(error, {
-      extra: { route: "/patient" },
+      tags: { route: "/patient" },
     });
     expect(sdk.captureRouterTransitionStart).toHaveBeenCalledWith(
       "/patient",

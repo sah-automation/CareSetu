@@ -10,7 +10,8 @@
 // has its raw request body/query string replaced before export (NFR-SEC-006,
 // error-handling-observability). The scrubber never throws.
 
-import { API_BASE_URL } from "@/lib/api-origin";
+import { resolveApiBaseUrl } from "../api-origin";
+import { parseBoolean } from "./env";
 
 export const REDACTED_VALUE = "[redacted]";
 
@@ -73,6 +74,7 @@ export type SentryRuntime = "client" | "server" | "edge";
 export interface SentryConfig {
   dsn: string;
   enabled: boolean;
+  feedbackEnabled: boolean;
   environment: string;
   release: string;
   tracesSampleRate: number;
@@ -165,12 +167,36 @@ export function scrubTransaction(event: JsonRecord | null): JsonRecord | null {
   return safeScrub(event);
 }
 
-function parseBoolean(raw: string | undefined, fallback: boolean): boolean {
-  if (raw === undefined || raw.trim() === "") return fallback;
-  const value = raw.trim().toLowerCase();
-  if (["1", "true", "yes", "on"].includes(value)) return true;
-  if (["0", "false", "no", "off"].includes(value)) return false;
-  return fallback;
+// User feedback is free text, so the key denylist alone cannot protect it.
+// Feedback gets the same keyed scrub plus pattern-based removal of emails,
+// phone/OTP-like digit runs and raw URL query strings before it can leave the
+// browser. Only a scrubbed message and the (query-free) route are forwarded.
+//
+// Residual risk: free text cannot be reliably stripped of names or clinical
+// prose, so the UI prompts users not to include them and feedback is opt-in.
+export interface FrontendFeedback {
+  message: string;
+  route?: string;
+}
+
+const FEEDBACK_MAX_LENGTH = 1000;
+
+function scrubFeedbackText(text: string): string {
+  return text
+    .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, REDACTED_VALUE)
+    .replace(/\+?\d[\d\s().-]{7,}\d/g, REDACTED_VALUE)
+    .replace(/\d{6,}/g, REDACTED_VALUE);
+}
+
+export function sanitizeFeedback(feedback: FrontendFeedback): JsonRecord {
+  const message = scrubFeedbackText(String(feedback.message ?? ""))
+    .slice(0, FEEDBACK_MAX_LENGTH)
+    .trim();
+  const payload: JsonRecord = { message };
+  const route = (feedback.route ?? "").trim();
+  if (route) payload.tags = { route: stripQuery(route) };
+  const scrubbed = redactValue(payload);
+  return isRecord(scrubbed) ? scrubbed : { message: REDACTED_VALUE };
 }
 
 function parseRate(raw: string | undefined, fallback: number): number {
@@ -203,9 +229,11 @@ function escapeRegExp(value: string): string {
 }
 
 // First-party only: propagate trace headers to same-origin calls and the
-// configured CareSetu API origin. Third-party endpoints never receive them.
+// configured CareSetu API origin. Third-party endpoints never receive them. The
+// default reads the shared API origin at call time (api-origin.ts is the single
+// source of truth) so tests and late env changes both see the current value.
 export function resolveTracePropagationTargets(
-  apiBaseUrl: string = API_BASE_URL,
+  apiBaseUrl: string = resolveApiBaseUrl(),
 ): Array<string | RegExp> {
   const targets: Array<string | RegExp> = [/^\//];
   const trimmed = apiBaseUrl.trim();
@@ -226,9 +254,13 @@ export function readSentryConfig(): SentryConfig {
     process.env.NEXT_PUBLIC_SENTRY_ENABLED,
     true,
   );
+  const active = enabledFlag && dsn.length > 0;
   return {
     dsn,
-    enabled: enabledFlag && dsn.length > 0,
+    enabled: active,
+    feedbackEnabled:
+      active &&
+      parseBoolean(process.env.NEXT_PUBLIC_SENTRY_FEEDBACK_ENABLED, false),
     environment: resolveEnvironment(),
     release: resolveRelease(),
     tracesSampleRate: parseRate(
@@ -250,6 +282,21 @@ export function isSentryActive(config: SentryConfig): boolean {
   return config.enabled && config.dsn.trim().length > 0;
 }
 
+// User feedback is opt-in: it needs active reporting AND the explicit feedback
+// flag, so a deployment can capture errors without ever asking for free text.
+export function isSentryFeedbackEnabled(
+  config: SentryConfig = readSentryConfig(),
+): boolean {
+  return isSentryActive(config) && config.feedbackEnabled;
+}
+
+// Current pathname without query/hash, safe to attach to errors and feedback.
+export function resolveCurrentRoute(): string | undefined {
+  if (typeof window === "undefined") return undefined;
+  const path = window.location?.pathname;
+  return path ? stripQuery(path) : undefined;
+}
+
 // The narrow CSP origin for a DSN: the ingest host, without the public key or
 // project path. Null when the DSN is absent or unparseable, so next.config can
 // add it to connect-src only when reporting is actually on.
@@ -268,6 +315,7 @@ export interface SentrySdkLike {
   browserTracingIntegration?: (options?: JsonRecord) => unknown;
   replayIntegration?: (options?: JsonRecord) => unknown;
   captureException?: (...args: unknown[]) => unknown;
+  captureFeedback?: (feedback: JsonRecord) => unknown;
   captureRouterTransitionStart?: (href: string, navigationType: string) => void;
   captureRequestError?: (
     error: unknown,
@@ -387,15 +435,44 @@ async function withActiveSdk(
   }
 }
 
+export interface FrontendErrorContext {
+  // Query-free route, exported as a Sentry tag so events group by route.
+  route?: string;
+  extra?: Record<string, unknown>;
+}
+
 export async function captureFrontendException(
   error: unknown,
-  extra?: Record<string, unknown>,
+  context?: FrontendErrorContext,
   loadSdk: SentryLoader = loadDefaultSdk,
 ): Promise<void> {
-  await withActiveSdk(
-    (sdk) => sdk.captureException?.(error, extra ? { extra } : undefined),
-    loadSdk,
-  );
+  await withActiveSdk((sdk) => {
+    const captureContext: JsonRecord = {};
+    const route = (context?.route ?? "").trim();
+    if (route) captureContext.tags = { route: stripQuery(route) };
+    if (context?.extra) captureContext.extra = context.extra;
+    const hasContext = Object.keys(captureContext).length > 0;
+    sdk.captureException?.(error, hasContext ? captureContext : undefined);
+  }, loadSdk);
+}
+
+// Sends user feedback through the same seam: no-op unless feedback is enabled,
+// and the payload is scrubbed before the SDK sees it. Returns whether the
+// feedback was handed to the SDK so the UI can show a confirmation.
+export async function captureFrontendFeedback(
+  feedback: FrontendFeedback,
+  loadSdk: SentryLoader = loadDefaultSdk,
+): Promise<boolean> {
+  if (!isSentryFeedbackEnabled()) return false;
+  try {
+    const sdk = await loadSdk();
+    if (typeof sdk.captureFeedback !== "function") return false;
+    sdk.captureFeedback(sanitizeFeedback(feedback));
+    return true;
+  } catch {
+    // Observability never breaks the app.
+    return false;
+  }
 }
 
 export async function captureRouterTransition(

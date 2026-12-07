@@ -225,7 +225,28 @@ Free-tier constraints (accepted):
 | `NEXT_PUBLIC_API_BASE_URL` | `https://<render-service>.onrender.com` |
 | `NEXT_PUBLIC_DEMO_MODE`    | `true`                                  |
 
-3. Vercel auto-deploys on push to `main`; no extra config needed.
+3. Optional frontend Sentry RUM (issues #1008/#1010), all build-time inlined and inert when the DSN is empty:
+
+| Var                                             | Value                                                          |
+| :---------------------------------------------- | :------------------------------------------------------------- |
+| `NEXT_PUBLIC_SENTRY_DSN`                        | Sentry DSN; empty = RUM off (`sync: false`, public client key) |
+| `NEXT_PUBLIC_SENTRY_FEEDBACK_ENABLED`           | `true` to show the error-screen feedback form; default `false` |
+| `NEXT_PUBLIC_SENTRY_ENVIRONMENT`                | e.g. `production`; defaults to `NEXT_PUBLIC_VERCEL_ENV`        |
+| `NEXT_PUBLIC_SENTRY_TRACES_SAMPLE_RATE`         | `0.1` (clamped 0..1)                                           |
+| `NEXT_PUBLIC_SENTRY_REPLAY_SESSION_SAMPLE_RATE` | `0` (off)                                                      |
+| `NEXT_PUBLIC_SENTRY_REPLAY_ERROR_SAMPLE_RATE`   | `0.1`                                                          |
+
+4. Optional source-map upload + release tagging (issue #1010). The build wraps `next.config.ts` in `withSentryConfig` only when ALL THREE secrets below are present; set them on the Vercel project (and in any CI job that builds the frontend for release). Without them the build is unchanged and never attempts an upload. The release name resolves to the commit SHA (`SENTRY_RELEASE` → `NEXT_PUBLIC_SENTRY_RELEASE` → `NEXT_PUBLIC_VERCEL_GIT_COMMIT_SHA` → `VERCEL_GIT_COMMIT_SHA` → `GITHUB_SHA`). Only the `NEXT_PUBLIC_*` values are visible to the browser, so on non-Vercel CI set `NEXT_PUBLIC_SENTRY_RELEASE` (or `NEXT_PUBLIC_VERCEL_GIT_COMMIT_SHA`) to make runtime events share the uploaded maps' tag; otherwise runtime events fall back to `unknown`. Set `SENTRY_SOURCEMAPS_UPLOAD=false` to force the uploader off.
+
+| Secret (server-side, never `NEXT_PUBLIC_`) | Value                                       |
+| :----------------------------------------- | :------------------------------------------ |
+| `SENTRY_AUTH_TOKEN`                        | Org auth token with source-map upload scope |
+| `SENTRY_ORG`                               | Sentry org slug                             |
+| `SENTRY_PROJECT`                           | Sentry frontend project slug                |
+
+A source-map upload failure is logged and does not fail the deploy.
+
+5. Vercel auto-deploys on push to `main`; no extra config needed.
 
 ---
 
