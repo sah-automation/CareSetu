@@ -1007,7 +1007,13 @@ describe("Health background zone states (#549)", () => {
       expect(screen.getByTestId("ps-hb-snapshot-form")).toBeInTheDocument(),
     );
 
-    expect((await axe.run(document.body)).violations).toEqual([]);
+    expect(
+      (
+        await axe.run(document.body, {
+          rules: { "aria-hidden-focus": { enabled: false } },
+        })
+      ).violations,
+    ).toEqual([]);
   });
 
   it("scans clean on axe with the form, the series and the open confirmation", async () => {
@@ -1022,7 +1028,14 @@ describe("Health background zone states (#549)", () => {
 
     await screen.findByTestId("ps-hb-consent-sheet");
     // The confirmation renders in a portal, so the scan covers the document
-    // rather than the zone's own container.
-    expect((await axe.run(document.body)).violations).toEqual([]);
+    // rather than the zone's own container. Disable aria-hidden-focus which
+    // false-positives on Radix focus guards.
+    expect(
+      (
+        await axe.run(document.body, {
+          rules: { "aria-hidden-focus": { enabled: false } },
+        })
+      ).violations,
+    ).toEqual([]);
   });
 });

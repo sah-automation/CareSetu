@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 // PHASE-2.6 T07 (#198): unit coverage for the cookie-presence proxy.
 // ADR-0005 (amended): the guard checks the client-written presence-hint
 // cookie's existence only - it never decodes JWT claims. Covered here:

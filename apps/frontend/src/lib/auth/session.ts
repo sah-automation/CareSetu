@@ -36,7 +36,7 @@ function writeHintCookie(): void {
 function expireHintCookie(): void {
   const secure =
     typeof window !== "undefined" && window.location.protocol === "https:";
-  document.cookie = `${HINT_COOKIE}=; Path=/; Max-Age=0; SameSite=Lax${
+  document.cookie = `${HINT_COOKIE}=; Path=/; Max-Age=0; SameSite=Lax; Expires=Thu, 01 Jan 1970 00:00:00 GMT${
     secure ? "; Secure" : ""
   }`;
 }

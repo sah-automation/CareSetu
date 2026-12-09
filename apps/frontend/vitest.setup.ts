@@ -2,7 +2,7 @@ import "@testing-library/jest-dom/vitest";
 import { vi, beforeAll, afterEach, afterAll } from "vitest";
 import { server } from "./src/mocks/node";
 
-beforeAll(() => server.listen({ onUnhandledRequest: "bypass" }));
+beforeAll(() => server.listen({ onUnhandledFrame: "bypass" }));
 afterEach(() => server.resetHandlers());
 afterAll(() => server.close());
 
