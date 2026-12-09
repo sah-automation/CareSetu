@@ -393,6 +393,13 @@ describe("FeaturedDoctors carousel (#962)", () => {
     fireEvent.scroll(track);
     mockFirstCardWidth(track, 330);
 
+    // happy-dom implements scrollBy but as a no-op; override it to undefined
+    // to exercise the fallback path that directly mutates scrollLeft.
+    Object.defineProperty(track, "scrollBy", {
+      configurable: true,
+      value: undefined,
+    });
+
     // jsdom has no Element#scrollBy, so the component must move scrollLeft.
     const next = screen.getByRole("button", { name: "Scroll cards right" });
     await waitFor(() => expect(next).not.toBeDisabled());

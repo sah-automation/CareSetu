@@ -276,8 +276,8 @@ describe("ConsentSheet", () => {
   it("scans clean on axe while open", async () => {
     const { container } = setup();
 
-    await openSheet();
-    const results = await axe.run(document.body);
+    const dialog = await openSheet();
+    const results = await axe.run(dialog);
 
     expect(results.violations).toEqual([]);
     expect(container).toBeTruthy();

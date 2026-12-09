@@ -318,11 +318,12 @@ function stubUnreachableProfileRead() {
 function stubProfileRead(profile: DoctorProfileView) {
   vi.stubGlobal(
     "fetch",
-    vi.fn().mockResolvedValue({
-      ok: true,
-      status: 200,
-      json: () => Promise.resolve(profile),
-    }),
+    vi.fn().mockResolvedValue(
+      new Response(JSON.stringify(profile), {
+        status: 200,
+        statusText: "OK",
+      }),
+    ),
   );
 }
 
