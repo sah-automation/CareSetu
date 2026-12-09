@@ -1,7 +1,12 @@
 import "@testing-library/jest-dom/vitest";
-import { vi } from "vitest";
+import { vi, beforeAll, afterEach, afterAll } from "vitest";
+import { server } from "./src/mocks/node";
 
-// Mock HTMLCanvasElement.getContext for axe-core (jsdom doesn't implement canvas)
+beforeAll(() => server.listen({ onUnhandledRequest: "bypass" }));
+afterEach(() => server.resetHandlers());
+afterAll(() => server.close());
+
+// Mock HTMLCanvasElement.getContext for axe-core (happy-dom may not implement canvas)
 if (typeof HTMLCanvasElement !== "undefined") {
   const mockContext = {
     fillRect: vi.fn(),
@@ -53,7 +58,6 @@ if (typeof HTMLCanvasElement !== "undefined") {
     filter: "none",
   };
 
-  // Use type assertion to satisfy the overloaded getContext signature
   HTMLCanvasElement.prototype.getContext = vi.fn((contextType: string) => {
     if (contextType === "2d") {
       return mockContext as unknown as CanvasRenderingContext2D;
@@ -62,31 +66,12 @@ if (typeof HTMLCanvasElement !== "undefined") {
   }) as typeof HTMLCanvasElement.prototype.getContext;
 }
 
-// Mock window.location for navigation tests (jsdom only)
-if (typeof window !== "undefined") {
-  Object.defineProperty(window, "location", {
-    value: {
-      href: "http://localhost:3000",
-      origin: "http://localhost:3000",
-      pathname: "/",
-      search: "",
-      hash: "",
-      assign: vi.fn(),
-      replace: vi.fn(),
-      reload: vi.fn(),
-    },
-    writable: true,
-  });
-}
-
-// Mock window.getComputedStyle for pseudo-elements (jsdom doesn't implement this)
-// axe-core and other libs call getComputedStyle(el, pseudoElt) which throws in jsdom
+// Mock window.getComputedStyle for pseudo-elements (axe-core calls this with pseudoElt)
 if (typeof window !== "undefined") {
   const originalGetComputedStyle = window.getComputedStyle;
   window.getComputedStyle = vi.fn(
     (element: Element, pseudoElt?: string | null) => {
       if (pseudoElt) {
-        // Return a minimal CSSStyleDeclaration-like object for pseudo-elements
         return {
           getPropertyValue: () => "",
           getPropertyPriority: () => "",
@@ -101,4 +86,21 @@ if (typeof window !== "undefined") {
       return originalGetComputedStyle.call(window, element, pseudoElt);
     },
   ) as typeof window.getComputedStyle;
+}
+
+// Mock window.location for tests
+if (typeof window !== "undefined") {
+  Object.defineProperty(window, "location", {
+    value: {
+      href: "http://localhost:3000",
+      origin: "http://localhost:3000",
+      pathname: "/",
+      search: "",
+      hash: "",
+      assign: vi.fn(),
+      replace: vi.fn(),
+      reload: vi.fn(),
+    },
+    writable: true,
+  });
 }
