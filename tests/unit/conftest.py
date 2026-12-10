@@ -26,12 +26,6 @@ from observability.error_capture import (
     configure_error_capture,
     reset_error_capture,
 )
-from phase0.loader import Corpus, load_corpus
-
-
-@pytest.fixture(scope="session")
-def corpus() -> Corpus:
-    return load_corpus()
 
 
 class FakeClock:

@@ -5,9 +5,8 @@ Covers the ticket's money-free, content-free acceptance criteria:
 - Evaluators are code: the same inputs always produce the same scores, and
   the golden run reproduces every expectation the dataset declares (the
   regression that keeps an evaluator from silently going soft).
-- Synthetic content only: the golden dataset shares no text with the phase0
-  corpus (the real clinical fixtures), and the evaluation modules never
-  import it.
+- Synthetic content only: the golden dataset is synthetic and the evaluation
+  modules never import the removed phase0 corpus.
 - Numeric or boolean only: every score aggregates; a free-text or non-finite
   verdict is refused at construction.
 - PHI-free reads: a production row is forced through the same span-metadata
@@ -16,9 +15,9 @@ Covers the ticket's money-free, content-free acceptance criteria:
 - The observation-level shape #752 joins against: production scores stay
   vendor-id-free, golden scores carry deterministic trace/observation ids.
 
-Thresholds are checked at their exact boundaries against the phase0 harness's
-own predicates (ADR-0001: WER <= 0.20 well-formed, confidence floor 0.70), so
-two definitions of the same product rule cannot drift apart unnoticed.
+Thresholds are checked at their exact boundaries (ADR-0001: WER <= 0.20
+well-formed, confidence floor 0.70), so two definitions of the same product
+rule cannot drift apart unnoticed.
 
 The vendor half and the facade seam live in
 ``test_observability_langfuse_evaluation.py``; the round-trip against real
@@ -28,7 +27,6 @@ PostgreSQL lives in ``tests/integration/test_observability_evaluation_round_trip
 from __future__ import annotations
 
 import inspect
-from dataclasses import asdict
 from datetime import date
 from typing import Any
 
@@ -70,17 +68,6 @@ from modules.observability.domain.golden_dataset import (
     GOLDEN_TRANSCRIPTIONS,
 )
 from observability.langfuse_span import ALLOWED_SPAN_METADATA_KEYS, SpanMetadataError
-from phase0.harness.metrics import (
-    TRANSCRIPTION_FLOOR_WER,
-    compute_wer,
-)
-from phase0.harness.metrics import (
-    is_well_formed as phase0_is_well_formed,
-)
-from phase0.harness.metrics import (
-    low_confidence as phase0_low_confidence,
-)
-from phase0.loader import Corpus
 
 _TARGET_DATE = date(2026, 10, 12)
 _TRACE_ID = "0af7651916cd43dd8448eb211c80319c"
@@ -103,54 +90,11 @@ def _job_row(**overrides: Any) -> dict[str, Any]:
     return row
 
 
-def _normalize(text: str) -> str:
-    return " ".join(text.casefold().split())
-
-
-def _string_leaves(value: Any) -> list[str]:
-    if isinstance(value, str):
-        return [value]
-    if isinstance(value, dict):
-        return [leaf for nested in value.values() for leaf in _string_leaves(nested)]
-    if isinstance(value, (list, tuple)):
-        return [leaf for nested in value for leaf in _string_leaves(nested)]
-    return []
-
-
 # --- synthetic content only -------------------------------------------------
 
 
-def test_the_golden_dataset_shares_no_text_with_the_real_corpus(corpus: Corpus) -> None:
-    """AC: the evaluation pipeline runs on synthetic data, never the corpus.
-
-    Every string the evaluators score on - golden transcripts and structuring
-    fields alike - must be absent from the phase0 corpus, normalized the same
-    way on both sides so casing and whitespace cannot hide a copy.
-    """
-    corpus_parts: list[str] = [
-        clip.transcript_path.read_text(encoding="utf-8") for clip in corpus.clips
-    ]
-    for summary in corpus.pre_summaries:
-        corpus_parts.extend(_string_leaves(asdict(summary)))
-    corpus_blob = _normalize(" ".join(corpus_parts))
-
-    golden_texts: list[str] = []
-    for example in GOLDEN_TRANSCRIPTIONS:
-        golden_texts.extend([example.reference, example.hypothesis])
-    for example in GOLDEN_STRUCTURINGS:
-        golden_texts.extend(example.expected_fields.values())
-        golden_texts.extend(example.produced_fields.values())
-    # Single-token values ("3" days) carry no content to contaminate and
-    # collide with any corpus blob by construction; the check is about text.
-    golden_texts = [text for text in golden_texts if len(_normalize(text).split()) >= 2]
-
-    assert golden_texts, "the dataset must have content for the check to mean anything"
-    leaked = [text for text in golden_texts if _normalize(text) in corpus_blob]
-    assert leaked == [], f"golden dataset text found in the real corpus: {leaked}"
-
-
 def test_the_evaluation_modules_never_import_the_corpus() -> None:
-    """Structural guard: phase0 is test-only, so production cannot load it."""
+    """Structural guard: the removed phase0 corpus is test-only, not production."""
     from modules.observability.domain import evaluation, golden_dataset
 
     for module in (evaluation, golden_dataset):
@@ -199,18 +143,10 @@ def test_the_structuring_examples_reproduce_their_expected_scores() -> None:
         assert by_key[(example.example_id, EVAL_STRUCTURING_CONFIDENCE_MET)] == met
 
 
-def test_the_evaluators_agree_with_the_phase0_harness() -> None:
-    """ADR-0001's rules exist twice (harness and evaluators); pin them together."""
-    assert WELL_FORMED_WER_CEILING == TRANSCRIPTION_FLOOR_WER
+def test_the_thresholds_match_the_adr() -> None:
+    """ADR-0001's product rule thresholds are pinned here."""
+    assert WELL_FORMED_WER_CEILING == 0.20
     assert CONFIDENCE_FLOOR == 0.70
-    for example in GOLDEN_TRANSCRIPTIONS:
-        assert word_error_rate(example.reference, example.hypothesis) == pytest.approx(
-            compute_wer(example.reference, example.hypothesis), abs=1e-6
-        )
-    for wer in (0.0, 0.1, 0.2, 0.200001, 1.0):
-        assert is_well_formed(wer) == phase0_is_well_formed(wer)
-    for confidence in (None, 0.0, 0.69, 0.70, 0.92, 1.0):
-        assert meets_confidence_floor(confidence) == (not phase0_low_confidence(confidence))
 
 
 # --- the evaluator primitives at their boundaries ---------------------------
