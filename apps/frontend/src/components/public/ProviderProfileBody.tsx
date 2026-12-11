@@ -65,6 +65,7 @@ import {
 } from "@/lib/directory/links";
 import { declaredText, type ProviderProfile } from "@/lib/directory/profile";
 import {
+  presencePhotoSource,
   referencePhotoSource,
   usePartnerPhotoSource,
 } from "@/lib/directory/usePartnerPhotoSource";
@@ -227,7 +228,9 @@ export function ProviderProfileBody({
   const name = profile.practice_name ?? "CareSetu provider";
   const photo = usePartnerPhotoSource(
     profile.partner_id,
-    referencePhotoSource(profile.photo_ref ?? null),
+    profile.photo_ref
+      ? referencePhotoSource(profile.photo_ref)
+      : presencePhotoSource(true),
   );
   const variantHref =
     DIRECTORY_VARIANT_ROUTES[profile.partner_type] ?? DIRECTORY_ROUTE;

@@ -191,11 +191,7 @@ function OtpStep({ flow }: { flow: OtpFlow }) {
           <p className={stylesB.attempts}>{t.noAttempts}</p>
         )}
         <ErrorMessage message={state.lastError} />
-        <PrimaryButton
-          type="submit"
-          disabled={blocked}
-          pending={state.otpDraft.length !== 6}
-        >
+        <PrimaryButton type="submit" disabled={blocked} pending={state.busy}>
           {t.verify}
         </PrimaryButton>
       </section>
