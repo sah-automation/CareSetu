@@ -374,7 +374,6 @@ export function PrimaryButton({
     >
       {pending && <span className={styles.spinner} aria-hidden="true" />}
       <span className={pending ? styles.btnTextHidden : ""}>{children}</span>
-      {!pending && children}
     </button>
   );
 }
