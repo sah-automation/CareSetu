@@ -31,7 +31,11 @@ function LoginView() {
     }
   }, [isAuthenticated, returnTo, router]);
 
-  return <PatientAuthWizard returnTo={returnTo} />;
+  return (
+    <div className="bg-[var(--page-bg)] min-h-[calc(100dvh-4rem)] pt-8 pb-12">
+      <PatientAuthWizard returnTo={returnTo} />
+    </div>
+  );
 }
 
 export default function LoginPage() {

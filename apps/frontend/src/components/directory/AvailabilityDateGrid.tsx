@@ -130,7 +130,7 @@ export function AvailabilityDateGrid({
       </div>
       <div
         data-testid="availability-grid"
-        className="grid grid-cols-7 gap-1.5 min-w-0 [@media_(max-width:720px)]:gap-1 [@media_(max-width:480px)]:grid-cols-[repeat(7,48px)] [@media_(max-width:480px)]:overflow-x-auto [@media_(max-width:480px)]:pb-1"
+        className="grid grid-cols-7 gap-1.5 min-w-0 [@media_(max-width:720px)]:gap-1 [@media_(max-width:720px)]:overflow-x-auto [@media_(max-width:720px)]:pb-1 [@media_(max-width:480px)]:grid-cols-[repeat(7,48px)] [@media_(max-width:480px)]:overflow-x-auto [@media_(max-width:480px)]:pb-1"
       >
         {cells.map((cell) => {
           const isFirst = cell === cells[0];

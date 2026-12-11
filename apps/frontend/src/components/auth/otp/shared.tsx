@@ -365,12 +365,16 @@ export function PrimaryButton({
   return (
     <button
       type={type ?? "button"}
-      className={styles.btnPrimary}
+      className={`${styles.btnPrimary} ${
+        pending ? styles.btnPrimaryPending : ""
+      }`}
       disabled={disabled || pending}
       onClick={onClick}
       data-testid={testId}
     >
-      {children}
+      {pending && <span className={styles.spinner} aria-hidden="true" />}
+      <span className={pending ? styles.btnTextHidden : ""}>{children}</span>
+      {!pending && children}
     </button>
   );
 }
