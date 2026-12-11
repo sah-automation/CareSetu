@@ -314,7 +314,7 @@ export function DirectoryCard({
       {/* P2 RIGHT: Date Grid */}
       <div
         data-testid="directory-card-p2"
-        className="flex flex-col gap-2 pl-3 border-l border-hairline-soft min-h-full [@media_(max-width:720px)]:pl-0 [@media_(max-width:720px)]:border-l-0 [@media_(max-width:720px)]:border-t [@media_(max-width:720px)]:border-hairline-soft [@media_(max-width:720px)]:pt-2 [@media_(max-width:720px)]:mt-1"
+        className="flex flex-col gap-2 pl-3 border-l border-hairline-soft min-h-full min-w-0 [@media_(max-width:720px)]:pl-0 [@media_(max-width:720px)]:border-l-0 [@media_(max-width:720px)]:border-t [@media_(max-width:720px)]:border-hairline-soft [@media_(max-width:720px)]:pt-2 [@media_(max-width:720px)]:mt-1"
       >
         <AvailabilityDateGrid
           mode={entry.partner_type}

@@ -900,13 +900,7 @@ export function StaffLoginForm({
           type="submit"
           testId="staff-submit"
           disabled={isOperatorMode || isMfaStep ? loading : partnerBlocked}
-          pending={
-            isOperatorMode || isMfaStep
-              ? loading
-              : partner.state.stage === "otp"
-                ? partner.state.busy
-                : partner.state.busy
-          }
+          pending={isOperatorMode || isMfaStep ? loading : partner.state.busy}
         >
           {staffSubmitLabel(t, {
             isMfaStep,

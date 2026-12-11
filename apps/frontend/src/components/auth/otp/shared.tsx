@@ -371,6 +371,7 @@ export function PrimaryButton({
       disabled={disabled || pending}
       onClick={onClick}
       data-testid={testId}
+      aria-busy={pending || undefined}
     >
       {pending && <span className={styles.spinner} aria-hidden="true" />}
       <span className={pending ? styles.btnTextHidden : ""}>{children}</span>
