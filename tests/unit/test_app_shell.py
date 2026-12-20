@@ -427,7 +427,7 @@ def test_app_answers_cors_headers_for_the_configured_demo_origin() -> None:
     assert response.headers.get("access-control-allow-origin") == "https://demo.example.com"
 
 
-# Issue #902: the CORS preflight cache. A split-origin (Vercel + Render, ADR-0007)
+# Issue #902: the CORS preflight cache. A split-origin (Vercel + Cloud Run, ADR-0007)
 # browser pays one full cross-site round trip for EVERY un-cached preflight, so the
 # middleware sets an explicit max-age (Starlette's silent default is 600 s) and
 # preflight answers must carry it.

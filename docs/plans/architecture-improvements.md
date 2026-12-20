@@ -1,14 +1,11 @@
 # Architecture Improvements Implementation Order
 
-**Reference Plans:**
-
-- [CAP Policy Analysis](../improvements/cap-policy-analysis.md)
-- [Latency Improvement Plan](../improvements/latency-improvement-plan.md)
-- [Scale-Ready Architecture Plan](../improvements/scale-ready-architecture.md)
+**Status:** Phases 1-3 implemented (#811-#824 closed; latency #901-#904 closed). Phase 4 remains the open scope: load validation before production traffic at each scale tier.
+**Reference plans:** the original standalone CAP, latency and scale-ready plans no longer exist. Their delivered decisions are recorded in ADR-0036 (CAP policy: hybrid CP/AP).
 
 ---
 
-## Phase 1: Foundation (CAP Policy + Scale Plan Phase 1)
+## Phase 1: Foundation (CAP Policy + Scale Plan Phase 1) - implemented
 
 **Goal:** Single PR establishing hybrid CP/AP architecture with config-driven scale switches.
 
@@ -30,8 +27,8 @@
 - `apps/backend/app/main.py` - Wire engine factory, read replica middleware, rate limiter factory, conditional router inclusion, `degraded_mode`/`circuit_breaker_enabled` toggles, auto-generate `instance_id`
 - `apps/backend/modules/partner/directory_cache.py` - Add invalidation for new events
 - `apps/backend/modules/consent/redis_cache.py` - Document `check_consent` uses cache with sync invalidation
-- `render.yaml` - Template `UVICORN_WORKERS` in startCommand
 - `.env.example` - Document all new flags
+- `.github/workflows/deploy.yml` - Pass `UVICORN_WORKERS` through the Cloud Run env
 
 ### Tests
 
@@ -42,7 +39,7 @@
 
 ---
 
-## Phase 2: Latency Improvements (Frontend + Caches + Session)
+## Phase 2: Latency Improvements (Frontend + Caches + Session) - implemented
 
 **Goal:** Production-grade latency within ₹2,000/mo launch budget.
 
@@ -61,7 +58,7 @@
 ### Backend (Depends on Phase 1 cache modules)
 
 - `apps/backend/app/config.py` - Change `DEFAULT_ACCESS_TOKEN_TTL_SECONDS` from 900 → 7200
-- Deploy: Set `GATEWAY_ACCESS_TOKEN_TTL_SECONDS=7200` in Render env
+- Deploy: Set `GATEWAY_ACCESS_TOKEN_TTL_SECONDS=7200` in the Cloud Run env (`.github/workflows/deploy.yml`)
 
 ### Tests
 
@@ -69,7 +66,7 @@
 
 ---
 
-## Phase 3: AI Async + Enterprise Features (Scale Plan Phase 2-3)
+## Phase 3: AI Async + Enterprise Features (Scale Plan Phase 2-3) - implemented
 
 **Trigger:** When AI volume justifies async processing (target 100K DAU) or cost optimization needed.
 
@@ -93,7 +90,7 @@
 
 ---
 
-## Phase 4: Load Validation
+## Phase 4: Load Validation - open
 
 **Trigger:** Before production traffic at each scale tier.
 
@@ -115,7 +112,7 @@ All changes are additive config flags. Rollback = unset env var → system behav
 
 ## Cost Alignment
 
-| Phase                         | Monthly Cost (₹) | Matches                                   |
-| ----------------------------- | ---------------- | ----------------------------------------- |
-| Launch (Phase 1-2)            | ~2,000           | Latency Plan §11.2                        |
-| Stage 1 / 10K DAU (Phase 1-3) | ~5,000           | Scale Plan Cost Table, Latency Plan §11.3 |
+| Phase                         | Monthly Cost (₹) | Matches                           |
+| ----------------------------- | ---------------- | --------------------------------- |
+| Launch (Phase 1-2)            | ~2,000           | Original latency plan cost target |
+| Stage 1 / 10K DAU (Phase 1-3) | ~5,000           | Original scale-plan cost target   |

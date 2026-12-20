@@ -1,17 +1,17 @@
 """TEST-B2 (#136): live boundary security posture gate.
 
 Asserts ``NFR-SEC-001`` (``docs/standards/security-phii-standards.md``: TLS 1.2+
-on every external interface, HSTS, no legacy ciphers) against the live Render
+on every external interface, HSTS, no legacy ciphers) against the live Cloud Run
 backend and Vercel frontend URLs that TEST-A2 (#134) published as the
 ``LIVE_BACKEND_URL`` / ``LIVE_FRONTEND_URL`` repo variables. The checks are
 absolute - HTTPS only, TLS >= 1.2, legacy TLS refused, no legacy/cleartext
 cipher, HSTS present with a meaningful max-age, and ``X-Content-Type-Options:
 nosniff`` - and the job hard-fails on merge (``deploy.yml`` after
-``deploy-render``) and nightly.
+``deploy-cloudrun``) and nightly.
 
 Tolerant only in the availability sense (test-suite plan section 5): the whole
 check retries within a bounded window before failing, so a deploy-in-progress
-(the Render hook build, Render's cold start, or a mid-deploy Vercel build still
+(the Cloud Run deploy, Cloud Run's cold start, or a mid-deploy Vercel build still
 serving the previous release) is not mistaken for a regression. When the window
 expires the script fails with the last observed value of every failing
 check/header.

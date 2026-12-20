@@ -58,7 +58,7 @@ Every error response uses one envelope:
 
 ### 6.1 Cross-origin session transport (split-hosting invariants)
 
-Production deploys frontend (Vercel) and backend (Render) as different sites while localhost is same-origin - locally-green session designs can still fail only when deployed (`ADR-0007`; incidents #119/#159/#208). Non-negotiable:
+Production deploys frontend (Vercel) and backend (Cloud Run) as different sites while localhost is same-origin - locally-green session designs can still fail only when deployed (`ADR-0007`; incidents #119/#159/#208). Non-negotiable:
 
 - CORS is an exact-origin allowlist with `allow_credentials=True`. Never wildcard `*`.
 - Every credentialed frontend call sends `credentials: "include"`.

@@ -5,9 +5,9 @@
 // -> session flow on a DEDICATED test phone (TEST_PHONE, default +91
 // 9000000002) distinct from the seeded demo phone +91 9000000001, so this job
 // never races the live smoke (TEST-D) on the 60 s per-phone resend cooldown.
-// A warm-up /health poll runs first to absorb the Render free cold start
+// A warm-up /health poll runs first to absorb the Cloud Run cold start
 // (plan §2, §3.A2). The sweep is a tolerant health check: if this runs right
-// after a deploy hook, the old instance may still answer 200s during the
+// after a deploy, the old instance may still answer 200s during the
 // build, so the warm-up may settle on the previous release - accepted by
 // design (tolerant thresholds, no claim of verifying the new build).
 //

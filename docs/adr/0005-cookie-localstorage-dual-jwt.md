@@ -40,7 +40,7 @@ The backend sets the cookie. The frontend writes localStorage. Both happen from 
 ## Amendment (2026-08-23): client-written presence-hint cookie for the edge guard
 
 **Context of the change:** the live demo deploys the frontend and backend on
-separate sites (Vercel `<app>.vercel.app`, Render `<api>.onrender.com`). The
+separate sites (Vercel `<app>.vercel.app`, Cloud Run `<api>.run.app`). The
 backend's `SameSite=Strict` `Set-Cookie` is dropped outright by browsers on
 cross-site responses - and even if stored, it would be scoped to the API
 origin, invisible to the Next.js proxy running at the frontend origin. The

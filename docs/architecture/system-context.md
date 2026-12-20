@@ -154,7 +154,7 @@ _(All software systems, platforms, or APIs outside the blackbox perimeter)_
 - **Ingress / Egress Direction:** Egress only (platform → provider); asynchronous batched span/metadata export. No inbound webhooks. Langfuse **observes** the `EXT-002` (LLM/AI Provider) calls made through the existing MOD-005 adapters; it does not replace `EXT-002` as the domain egress system of record and never receives a call of its own for inference.
 - **Network Protocol:** `HTTPS (TLS 1.2+)`, Langfuse SDK span/metadata export, `JSON`.
 - **Data Payload Schema:** Trace/observation records carrying the allow-listed metadata only - `task_type`, `provider`, `model`, `input_tokens`, `output_tokens`, `duration_ms`, `cost_paise`, `confidence`, `status`, pseudonymous `intake_id`/`ai_job_id`, `trace_id`, and prompt version. Never transcript text, patient identity, or raw provider payloads.
-- **Error & Retry Behavior:** SDK-buffered and best-effort; a missing key or a Langfuse outage is a no-op - the AI call completes regardless, so observability never blocks the core care loop (`NFR-PERF-003`). Buffered spans are force-flushed on shutdown so Render spin-down does not drop them.
+- **Error & Retry Behavior:** SDK-buffered and best-effort; a missing key or a Langfuse outage is a no-op - the AI call completes regardless, so observability never blocks the core care loop (`NFR-PERF-003`). Buffered spans are force-flushed on shutdown so Cloud Run spin-down does not drop them.
 - **Security & Verification:** Server-side public/secret key (`LANGFUSE_PUBLIC_KEY`, already present in config; absent = no-op); PHI-free metadata enforced by an allow-list and a unit test that asserts only allow-listed keys are admitted (`plan-phase14-observability.md` §6, §10). The consent-gated minimal-egress contract for inference stays with `EXT-002` (`NFR-SEC-006`).
 
 #### System Integration: `EXT-006` (Grafana Cloud)
@@ -170,7 +170,7 @@ _(All software systems, platforms, or APIs outside the blackbox perimeter)_
 - **Ingress / Egress Direction:** Egress only (platform → provider); error and crash events. No inbound webhooks.
 - **Network Protocol:** `HTTPS (TLS 1.2+)`, Sentry SDK envelope, `JSON`.
 - **Data Payload Schema:** Error/exception events with stack traces, release = git SHA, and the correlated `trace_id`; custom tags limited to non-PHI context. No request bodies, phone numbers, OTPs, tokens, or free text.
-- **Error & Retry Behavior:** Gated by `SENTRY_DSN`; an empty DSN disables the SDK entirely (no-op). SDK-buffered and best-effort; a Sentry outage never blocks the application; events force-flush on shutdown so Render spin-down does not drop them.
+- **Error & Retry Behavior:** Gated by `SENTRY_DSN`; an empty DSN disables the SDK entirely (no-op). SDK-buffered and best-effort; a Sentry outage never blocks the application; events force-flush on shutdown so Cloud Run spin-down does not drop them.
 - **Security & Verification:** DSN supplied server-side via environment (never client-exposed); transport TLS; a `before_send` scrub removes phone/OTP/secrets/free text before egress, covered by a scrub test (`plan-phase14-observability.md` §10, §16). Free tier ~5k events/mo with quota alerting; PHI-free posture per `NFR-SEC-006`.
 
 ---

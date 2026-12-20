@@ -6,8 +6,8 @@ name: Observability rollup (nightly)
 # alert thresholds - off the request path, from the observability schema's own
 # tables. This workflow is what puts it on a clock.
 #
-# Why a scheduled workflow and not an in-process cron: Render's free web process
-# sleeps at ~15 minutes idle, so a timer living inside it would fire only when
+# Why a scheduled workflow and not an in-process cron: the Cloud Run service
+# scales to zero when idle, so a timer living inside it would fire only when
 # someone happened to be using the app - the rollup would silently stop running on
 # exactly the deployments that cannot afford it. A GitHub Actions schedule is
 # independent of the web process being awake, matching `backup-drill.yml`.
@@ -67,7 +67,7 @@ jobs:
       DATABASE_URL: ${{ secrets.SUPABASE_DATABASE_URL }}
       # The cap the pass raises `ai_budget` against, supplied as a repo VARIABLE
       # (Settings > Secrets and variables > Actions > Variables) because it is
-      # configuration, not a credential. It is the same knob the Render service
+      # configuration, not a credential. It is the same knob the Cloud Run service
       # sets as AI_MONTHLY_BUDGET_PAISE, and the two must agree or the nightly
       # alert would fire against a different cap than the runtime BudgetMeter
       # reports. Deliberately NOT defaulted here: an unset variable arrives empty,
@@ -134,8 +134,8 @@ jobs:
       # no dashboard refresh ever reaches the vendor. Both secrets unset arrives
       # as empty strings and the step no-ops with exit 0: a missing key must not
       # fail the nightly run, exactly like every other vendor integration.
-      # LANGFUSE_HOST stays unset so the backend's own default (render.yaml's
-      # value) remains the single source for the host. #753: EVALUATION_ENABLED
+# LANGFUSE_HOST stays unset so the backend's own default remains the single
+# source for the host. #753: EVALUATION_ENABLED
       # is this step's own opt-in - the gate defaults off, so the scheduled batch
       # is where the #751 evaluators are switched on for the nightly run.
       - name: pull Langfuse daily metrics (batch only, one request)

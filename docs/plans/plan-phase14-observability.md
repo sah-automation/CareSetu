@@ -1,9 +1,9 @@
 # Phase 14A - Observability & Monitoring Platform Plan
 
-**Status:** Batch 1 delivered (#693-#716). Batch 3's feature waves are delivered (#718-#754); the closeout is still open - #755 (this reconciliation), #756 (E2E across the redesigned sidebar) and #757 (combined review) close the wave. Batch 2 was never ticket-rolled: Batch 3 superseded the parts of it an operator actually needed, and §13 states precisely what is still deferred.
+**Status:** delivered. Batch 1 (#693-#716), Batch 3 (#718-#757) and their closeout are complete. Batch 2 was never ticket-rolled: Batch 3 superseded the parts of it an operator actually needed, and §13 states precisely what is still deferred.
 **Scope:** Carve the observability slice out of roadmap `PHASE-14` (`docs/roadmap/implementation-roadmap.md` §2.14), pull it forward to the current build point (Phase 8 + doctor-console batches), and expand it into a production monitoring system whose primary surface is the Operator dashboard, backed by third-party free tiers and OpenTelemetry.
 **Supersedes:** `docs/plans/plan-post-phase14-observability.md` (deleted 2026-10-12; its still-relevant production-readiness items are carried forward in Appendix A below).
-**Depends on:** Phase 8 complete (current), `plan-phase7-tracing-prep.md` implemented (Langfuse SDK + config + tracing gate in place).
+**Depends on:** Phase 8 complete. Langfuse SDK, config and the tracing gate are already wired; the earlier tracing-prep plan was deleted after implementation.
 **Does NOT cover:** the roadmap's full-loop E2E test suite and the launch/restore release gate - those stay in `PHASE-14B` (release readiness) because they cannot run until Phases 9-13 exist.
 
 ---
@@ -41,36 +41,36 @@ The decision loop is the point: every signal must be _actionable_ from the opera
 
 The prior plan was written against assumptions that do not hold. Corrections this plan is built on:
 
-| Prior-plan assumption                                   | Actual state                                                                                        |
-| :------------------------------------------------------ | :-------------------------------------------------------------------------------------------------- |
-| `observability` schema "in place"                       | Does not exist. `bus/bootstrap.py:MODULE_SCHEMAS` lists 11 schemas, no `observability`/`ops`.       |
-| Aggregates from `intake.ai_jobs`                        | Real table is `intake.intake_ai_jobs` (`modules/intake/schema/models.py:144`).                      |
-| Column `latency_ms`                                     | Real column is `duration_ms`.                                                                       |
-| Column `low_confidence` on `ai_jobs`                    | It lives on `intake_pre_summaries`, derived from structuring confidence vs. the 0.70 threshold.     |
-| Tables `ai_usage_daily`, `ai_cost_budget`, `app_config` | None exist; the names appear only in the deleted plan doc.                                          |
-| Migration `v15.0__operator_tier`                        | Head is `v8_18`; scheme is per-module `vN_M__label`. New observability schema migration is ~`v9_0`. |
-| "Post-Phase 14" scope                                   | Not scheduled, not built.                                                                           |
+| Prior-plan assumption                                   | Actual state                                                                                                       |
+| :------------------------------------------------------ | :----------------------------------------------------------------------------------------------------------------- |
+| `observability` schema "in place"                       | Delivered. `bus/bootstrap.py:MODULE_SCHEMAS` lists 13 schemas, including `observability` and `ops`.                |
+| Aggregates from `intake.ai_jobs`                        | Real table is `intake.intake_ai_jobs` (`modules/intake/schema/models.py:144`).                                     |
+| Column `latency_ms`                                     | Real column is `duration_ms`.                                                                                      |
+| Column `low_confidence` on `ai_jobs`                    | It lives on `intake_pre_summaries`, derived from structuring confidence vs. the 0.70 threshold.                    |
+| Tables `ai_usage_daily`, `ai_cost_budget`, `app_config` | Delivered as `observability_ai_usage_daily`, `observability_ai_cost_budget` and the MOD-013 config gates.          |
+| Migration `v15.0__operator_tier`                        | Head has advanced through the additive `v9_0`..`v9_7` observability chain; the scheme is per-module `vN_M__label`. |
+| "Post-Phase 14" scope                                   | Delivered in Batch 1 and Batch 3; §12 and §12.1 are the delivery record.                                           |
 
 **Already built (reuse, do not rebuild):**
 
-- `observability/langfuse_client.py` - Langfuse singleton - **but never called**; tracing works only via `@observe` + the SDK's env-configured global client.
+- `observability/langfuse_client.py` - Langfuse singleton wired at boot; `@observe` and the SDK's env-configured global client carry the spans.
 - `@observe` on all MOD-005 AI adapters, enforced by `scripts/check_ai_tracing.py`.
 - `intake.intake_ai_jobs` metering rows; events `ai_job.completed` / `ai_job.failed` carry provider/model/tokens/cost/duration/status.
-- `budget_meter.py` (advisory, Postgres-first) + `pricing.py` (`PRICING_TABLE` deliberately empty, so every cost is currently 0).
-- API-only `trace_id` (`app/gateway/trace.py`); worker/outbox has no correlation id.
+- `budget_meter.py` (advisory, Postgres-first) + env-driven `AI_PRICING_TABLE`, so real per-model cost is recorded.
+- API `trace_id` (`app/gateway/trace.py`) propagated into outbox rows and worker spans.
 - Hash-chained audit (`MOD-011`) + `GET /v1/audit/events`.
-- Worker APScheduler with one job (credential sweep); flat `operator` RBAC (no tier).
-- Frontend operator console = 2 live pages (queue at `/operator`, detail); no Settings/Observability pages; no chart library.
+- Worker APScheduler with one job (credential sweep); operator tiers (`admin`/`operator`) delivered under ADR-0033.
+- Frontend operator console includes the queue, Observability lenses and the grouped navigation shell delivered in Batch 3.
 
-**Absent:** structured logging, Sentry, Prometheus/OTel, CSP collector, nightly rollup, and every `observability` table.
+**Delivered:** structured logging, Sentry, OTel, the cardinality firewall, nightly rollup and the `observability` tables. Still absent: the security guardrails in §13.
 
 ---
 
 ## 3. Target architecture
 
 ```
-App (Render free web - FastAPI + in-process dispatcher)
-  structlog JSON  ──stdout─────────────────► Render logs
+App (Cloud Run service - FastAPI + in-process dispatcher)
+  structlog JSON  ──stdout─────────────────► Cloud Run logs
   OTel SDK        ──OTLP(HTTP)──────────────► Grafana Cloud free (Tempo/Mimir/Loki, 14d)
   Sentry SDK      ──────────────────────────► Sentry free (errors, 5k/mo)
   Langfuse @observe ────────────────────────► Langfuse Cloud free (AI spans + evals)
@@ -99,7 +99,7 @@ Design rules:
 | Errors / crashes           | Sentry SDK               | `SENTRY_DSN` empty = off                        | `before_send` scrubs phone/OTP/free text; release = git SHA; trace_id correlated. |
 | Infra + app metrics/traces | OpenTelemetry SDK (OTLP) | `OTEL_ENABLED` + endpoint/headers               | FastAPI, SQLAlchemy(async), httpx, dispatcher, APScheduler instrumentation.       |
 | AI spans + cost + evals    | Langfuse SDK             | `LANGFUSE_PUBLIC_KEY` (already present)         | Wire the singleton; enrich metadata; real pricing (see §6).                       |
-| Uptime                     | External free monitor    | n/a (dashboard-configured)                      | Probes `GET /health`; complements OTel, survives Render cold starts.              |
+| Uptime                     | External free monitor    | n/a (dashboard-configured)                      | Probes `GET /health`; complements OTel, survives Cloud Run wake-ups.              |
 | Business/AI aggregates     | Postgres `observability` | `OBSERVABILITY_ENABLED`                         | System of record; fed by MOD-013 event consumer + nightly rollup.                 |
 
 ---
@@ -111,7 +111,7 @@ Design rules:
 - **Resource attributes:** `service.name`, `deployment.environment`, `service.version` = git SHA.
 - **Sampling:** parent-based with a `traceidratio` default well above 1.0 at low volume; configurable to keep free-tier volume bounded.
 - **Trace propagation into the worker (net-new):** the API mints `trace_id` today; the outbox does not. Carry a W3C `traceparent` in the outbox row (a nullable column if the outbox payload is not already JSONB with a metadata slot) so worker spans link back to the originating request. This is the key gap that makes end-to-end traces real.
-- **Shutdown flush:** force-flush the OTel/Sentry/Langfuse exporters on shutdown so Render spin-down / restarts do not drop buffered telemetry.
+- **Shutdown flush:** force-flush the OTel/Sentry/Langfuse exporters on shutdown so Cloud Run instance restarts do not drop buffered telemetry.
 - **Metrics:** OTel metrics exported over OTLP to Grafana Cloud (Mimir). A Prometheus `/metrics` endpoint behind `METRICS_ENABLED` may be kept for local/backup scraping, but OTLP is the production path.
 - **Logs:** structlog JSON to stdout is the baseline; the OTel logging bridge is optional and, when enabled, ships to Grafana Loki.
 
@@ -130,7 +130,7 @@ Design rules:
 
 ### 7.1 New module `MOD-013 Observability`
 
-Sibling of `MOD-011 Audit`: owns its own schema, consumes outbox events, exposes read APIs. Register it as the twelfth `MODULE_SCHEMAS` entry in `bus/bootstrap.py`. This is a one-schema-rule extension of the audit pattern, recorded in an ADR (§15). It is telemetry, not a domain bounded context.
+Sibling of `MOD-011 Audit`: owns its own schema, consumes outbox events, exposes read APIs. Register it as a `MODULE_SCHEMAS` entry in `bus/bootstrap.py` beside `ops`. This is a one-schema-rule extension of the audit pattern, recorded in an ADR (§15). It is telemetry, not a domain bounded context.
 
 ### 7.2 Schema (`v9_0__init_observability`, extended through `v9_7`)
 
@@ -157,7 +157,7 @@ Subscribes to the §4.2 registry: `ai_job.queued`, `ai_job.completed`, `ai_job.f
 ## 8. Rollup
 
 - **Event-driven (near-real-time):** the MOD-013 consumer accumulates counts/cost/status as events arrive.
-- **Nightly job:** recompute percentile-based rollups, refresh `observability_ai_provider_health`, snapshot budget spend, and evaluate alert thresholds. Runs as a **GitHub Actions scheduled workflow** (`observability-rollup.yml`, matching `backup-drill.yml`) connecting to Supabase via a secret - Render free sleeps at 15 min idle, so an in-process cron is unreliable.
+- **Nightly job:** recompute percentile-based rollups, refresh `observability_ai_provider_health`, snapshot budget spend, and evaluate alert thresholds. Runs as a **GitHub Actions scheduled workflow** (`observability-rollup.yml`, matching `backup-drill.yml`) connecting to Supabase via a secret - the Cloud Run service scales to zero when idle, so an in-process cron is unreliable.
 - **Backfill:** first run processes all existing `intake_ai_jobs`; subsequent runs process the previous day.
 
 **Delivery (B5a #704 + B5b #705).** The engine is `python -m worker.rollup`; the
@@ -187,7 +187,7 @@ schedule is `.github/workflows/observability-rollup.yml` (nightly 02:45 UTC +
 
 ## 9. Operator API & UI (Batch 1)
 
-### 9.1 Read APIs (flat `require_operator`; tier split deferred to Batch 2)
+### 9.1 Read APIs (operator tier from the JWT claim, ADR-0033)
 
 | Route                                       | Purpose                                         |
 | :------------------------------------------ | :---------------------------------------------- |
@@ -246,7 +246,7 @@ Batch 1 keeps the foundational guardrails; full security monitoring lands in Bat
 | A2  | Trace-context propagation API -> outbox -> worker                          | -          | M    |
 | A3  | OTel SDK + FastAPI/SQLAlchemy/httpx/dispatcher instrumentation + OTLP gate | A1         | L    |
 | A4  | Sentry integration + PHI scrub + release tracking                          | A1         | S    |
-| A5  | Observability Settings gates + `.env.example` + `render.yaml`              | -          | S    |
+| A5  | Observability Settings gates + `.env.example` + `deploy.yml`               | -          | S    |
 | B1  | Real AI pricing table (fix cost = 0)                                       | A5         | S    |
 | B2  | Wire Langfuse singleton + enrich spans + PHI-free test                     | A5         | S    |
 | B3  | MOD-013 scaffold + `v9_0__init_observability` + bootstrap registration     | A5         | M    |
@@ -368,7 +368,7 @@ Batch 2 was never ticket-rolled. Batch 3 superseded the parts of it an operator 
 - **`docs/architecture/internal-modules.md`:** `MOD-013` §3.14 storage list (the ten Batch 3 tables); §4.1 sync matrix (the Batch 3 read surfaces); §4.2 footnotes for the widened `ai_job.*` payload, the `intake.doctor_assigned` edge and the three metered AI legs; §5 traceability rows for the Batch 3 lenses, the console IA and the vendor assets.
 - **`docs/architecture/system-context.md`:** the `EXT-005` (Langfuse) description - the evals and the annotation queue are Batch 3, and they run in the `observability` schema, not in the vendor.
 - **`docs/standards/ai-engineering-standards.md`:** A7 - the evals bullet now says what landed (#750-#752) and what is still deferred (LLM-as-judge).
-- **`docs/standards/coding-standards.md`:** the private-schema count is 12, not 11 - `observability` is the twelfth.
+- **`docs/standards/coding-standards.md`:** the private-schema count is 13 - `observability` and `ops` were added after the original 11.
 - **`docs/roadmap/implementation-roadmap.md`:** `PHASE-14A` §2.14a Batch 3 scope, schema delta and deferred list; the §3 phased traceability matrices.
 - **`docs/plans/plan-phase14-observability.md`:** §7.2 (the schema, `v9_0`..`v9_7`), §12.1 (the Batch 3 ticket breakdown), §13 (the reconciled deferral list).
 - **`CONTEXT.md`:** the nav guide points at the Batch 3 section.
@@ -381,7 +381,7 @@ Batch 2 was never ticket-rolled. Batch 3 superseded the parts of it an operator 
 | :-------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------- |
 | Free-tier ceilings (Grafana 14d, Sentry 5k, Langfuse 50k) | Postgres system of record; sampling; alert on quota.                                                            |
 | PHI leakage into third-party telemetry                    | Processor redaction, `before_send` scrub, span attribute allow-list, tests.                                     |
-| Render spin-down drops buffered telemetry                 | Force-flush exporters on shutdown; uptime monitor for availability.                                             |
+| Cloud Run instance restart drops buffered telemetry       | Force-flush exporters on shutdown; uptime monitor for availability.                                             |
 | Bundle budget (`NFR-003`)                                 | Charts measured against the 1.5 MB page-weight gate.                                                            |
 | Module-isolation violation                                | Aggregation only via outbox events; no cross-schema SQL.                                                        |
 | Migration complexity                                      | Single-head gate (`npm run migration-check`); the additive `v9_0`..`v9_7` chain, no rewrite of a shipped table. |
@@ -440,7 +440,7 @@ The production-readiness audit (deleted `docs/plans/production-readiness-audit.m
 - **Cache counters** -> A3. Counters on `consent/redis_cache.py` and `partner/directory_cache.py`; zero behavior change.
 - **CSP report-only** -> Batch 2. `Content-Security-Policy-Report-Only` in `app/gateway/security_headers.py` behind `CSP_REPORT_ONLY`; enforce-mode flip verified against the deployed Vercel frontend (`ADR-0007`).
 - **XSS sanitizer** -> Batch 2. `nh3`/`bleach` util wired where free text is stored/rendered.
-- **SQLAlchemy pool sizing** -> `PHASE-14B`. Pool size / max_overflow / pool_timeout via `Settings`; defaults for the single Render instance.
+- **SQLAlchemy pool sizing** -> `PHASE-14B`. Pool size / max_overflow / pool_timeout via `Settings`; defaults for the single Cloud Run instance.
 - **Backend Dockerfile** -> `PHASE-14B`. Multi-stage build; enables local parity and the future horizontal-scaling path.
 
 ### A.4 Later detail
