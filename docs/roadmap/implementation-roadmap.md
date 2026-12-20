@@ -69,7 +69,7 @@ PHASE-14B E2E + Release Readiness    �-�─ all phases
 
 **Module primary build phases:** `MOD-001`→2, `MOD-002`→5, `MOD-003`→3, `MOD-004`→3, `MOD-005`→7, `MOD-006`→8, `MOD-007`→9, `MOD-008`→10, `MOD-009`→11, `MOD-010`→13, `MOD-011`→4, `MOD-013`→14A. (Phase 1 scaffolds all modules; later phases extend already-built modules' facades where the traceability matrix in §5 shows it.) The two schema-less seams from the doctor-console/profiles batch - `MOD-012` (doctor console) and the `profile-media` storage adapter - have no primary build phase of their own; both landed with the batch (§2.8a §8).
 
-**Delivery status (as of 2026-09-15; extended 2026-09-24 for the doctor-console/profiles batch #529; extended 2026-09-30 for batch #599):** `PHASE-0`, `PHASE-1`, `PHASE-2`, and the two chassis inserts `PHASE-2.5` (#146) / `PHASE-2.6` (spec #191) are built, verified, and deployed to the split-origin demo (Vercel frontend + Render backend - see `ADR-0007`). `PHASE-8` (MOD-006 care case + e-prescription) is delivered on the backend - see its §2.8 status; the doctor console UI and pick-a-doctor flow are delivered as the chassis insert `PHASE-8.1` (see §2.8a). All other phases stay as the §3.1 delivery matrix records. Canonical written form for the insert IDs is dotted (`PHASE-2.5`, `PHASE-2.6`, `PHASE-8.1`); ticket brief folders spell them dash-style (`PHASE-2-5-*`, `PHASE-2-6-*`, `PHASE-8-1-*`) for filesystem safety. (2026-09-24) The two console tabs that `PHASE-8.1` left as "coming soon" placeholders - Patients and Profile - are now delivered, closing the batch #529 scope; see §2.8a §8. (2026-09-30) Batch #599 delivers the profile redesign documentation set as a maintenance-grade pass over delivered surfaces (ADR-0021/0022, glossary updates, PRD/module/roadmap/blueprint/research updates).
+**Delivery status (as of 2026-09-15; extended 2026-09-24 for the doctor-console/profiles batch #529; extended 2026-09-30 for batch #599):** `PHASE-0`, `PHASE-1`, `PHASE-2`, and the two chassis inserts `PHASE-2.5` (#146) / `PHASE-2.6` (spec #191) are built, verified, and deployed to the split-origin demo (Vercel frontend + Cloud Run backend - see `ADR-0007`). `PHASE-8` (MOD-006 care case + e-prescription) is delivered on the backend - see its §2.8 status; the doctor console UI and pick-a-doctor flow are delivered as the chassis insert `PHASE-8.1` (see §2.8a). All other phases stay as the §3.1 delivery matrix records. Canonical written form for the insert IDs is dotted (`PHASE-2.5`, `PHASE-2.6`, `PHASE-8.1`); ticket brief folders spell them dash-style (`PHASE-2-5-*`, `PHASE-2-6-*`, `PHASE-8-1-*`) for filesystem safety. (2026-09-24) The two console tabs that `PHASE-8.1` left as "coming soon" placeholders - Patients and Profile - are now delivered, closing the batch #529 scope; see §2.8a §8. (2026-09-30) Batch #599 delivers the profile redesign documentation set as a maintenance-grade pass over delivered surfaces (ADR-0021/0022, glossary updates, PRD/module/roadmap/blueprint/research updates).
 
 ---
 
@@ -298,11 +298,11 @@ Still no new PRD feature - resolved chassis anchored to `REQ-003` + `REQ-006`, g
 
 #### 5. Phase Dependency & Risk Matrix
 
-| Dependency / Blocked By                   | Potential Risk                                          | Mitigation Plan                                                                                                     |
-| :---------------------------------------- | :------------------------------------------------------ | :------------------------------------------------------------------------------------------------------------------ |
-| `PHASE-2.5` (shell, auth context)         | Shell rework regresses working auth flows               | Additive rework behind the same ADR-0005 seams; serial auth-loop e2e extended, not replaced                         |
-| Split-origin deployment (Vercel + Render) | Cookie-presence guard sees no session cookie cross-site | Client-written `caresetu_authed` hint cookie (ADR-0005 amendment); topology invariants in `ADR-0007`; fixed in #208 |
-| Byte-stable live smoke                    | Copy/path refactors silently break deployed gates       | Stability pins in T14 (#205); smoke assertions kept literal                                                         |
+| Dependency / Blocked By                      | Potential Risk                                          | Mitigation Plan                                                                                                     |
+| :------------------------------------------- | :------------------------------------------------------ | :------------------------------------------------------------------------------------------------------------------ |
+| `PHASE-2.5` (shell, auth context)            | Shell rework regresses working auth flows               | Additive rework behind the same ADR-0005 seams; serial auth-loop e2e extended, not replaced                         |
+| Split-origin deployment (Vercel + Cloud Run) | Cookie-presence guard sees no session cookie cross-site | Client-written `caresetu_authed` hint cookie (ADR-0005 amendment); topology invariants in `ADR-0007`; fixed in #208 |
+| Byte-stable live smoke                       | Copy/path refactors silently break deployed gates       | Stability pins in T14 (#205); smoke assertions kept literal                                                         |
 
 #### 6. Downstream AI Engineering Handoff Specs
 
@@ -941,10 +941,10 @@ Batch-3 scope (plan §12.1, issue ids in brackets) - the producer-side tickets (
 
 #### 4. Infrastructure, DevOps & Environment Targets
 
-- Every vendor client is env-gated and no-ops when unconfigured, mirroring the existing Langfuse/Redis no-op pattern, so a deployment that sets nothing behaves exactly as it did before this phase. The gate list, its defaults and which vars are dashboard-only secrets are owned by the deployment plan (§4.1 settings, §5.2 Render env table) - this roadmap states the constraint, not the inventory.
+- Every vendor client is env-gated and no-ops when unconfigured, mirroring the existing Langfuse/Redis no-op pattern, so a deployment that sets nothing behaves exactly as it did before this phase. The gate list, its defaults and which vars are dashboard-only secrets are owned by the deployment plan (§4.1 settings, §5.2 Cloud Run env table) - this roadmap states the constraint, not the inventory.
 - Postgres `observability` is the system of record, so vendor retention limits (Grafana ~14 d, Sentry ~5k events/mo, Langfuse ~50k observations/mo) or vendor churn never lose the decision data; sampling keeps free-tier volume bounded and quota is alerted.
-- Nightly rollup runs as a scheduled GitHub Actions workflow (`observability-rollup.yml`) rather than in-process, because the Render free web process sleeps at ~15 min idle.
-- Exporters force-flush on shutdown so Render spin-down does not drop buffered telemetry; an external free uptime monitor probes `GET /health` because it survives cold starts.
+- Nightly rollup runs as a scheduled GitHub Actions workflow (`observability-rollup.yml`) rather than in-process, because the Cloud Run service scales to zero when idle.
+- Exporters force-flush on shutdown so Cloud Run spin-down does not drop buffered telemetry; an external free uptime monitor probes `GET /health` because it survives cold starts.
 - No PHI anywhere in telemetry: redaction at the structlog processor, `before_send` in Sentry, and an attribute allow-list on OTel spans (`NFR-SEC-006`).
 - Batch 3 added two repo-owned infra artefacts rather than more vendor configuration: the Grafana dashboards, datasource and alert rules live as files under `deploy/grafana/` (#748), and the OpenTelemetry collector configuration is the cardinality firewall that bounds what may ever be exported (`ADR-0029`, #749).
 
@@ -956,7 +956,7 @@ Batch-3 scope (plan §12.1, issue ids in brackets) - the producer-side tickets (
 | Free-tier ceilings (Grafana 14 d, Sentry 5k, Langfuse 50k) | Vendor quota exhaustion loses the decision data                    | Postgres system of record; configurable sampler; quota alerting                                       |
 | PHI leakage into third-party telemetry                     | `NFR-SEC-006` breach via a third party                             | Processor redaction, `before_send` scrub, span attribute allow-list, tests                            |
 | Module-isolation rule (`ADR-0003`)                         | Aggregation tempts cross-schema SQL                                | Aggregation only via outbox events; narrow read-only exception where a payload lacks a field; CI gate |
-| Render spin-down drops buffered telemetry                  | Telemetry lost exactly when it matters                             | Force-flush exporters on shutdown + external uptime monitor                                           |
+| Cloud Run spin-down drops buffered telemetry               | Telemetry lost exactly when it matters                             | Force-flush exporters on shutdown + external uptime monitor                                           |
 
 #### 6. Downstream AI Engineering Handoff Specs
 
@@ -976,7 +976,7 @@ The production-readiness audit's twelve hardening items (preserved in `docs/plan
 | 4   | Cache hit/miss counters on Redis caches                | C      | `PHASE-14A` #698 (A3b)                                                                                                                                                                 |
 | 5   | CSP header (report-only first)                         | High   | `PHASE-14A` Batch 2 - Security & Guardrails (plan §10/§13, `CSP_REPORT_ONLY`)                                                                                                          |
 | 6   | XSS / HTML sanitizer (`nh3`/`bleach`)                  | High   | `PHASE-14A` Batch 2 - Security & Guardrails                                                                                                                                            |
-| 7   | SQLAlchemy pool sizing config                          | C+     | `PHASE-14B` (config-only, single Render instance defaults)                                                                                                                             |
+| 7   | SQLAlchemy pool sizing config                          | C+     | `PHASE-14B` (config-only, single Cloud Run instance defaults)                                                                                                                          |
 | 8   | Dockerfile for backend                                 | C+     | `PHASE-14B` (additive; enables local parity + the horizontal-scaling path)                                                                                                             |
 | 9   | Redis-backed distributed rate limiter                  | C      | Later - launch prep / multi-instance (`PHASE-14B` or beyond)                                                                                                                           |
 | 10  | Rate limiting beyond `/v1/auth/*`                      | C      | Later - depends on #9                                                                                                                                                                  |

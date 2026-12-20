@@ -42,14 +42,14 @@ Classify every failure into exactly one bucket; handling differs per bucket:
 
   | Signal                     | Tool                                 | Gate (off by default)                           | Landing                                                                              |
   | :------------------------- | :----------------------------------- | :---------------------------------------------- | :----------------------------------------------------------------------------------- |
-  | Structured logs            | structlog JSON to stdout             | `LOG_FORMAT` (`console` in dev, `json` in prod) | Render logs; optional OTel log bridge to Grafana Loki                                |
+  | Structured logs            | structlog JSON to stdout             | `LOG_FORMAT` (`console` in dev, `json` in prod) | Cloud Run logs; optional OTel log bridge to Grafana Loki                             |
   | Errors / crashes           | Sentry SDK                           | `SENTRY_DSN` empty = off                        | Sentry free; `before_send` scrubs PHI, release = git SHA                             |
   | Infra + app metrics/traces | OpenTelemetry SDK (OTLP/HTTP)        | `OTEL_ENABLED` + endpoint/headers               | Grafana Cloud free (Mimir/Tempo/Loki)                                                |
   | AI spans + cost            | Langfuse SDK                         | `LANGFUSE_PUBLIC_KEY` (already present)         | Langfuse Cloud free                                                                  |
-  | Uptime                     | external free monitor                | dashboard-configured (probes `GET /health`)     | survives Render cold starts                                                          |
+  | Uptime                     | external free monitor                | dashboard-configured (probes `GET /health`)     | survives Cloud Run cold starts                                                       |
   | AI/business aggregates     | Postgres `observability` (`MOD-013`) | `OBSERVABILITY_ENABLED`                         | **system of record** - vendor retention limits or churn never lose the decision data |
 
-- Every vendor client is env-gated and no-ops when unconfigured, so local dev and CI boot unchanged until a gate is set; exporters force-flush on shutdown so a Render spin-down does not drop buffered telemetry.
+- Every vendor client is env-gated and no-ops when unconfigured, so local dev and CI boot unchanged until a gate is set; exporters force-flush on shutdown so a Cloud Run spin-down does not drop buffered telemetry.
 - Aggregation never crosses schemas: `MOD-013` consumes outbox events into its own `observability` schema rather than reading other modules' tables (`ADR-0003`, `ADR-0025`).
 - **No PHI in logs, spans, error payloads or alert payloads** - redaction at the structlog processor, `before_send` in Sentry, and an attribute allow-list on OTel spans; pseudonymous ids only (`NFR-SEC-006`).
 

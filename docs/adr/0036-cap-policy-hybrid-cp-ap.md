@@ -7,7 +7,7 @@
 
 ## Context
 
-CareSetu is a modular monolith on a single PostgreSQL instance, deployed split-origin (frontend on Vercel, API on Render) within a low-cost budget. Consistency is a per-operation choice, not a global default: writes and the safety-critical reads need strong consistency, while most reads can tolerate bounded staleness behind a cache or a read replica. Redis is optional and there is no multi-region at the launch tier, so partition tolerance is best-effort on a single availability zone.
+CareSetu is a modular monolith on a single PostgreSQL instance, deployed split-origin (frontend on Vercel, API on Cloud Run) within a low-cost budget. Consistency is a per-operation choice, not a global default: writes and the safety-critical reads need strong consistency, while most reads can tolerate bounded staleness behind a cache or a read replica. Redis is optional and there is no multi-region at the launch tier, so partition tolerance is best-effort on a single availability zone.
 
 ## Decision
 

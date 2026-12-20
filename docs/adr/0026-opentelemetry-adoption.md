@@ -45,7 +45,7 @@ When enabled, the bridge ships structured logs to Grafana Cloud (Loki).
 
 ### D9 - Force-flush exporters on shutdown
 
-OTel (and Sentry/Langfuse) exporters flush on shutdown so Render spin-down and restarts do not drop buffered telemetry.
+OTel (and Sentry/Langfuse) exporters flush on shutdown so Cloud Run spin-down and restarts do not drop buffered telemetry.
 
 ### D10 - PHI-free attributes
 

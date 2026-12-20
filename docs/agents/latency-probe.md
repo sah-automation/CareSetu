@@ -9,7 +9,7 @@ The reproducible measurement harness for backend request latency: one command th
 npm run check:latency -- --iterations 10
 
 # deployed demo backend, tighter threshold
-npm run check:latency -- --backend-url https://<render>.onrender.com --iterations 20 --p95-threshold-ms 2000
+npm run check:latency -- --backend-url https://caresetu-backend-918323887354.asia-south1.run.app --iterations 20 --p95-threshold-ms 2000
 
 # restrict to specific endpoints (repeatable)
 npm run check:latency -- --endpoint /health --endpoint /v1/me

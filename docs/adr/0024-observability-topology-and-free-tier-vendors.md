@@ -40,14 +40,14 @@ Redaction at the structlog processor, a Sentry `before_send` scrub, and an OTel 
 ## Considered options
 
 - **Paid APM (Datadog, New Relic, Honeycomb):** rejected - violates the `NFR-001` cost floor.
-- **Self-hosted OSS stack (Prometheus + Grafana + Loki + Tempo):** rejected - the hosting and operational cost is not free, and it exceeds what a single Render free instance can carry.
+- **Self-hosted OSS stack (Prometheus + Grafana + Loki + Tempo):** rejected - the hosting and operational cost is not free, and it exceeds what a single Cloud Run instance can carry.
 - **Vendor-only, no Postgres ledger:** rejected - free-tier retention (14 days on Grafana, 50k observations on Langfuse) would make the decision data evaporate between incidents.
 - **Reuse `EXT-002` (LLM/AI Provider) as the observability integration:** rejected - conflates domain egress with telemetry, and would break the consent-gated minimal-PHI contract of the AI path.
 
 ## Consequences
 
 - **Free-tier ceilings** are the standing risk (`plan-phase14-observability.md` §15): mitigated by the Postgres system of record, OTel sampling, and quota alerts; losing a vendor loses only dimensional detail, never the ledger.
-- **Render spin-down and restarts** can drop buffered telemetry: exporters force-flush on shutdown, and the external uptime monitor separately covers availability.
+- **Cloud Run spin-down and restarts** can drop buffered telemetry: exporters force-flush on shutdown, and the external uptime monitor separately covers availability.
 - **PHI leakage** into third-party telemetry is a standing risk: mitigated by the redaction/scrub/allow-list postures above and covered by tests (`plan-phase14-observability.md` §16).
 - Three new external systems enter `system-context.md` as `EXT-005` (Langfuse), `EXT-006` (Grafana Cloud), and `EXT-007` (Sentry), each documented off-by-default and PHI-free.
 - No change to `EXT-001..004` rows or contracts, and no change to the session/auth/CORS/deploy surface (`ADR-0007`).

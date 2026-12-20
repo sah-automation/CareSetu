@@ -1,52 +1,26 @@
-# Deployment Plan - README (easy reference)
+# Deployment Plan - README
 
-**Purpose:** current and future deployment strategy for CareSetu. The active plan is the portfolio free-tier split (**Render + Vercel + Supabase**). The roadmap's launch target (single VM, roadmap `PHASE-14`) is documented as the future migration path.
+**Status:** live deployment on Vercel + Google Cloud Run + Supabase. Updated 2026-12-20.
+**Live frontend:** https://caresetu-frontend.vercel.app
+**Live backend:** https://caresetu-backend-918323887354.asia-south1.run.app
+**Source of truth:** `.github/workflows/deploy.yml`
 
 ## Files
 
-| File                           | Read when                                                                                                                                                              |
-| :----------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `portfolio-deployment-plan.md` | The full plan: target architecture, code changes, provisioning steps, env vars, CD pipeline, free-tier caveats, VM migration path. Start here for any deployment work. |
+| File                           | Read when                                                                                                                |
+| :----------------------------- | :----------------------------------------------------------------------------------------------------------------------- |
+| `portfolio-deployment-plan.md` | Current production topology, Cloud Run settings, config/secret model, verification, caveats, future VM path. Start here. |
+| `worker-outbox-runbook.md`     | Outbox/dispatcher operations: single poll loop, stranded-intake repair, in-flight claim recovery.                        |
 
-## TL;DR - the portfolio deployment
+## TL;DR
 
-- **CI (already live):** `.github/workflows/ci.yml` - lint, typecheck, unit, page-budget, migration-check, integration, backup-smoke, e2e, security scan. Green on `main`.
-- **CD (to build):** `.github/workflows/deploy.yml` - on push to `main`: CI gate → alembic migrate + seed against Supabase → trigger Render deploy hook. Vercel auto-deploys from the same push.
-- **Backend:** Render free web service (`render.yaml`, root dir `apps/backend`), start = `alembic upgrade head && uvicorn app.main:app`.
-- **Frontend:** Vercel free, root dir `apps/frontend`, env `NEXT_PUBLIC_API_BASE_URL` + `NEXT_PUBLIC_DEMO_MODE`.
-- **Database:** Supabase free Postgres (direct connection, port 5432).
-- **OTP:** demo-mode - `DEMO_MODE=true`, OTP shown in the UI banner (mock SMS). Portfolio-only exception to never-expose-OTP.
-- **Async worker:** Render free has no background workers, so the dispatcher runs in-process inside the web service's FastAPI lifespan (`DISPATCHER_IN_PROCESS_ENABLED=true`) - required for the deployed intake pipeline to create pre-summary rows (Phase 7 #385 follow-up). Localhost dev/CI keep the standalone `python -m worker.main`; exactly one poll loop either way.
+- CI (`.github/workflows/ci.yml`) is the gate for every deploy.
+- CD (`.github/workflows/deploy.yml`) migrates and seeds Supabase, then deploys `apps/backend` to Cloud Run in `asia-south1` with `gcloud run deploy --source`.
+- Backend runs with `min-instances=0`, `max-instances=1`, `512Mi`, `1` CPU, and the dispatcher in process.
+- Vercel deploys the frontend from the same push with `NEXT_PUBLIC_API_BASE_URL` pointing at the Cloud Run service.
+- Demo mode shows the OTP because SMS is mocked. No real SMS spend.
+- Secrets are bound through Secret Manager as `APP_SECRETS_JSON`; non-secret configuration is set with `--set-env-vars`.
 
-## Key free-tier caveats (accepted - no keep-alive)
+Session and CORS behavior is governed by `docs/adr/0007-split-origin-deployment-session-invariants.md`. Production is split-origin, so localhost green is not sufficient; read the ADR before touching auth or deploy env.
 
-- Render web service spins down after 15 min idle; cold start ~1 min on first request.
-- **Supabase free project pauses after 7 days idle** - restore it from the Supabase dashboard before a demo.
-- Supabase free has **no automated backups** (diverges from roadmap `NFR-004`); manual `pg_dump` only.
-- No free background worker on Render -> dispatcher runs in-process on the web service (`DISPATCHER_IN_PROCESS_ENABLED=true`).
-- Free SMS providers do not match the EXT-001 contract (`POST {base}/v1/send`, `{request_id,status}`); demo mode chosen instead of a provider adapter.
-
-## Code changes (all delivered - DEPLOY-1..7, #112-#125)
-
-| Change                                        | File                                                          | Status            |
-| :-------------------------------------------- | :------------------------------------------------------------ | :---------------- |
-| `CORS_ALLOWED_ORIGINS` + `DEMO_MODE` settings | `apps/backend/app/config.py`                                  | done (DEPLOY-1)   |
-| Honour `DATABASE_URL` in migrations           | `apps/backend/alembic/env.py`                                 | done (DEPLOY-2)   |
-| CORS from settings + demo OTP gate            | `apps/backend/app/main.py`                                    | done (DEPLOY-1)   |
-| Idempotent demo identity seed                 | `apps/backend/scripts/seed_demo.py`                           | done (DEPLOY-3)   |
-| Demo OTP read-back client call                | `apps/frontend/src/lib/auth/api.ts`                           | done (DEPLOY-4)   |
-| Demo OTP banner                               | `apps/frontend/src/components/auth/otp/PatientAuthWizard.tsx` | done (DEPLOY-4)   |
-| Render blueprint                              | `render.yaml`                                                 | done (DEPLOY-5)   |
-| CD workflow                                   | `.github/workflows/deploy.yml`                                | done (DEPLOY-6/7) |
-
-> Deployed-auth behavior (cookies, guard, credentialed CORS) is governed by `docs/adr/0007-split-origin-deployment-session-invariants.md` - read it before touching session transport; localhost masks split-origin failures.
-
-## Env var cheat sheet
-
-**Render** - `DATABASE_URL` (Supabase direct), `APP_ENVIRONMENT=production`, `GATEWAY_JWT_VERIFY_ENABLED=true`, `GATEWAY_JWT_SIGNING_KEY`, `GATEWAY_RATE_LIMIT_ENABLED=true`, `SMS_PROVIDER=mock`, `DEMO_MODE=true`, `CORS_ALLOWED_ORIGINS=https://<vercel>.vercel.app`, `INTAKE_MEDIA_BACKEND=supabase`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `DISPATCHER_IN_PROCESS_ENABLED=true` (in-process dispatcher - Render free has no background workers).
-
-**Vercel** - `NEXT_PUBLIC_API_BASE_URL=https://<render>.onrender.com`, `NEXT_PUBLIC_DEMO_MODE=true`.
-
-**GitHub Actions secrets** - `SUPABASE_DATABASE_URL`, `RENDER_DEPLOY_HOOK_URL`.
-
-Full details: see `portfolio-deployment-plan.md`.
+Measured live numbers are in `docs/portfolio/production-metrics.md`.

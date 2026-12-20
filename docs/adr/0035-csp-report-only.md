@@ -7,7 +7,7 @@
 
 ## Context
 
-The production-readiness audit (Appendix A of `plan-phase14-observability.md`) names CSP header (report-only first) as a High-priority item for Batch 2 (Security & Guardrails). The plan states: "CSP report-only -> Batch 2. `Content-Security-Policy-Report-Only` in `app/gateway/security_headers.py` behind `CSP_REPORT_ONLY`; enforce-mode flip verified against the deployed Vercel frontend (`ADR-0007`)." The frontend (Vercel) and API (Render) are split-origin, so CSP must be configured on both sides and the collector must be reachable from both.
+The production-readiness audit (Appendix A of `plan-phase14-observability.md`) names CSP header (report-only first) as a High-priority item for Batch 2 (Security & Guardrails). The plan states: "CSP report-only -> Batch 2. `Content-Security-Policy-Report-Only` in `app/gateway/security_headers.py` behind `CSP_REPORT_ONLY`; enforce-mode flip verified against the deployed Vercel frontend (`ADR-0007`)." The frontend (Vercel) and API (Cloud Run) are split-origin, so CSP must be configured on both sides and the collector must be reachable from both.
 
 ## Decision
 
@@ -39,7 +39,7 @@ A new public endpoint `POST /v1/csp-report` (no auth, rate-limited) in `MOD-001`
 
 - The collector URL is a build-time / deploy-time configuration (`CSP_REPORT_COLLECTOR_URL` in `Settings`).
 - If unset, the `Reporting-Endpoints` and `report-uri` directives are omitted from the header (the policy is still sent but without reporting).
-- The collector URL must be an absolute HTTPS URL. On the split-origin deployment (`ADR-0007`), the same collector URL is used for both Vercel (frontend) and Render (API) because the collector is a public endpoint on the API domain.
+- The collector URL must be an absolute HTTPS URL. On the split-origin deployment (`ADR-0007`), the same collector URL is used for both Vercel (frontend) and Cloud Run (API) because the collector is a public endpoint on the API domain.
 
 ### D4 - Enforce-mode flip
 
@@ -58,7 +58,7 @@ A new public endpoint `POST /v1/csp-report` (no auth, rate-limited) in `MOD-001`
 - **Enforce mode from day one.** Rejected - would risk breaking the deployed frontend (Vercel) with inline scripts, styles, or third-party resources that the policy doesn't allow. Report-only validates first.
 - **No collector, just log violations to console.** Rejected - browser console logs are not accessible to the operator. A collector with daily aggregates in the system of record (`MOD-013`) makes violations visible and actionable.
 - **Store raw reports for debugging.** Rejected - raw reports can contain sensitive URLs, referrers, and script samples. The PHI/no-secrets rule (`NFR-SEC-006`) and the accepted-risk posture (`ADR-0031`) require that nothing sensitive leaves the platform boundary. Daily aggregates by directive/source/path are sufficient for remediation.
-- **Separate collector per origin.** Rejected - the split-origin deployment means the frontend (Vercel) and API (Render) have different origins, but the collector is a single public endpoint on the API domain that both can post to. CORS is configured to allow the frontend origin.
+- **Separate collector per origin.** Rejected - the split-origin deployment means the frontend (Vercel) and API (Cloud Run) have different origins, but the collector is a single public endpoint on the API domain that both can post to. CORS is configured to allow the frontend origin.
 
 ## Consequences
 

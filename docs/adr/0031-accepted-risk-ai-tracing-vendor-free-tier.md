@@ -66,7 +66,7 @@ It does not approve sending PHI to the vendor. It does not claim the vendor is c
 
 ## Considered options
 
-- **Self-host the AI tracing vendor.** Rejected - hosting is not free, it exceeds what a single free Render instance can carry, and it puts a clinical-adjacent dataset on infrastructure the platform would then have to secure, patch and back up itself. The exposure does not disappear when the vendor is yours; it changes hands.
+- **Self-host the AI tracing vendor.** Rejected - hosting is not free, it exceeds what a single Cloud Run instance can carry, and it puts a clinical-adjacent dataset on infrastructure the platform would then have to secure, patch and back up itself. The exposure does not disappear when the vendor is yours; it changes hands.
 - **Move to a paid tier of the same vendor.** Rejected for now, and deferred rather than dismissed: it needs an amendment to `NFR-001` and the no-paid-observability constraint first, and its healthcare terms have not been evaluated.
 - **Replace the vendor with one that has a healthcare agreement.** Rejected for now - it is a real option and it is not free, so it is a decision with a cost line and a re-instrumentation, not a switch. It stays on the table behind D5.
 - **Send only aggregates to the vendor and nothing else.** Rejected as a mitigation on its own - it does not reduce the exposure of the data already flowing, and it would remove the trace-level detail the AI leg needs to be debuggable. The allow-list achieves the same effect on a per-field basis, which is stronger because it is enforced.

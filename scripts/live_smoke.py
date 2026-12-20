@@ -1,10 +1,10 @@
 """TEST-D (#137): post-deploy live smoke gate.
 
 Automates the manual DEPLOY-7 verification (issue #117) as a hard-fail smoke
-against the live demo stack, after `deploy-render` and after Vercel's build
+against the live demo stack, after `deploy-cloudrun` and after Vercel's build
 settles (test-suite plan section 3.D). Five steps, in order:
 
-1. Warm up the backend (Render free cold start), then `GET /health` -> 200
+1. Warm up the backend (Cloud Run cold start), then `GET /health` -> 200
    `{"status": "ok"}`.
 2. Full live demo flow with the Vercel `Origin` header on every call: register
    `+91 9000000001` -> `GET /v1/auth/dev/otp` -> verify -> `POST
@@ -30,7 +30,7 @@ section 2, section 3.D). A register cooldown retry only fires after waiting
 the window out, so a retry never pushes the window over the cap.
 
 Availability tolerance (plan section 3.D): a 5xx or connection-level failure
-in the demo flow (e.g. the Render build/instance swap from the deploy hook)
+in the demo flow (e.g. the Cloud Run instance swap during deploy)
 is retried within a bounded window, paced under the limiter, exactly like the
 warm-up / settle / cooldown retries - a deploy in flight is not a regression.
 4xx answers, wrong outcomes, and window exhaustion are hard failures.
@@ -196,7 +196,7 @@ def _request(
 def _transient(response: HttpResponse) -> bool:
     """Whether a response is a transient server error (>= 500) worth retrying.
 
-    The Render deploy hook builds and swaps the instance while the smoke runs;
+    The Cloud Run deploy swaps the instance while the smoke runs;
     a 502 bad-gateway during that swap is the deploy in flight, not a
     regression. Lower statuses (4xx, wrong 2xx bodies) are hard results.
     """
@@ -214,7 +214,7 @@ def _flow_request(
     """One demo-flow request; a connection failure raises TransientFailure.
 
     The demo flow runs inside the smoke's bounded transient-retry window, so a
-    connection-level failure mid-flow (the Render swap dropping the instance)
+    connection-level failure mid-flow (the Cloud Run swap dropping the instance)
     is retried like a 5xx instead of crashing the smoke.
     """
     try:
@@ -232,8 +232,8 @@ def check_health(
 ) -> tuple[CheckResult, ...]:
     """Step 1: warm up, then /health -> 200 {"status": "ok"}.
 
-    The warm-up poll absorbs the Render free cold start (plan section 2). The
-    first 200 is the assertion target; earlier non-200 answers (the Render
+    The warm-up poll absorbs the Cloud Run cold start (plan section 2). The
+    first 200 is the assertion target; earlier non-200 answers (the Cloud Run
     spin-up page) are poll noise and are NOT recorded for the step-3 CORS
     echo check, so a cold-start page that lacks the app's CORS headers cannot
     fail step 3.
@@ -624,7 +624,7 @@ def check_frontend(frontend: str, backend: str, *, no_retry: bool) -> tuple[Chec
     """Step 5: /patient serves 200, titles CareSetu, and inlines the right JS.
 
     Polls until the Vercel build settles (the frontend rebuild lands
-    asynchronously from `deploy-render`), then fetches every JS chunk the page
+    asynchronously from `deploy-cloudrun`), then fetches every JS chunk the page
     references and asserts the DEPLOY-7 regressions cannot silently return:
 
     - The backend base URL is inlined on ``/patient`` (guards a missing

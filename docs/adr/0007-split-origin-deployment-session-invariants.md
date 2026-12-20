@@ -2,12 +2,12 @@
 
 **Status:** accepted
 **Date:** 2026-08-23
-**Decides:** The durable rules that keep authentication and credentialed calls working in production, where the frontend and backend are different sites (Vercel + Render), even though local development shares localhost.
+**Decides:** The durable rules that keep authentication and credentialed calls working in production, where the frontend and backend are different sites (Vercel + Cloud Run), even though local development shares localhost.
 **Traceability:** `PHASE-2.5-APP-SHELL` (#146), `PHASE-2.6-PUBLIC-FACE-CHASSIS` (#191), `MOD-001`, `NFR-002`; extends the operational context of `ADR-0005`. Incident record: #119 (DEPLOY-1 CORS), #159 (307 redirect loop), #208 (presence-hint cookie).
 
 ## Context
 
-Local development runs the frontend (`localhost:3000`) and backend (`localhost:8000`) on one host. Cookies are first-party across ports, so every session-transport design works locally. Production is split-origin **by design**: Vercel serves `<app>.vercel.app`, Render serves `<api>.onrender.com` (free-tier demo; a same-origin VM path remains documented in the deployment plan). Browsers apply cross-site cookie rules between those two sites, so several locally-green designs fail only after deploy - which is exactly when they are hardest to attribute. This has caused three production incidents:
+Local development runs the frontend (`localhost:3000`) and backend (`localhost:8000`) on one host. Cookies are first-party across ports, so every session-transport design works locally. Production is split-origin **by design**: Vercel serves `<app>.vercel.app`, Cloud Run serves `<api>.run.app` (free-tier demo; a same-origin VM path remains documented in the deployment plan). Browsers apply cross-site cookie rules between those two sites, so several locally-green designs fail only after deploy - which is exactly when they are hardest to attribute. This has caused three production incidents:
 
 1. **#119 era (CORS):** hardcoded `localhost:3000` origins blocked credentialed browser calls from the Vercel origin. Fixed by env-driven `CORS_ALLOWED_ORIGINS` + `allow_credentials=True` (DEPLOY-1).
 2. **#159 (307 redirect loop):** three compounding causes - the `middleware.ts` → `proxy.ts` rename left dead code that Next.js never loaded; a stale Vercel `.next` build cache kept serving the old middleware artifact; `GATEWAY_JWT_VERIFY_ENABLED` was unset so `/v1/me` returned 401 and `AuthProvider` cleared every session.
@@ -34,11 +34,11 @@ All three were invisible locally because localhost ports share cookies. The rule
 
 8. Every credentialed frontend call to the API carries `credentials: "include"` (`src/lib/auth/api.ts` shared `post()`; `AuthContext` refresh). New fetch/axios wrappers for auth endpoints must include it or `Set-Cookie` and credentialed CORS responses silently break.
 9. Backend CORS keeps `allow_credentials=True` with an exact-origin echo list (`_DEV_CORS_ORIGINS + cors_allowed_origins`, deduped) in `apps/backend/app/main.py`. Never switch to wildcard `*` (incompatible with credentials; Starlette echoes ACAO only for allowlisted origins).
-10. `CORS_ALLOWED_ORIGINS` on Render must be the exact Vercel origin (scheme + host, no trailing slash), updated whenever the domain changes; it is `sync: false` in `render.yaml` - dashboard-managed, never committed. The live smoke's ACAO-echo assertion (including on the 401 envelope) is the regression gate for this value.
+10. `CORS_ALLOWED_ORIGINS` on Cloud Run must be the exact Vercel origin (scheme + host, no trailing slash), updated whenever the domain changes; it is set in `deploy.yml` as a plain env value, not a secret. The live smoke's ACAO-echo assertion (including on the 401 envelope) is the regression gate for this value.
 
 ### Config, build, gateway
 
-11. `NEXT_PUBLIC_API_BASE_URL` must be set on Vercel to the Render URL; `next.config.ts` fails the Vercel build loudly if it is absent when `VERCEL` is set. Never reintroduce a silent localhost fallback for production builds.
+11. `NEXT_PUBLIC_API_BASE_URL` must be set on Vercel to the Cloud Run URL; `next.config.ts` fails the Vercel build loudly if it is absent when `VERCEL` is set. Never reintroduce a silent localhost fallback for production builds.
 12. `NEXT_PUBLIC_*` vars are build-time inlined on Vercel: changing them requires a rebuild, and the live smoke asserts the backend URL plus demo strings appear in served JS chunks (guards stale-build/env-inlining bugs).
 13. Edge-guard file naming follows what the framework actually loads (Next 16.3 loads `src/proxy.ts`; older convention was a file literally named `middleware.ts`). After ANY rename/move of the guard, verify against a cold build (`delete .next`) - Vercel's stale build cache serving an old artifact caused incident #159.
 14. Gateway flags stay on in production: `GATEWAY_JWT_VERIFY_ENABLED=true` (otherwise `/v1/me` 401s and `AuthProvider` clears every session - the second half of incident #159) and `GATEWAY_RATE_LIMIT_ENABLED=true`.
@@ -46,8 +46,8 @@ All three were invisible locally because localhost ports share cookies. The rule
 ### Tooling and process
 
 15. Anything that bypasses the guard programmatically (page-budget/lighthouse scripts, e2e harnesses) must inject the **current** hint-cookie name, tied to `HINT_COOKIE` in `session.ts` as the source of truth - hardcoded drift here is how regressions recur.
-16. Live gates tolerate availability blips (bounded retry for Render cold-start/deploy-swap transient 5xx, paced under the auth limiter) but treat 4xx, wrong outcomes, CORS-echo mismatch, and retry-window exhaustion as hard failures - a deploy in flight is not a regression, but broken CORS/auth is.
-17. Render deploys only via the deploy hook after migrations (`autoDeploy: false` in `render.yaml`); Vercel builds may briefly race the migration, so the frontend tolerates a transient 500 envelope with bounded retry.
+16. Live gates tolerate availability blips (bounded retry for Cloud Run cold-start/deploy-swap transient 5xx, paced under the auth limiter) but treat 4xx, wrong outcomes, CORS-echo mismatch, and retry-window exhaustion as hard failures - a deploy in flight is not a regression, but broken CORS/auth is.
+17. Cloud Run deploys only through `deploy.yml` after migrations; Vercel builds may briefly race the migration, so the frontend tolerates a transient 500 envelope with bounded retry.
 18. No CSRF layer exists **by design**: auth rides `SameSite=Strict` + Bearer headers, not ambient cookie auth. Do not "fix" the missing CSRF config or add `CSRF_TRUSTED_ORIGINS` assumptions without revisiting `ADR-0005` and this ADR.
 
 ## Consequences

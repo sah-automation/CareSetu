@@ -11,7 +11,7 @@ Usage:
     node scripts/py.cjs scripts/measure_backend_latency.py \\
         --backend-url http://localhost:8000 --iterations 10
 
-    npm run check:latency -- --backend-url https://<render>.onrender.com
+    npm run check:latency -- --backend-url https://caresetu-backend-918323887354.asia-south1.run.app
 
 Endpoints default to ``/health`` (unauthenticated) plus ``/v1/me`` and
 ``/v1/me/profile`` (representative authenticated patient reads).

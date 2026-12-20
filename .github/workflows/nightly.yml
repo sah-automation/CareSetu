@@ -42,7 +42,7 @@ jobs:
     # TEST-A2 (#134), TEST-B2 (#136), TEST-D (#137): the three live verification
     # jobs extracted into a reusable workflow. Runs against the already-live
     # stack after the ci.yml gate; each job's own warm-up / retry window absorbs
-    # any Render cold start or in-flight free-tier build (plan §2, §3.A2/B2/D).
+    # any Cloud Run cold start or in-flight deploy build (plan §2, §3.A2/B2/D).
     needs: gate
     uses: ./.github/workflows/live-verify.yml
     secrets: inherit

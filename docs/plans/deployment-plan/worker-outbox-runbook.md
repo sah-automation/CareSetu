@@ -35,7 +35,7 @@ Across the whole deployment, exactly **one** dispatcher run-loop may poll the mo
 Today the run-loop lives in either of two placements (one at a time):
 
 - The standalone worker process `apps/backend/worker/main.py` (`python -m worker.main` from `apps/backend`) - the composition root that builds the `HandlerRegistry`, discovers the module outboxes over `MODULE_SCHEMAS`, and runs `run_poll_loop`. Localhost dev/CI use this.
-- The **in-process dispatcher** (PHASE-7 #385 follow-up): the Render web service runs the same `run_poll_loop` inside its FastAPI lifespan when `DISPATCHER_IN_PROCESS_ENABLED=true` (Render free covers web services only - background workers need a paid instance, so this is the production placement). `create_app`'s lifespan additionally initializes Redis clients and, when the flag is set, starts `run_worker_until_stopped` as a background task that the shutdown path drains via the stop event.
+- The **in-process dispatcher** (PHASE-7 #385 follow-up): the Cloud Run service runs the same `run_poll_loop` inside its FastAPI lifespan when `DISPATCHER_MODE=inprocess` and `DISPATCHER_IN_PROCESS_ENABLED=true` (Cloud Run runs one service instance, so this is the production placement). `create_app`'s lifespan additionally initializes Redis clients and, when the flag is set, starts `run_worker_until_stopped` as a background task that the shutdown path drains via the stop event.
 
 ### Why
 
@@ -46,7 +46,7 @@ Today the run-loop lives in either of two placements (one at a time):
 
 ### Enforcement
 
-- **Never** start a second worker. The VM path runs it as one systemd unit (`portfolio-deployment-plan.md` §8 maps the deferred worker to exactly that unit); the Render web service runs the in-process dispatcher and must never also run `python -m worker.main` (two poll loops).
+- **Never** start a second worker. The VM path runs it as one systemd unit (`portfolio-deployment-plan.md` §7 maps the deferred worker to exactly that unit); the Cloud Run service runs the in-process dispatcher and must never also run `python -m worker.main` (two poll loops).
 - **Verify** before and during an incident, and after any deploy/restart:
 
   ```
@@ -57,15 +57,15 @@ Today the run-loop lives in either of two placements (one at a time):
   # not committed to the repo - it is created during VM provisioning).
   systemctl list-units 'worker*'
 
-  # Render - the in-process dispatcher (PHASE-7 #385 follow-up) runs inside ONE
-  # web service instance under uvicorn --workers 1 (DISPATCHER_IN_PROCESS_ENABLED=true)
+  # Cloud Run - the in-process dispatcher (PHASE-7 #385 follow-up) runs inside ONE
+  # service instance under UVICORN_WORKERS=1 (DISPATCHER_MODE=inprocess, DISPATCHER_IN_PROCESS_ENABLED=true)
   # and never as a separate process at the same time. Check its log for the
   # "in-process dispatcher enabled" startup line; if any existing intake event
   # sits stranded on page load, confirm the deploy had the flag set before
   # blaming the loop, then run Rule 2.
   ```
 
-- **Do NOT** run the dispatcher both in-process (FastAPI lifespan) and as a standalone process. That is two poll loops by definition. If the in-process option is ever adopted, the app must run at `uvicorn --workers 1` with the worker process removed, and both must never coexist.
+- **Do NOT** run the dispatcher both in-process (FastAPI lifespan) and as a standalone process. That is two poll loops by definition. The current production placement is in-process, so the service runs at `UVICORN_WORKERS=1` with no worker process; both must never coexist.
 
 - **If a duplicate is ever detected** (the incident class): stop one worker immediately (SIGTERM → graceful drain of its current pass), keep exactly one, then run Rules 2 and 3 to repair anything left stranded.
 

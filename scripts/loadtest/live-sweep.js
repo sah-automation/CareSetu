@@ -1,9 +1,9 @@
 // TEST-A2 (#134) - tolerant live production-stack health sweep.
 //
-// Runs against the live backend (LIVE_BACKEND_URL) after deploy-render:
+// Runs against the live backend (LIVE_BACKEND_URL) after deploy-cloudrun:
 // 10 VUs for 90 s targeting only the non-rate-limited surface - /health and
 // /v1/me (the per-IP auth limiter makes hammering /v1/auth/* meaningless -
-// test-suite plan §2, §3.A2). The job warms the surface first (Render free
+// test-suite plan §2, §3.A2). The job warms the surface first (Cloud Run
 // cold start), then the sweep below shares the single session token minted by
 // scripts/loadtest/mint-live-token.cjs for a dedicated test phone (distinct
 // from the seeded demo phone +91 9000000001).

@@ -3,9 +3,9 @@ name: Deploy
 # Continuous deployment (DEPLOY-6, ticket #116). Runs on every push to main
 # and on manual dispatch. Vercel deploys the frontend from the same push by
 # itself (its Ignored Build Step skips the build when only non-frontend files
-# changed), and Render auto-deploy is OFF, so this workflow manages everything
-# else: the Supabase schema (migrate + seed) and the Render backend (deploy
-# hook - the sole automated deploy trigger now).
+# changed), and the backend deploys only through this workflow, so it manages
+# everything else: the Supabase schema (migrate + seed) and the Cloud Run
+# backend deploy (the sole automated deploy trigger now).
 #
 # Ordering tolerance: Vercel's frontend build may briefly race this workflow's
 # migration. The app tolerates it - registration against a not-yet-migrated

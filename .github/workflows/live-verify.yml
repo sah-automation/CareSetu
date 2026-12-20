@@ -27,7 +27,7 @@ jobs:
     name: A2 live load sweep (k6, /health + /v1/me)
     # TEST-A2 (#134): the first live job. Runs the tolerant production-stack
     # health sweep. The caller's dependency chain ensures this runs at the
-    # right time (after deploy-render in deploy.yml, after gate in nightly.yml).
+    # right time (after deploy-cloudrun in deploy.yml, after gate in nightly.yml).
     # Reads the LIVE_BACKEND_URL / LIVE_FRONTEND_URL repo variables; TEST-B2
     # (#136) and TEST-D (#137) reuse them.
     runs-on: ubuntu-latest
@@ -56,7 +56,7 @@ jobs:
           LIVE_BACKEND_URL: ${{ vars.LIVE_BACKEND_URL }}
           TEST_PHONE: "9000000002"
       - name: warm up /health and /v1/me before the sweep
-        # The sweep measures steady-state latency, so first-hit costs (Render
+        # The sweep measures steady-state latency, so first-hit costs (Cloud Run
         # cold start, JIT, DB pool fill) must be paid here. Best-effort by
         # design: if the surface never settles the step says so and exits 0,
         # letting the k6 thresholds be the single judge of the gate.
@@ -91,7 +91,7 @@ jobs:
     name: B2 boundary security posture (live)
     # TEST-B2 (#136): the live boundary security posture gate. Asserts
     # NFR-SEC-001 (HTTPS only, TLS 1.2+, HSTS, X-Content-Type-Options, no
-    # legacy ciphers) against the Render backend and Vercel frontend. The
+    # legacy ciphers) against the Cloud Run backend and Vercel frontend. The
     # script's own retry window absorbs any in-flight free-tier build.
     runs-on: ubuntu-latest
     env:
